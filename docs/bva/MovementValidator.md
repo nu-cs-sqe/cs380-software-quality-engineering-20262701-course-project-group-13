@@ -288,3 +288,159 @@ MV01–MV41 and their tests stay unchanged. The knight cases above them keep run
 | MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
 | MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
 
+## Bishop movement
+
+These cases extend `MovementValidator.isValidMovement` to basic bishop
+movement. Each valid displacement has equal, nonzero absolute row and column
+distances. The board limits the distance to 1–7. Validate geometry before
+checking the intervening squares, then apply the existing destination color
+rule. Validation reads the board and leaves every square unchanged. The
+scope excludes move execution, turn order, and king safety. Null-board
+behavior remains unspecified.
+
+Unless stated otherwise, use a white bishop at the source, a `BoardStub`,
+and empty squares everywhere else. Listed blockers and destination pieces
+are pawns unless specified. The stub overrides lookup and rejects setup calls.
+Its inherited construction still allocates the real Board's unused backing
+array, and fixtures use real `Piece` instances. Coordinate order is
+`(row, col)`. Method names refer to the planned `BishopMovementTest` except
+where another test class is named. Every new case is pending implementation.
+
+### Bishop diagonal geometry
+
+A one-square move has no intervening squares, a two-square move has exactly
+one, and a seven-square move has six. The clear-path cases cover all four
+sign combinations both near the source and across the board. Intermediate
+distances include the value just below the maximum.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV145 | (3, 3) → (4, 4) | White bishop, clear | Distance 1, row +, column + | `true` | No | `acceptsAdjacentBishopMoves` |
+| MV146 | (3, 3) → (4, 2) | White bishop, clear | Distance 1, row +, column − | `true` | No | `acceptsAdjacentBishopMoves` |
+| MV147 | (3, 3) → (2, 4) | Black bishop, clear | Distance 1, row −, column + | `true` | No | `acceptsAdjacentBishopMoves` |
+| MV148 | (3, 3) → (2, 2) | Black bishop, clear | Distance 1, row −, column − | `true` | No | `acceptsAdjacentBishopMoves` |
+| MV149 | (1, 1) → (3, 3) | White bishop, clear | Distance 2, exactly one empty intervening square | `true` | No | `acceptsIntermediateBishopMoves` |
+| MV150 | (1, 6) → (4, 3) | Black bishop, clear | Distance 3, two empty intervening squares | `true` | No | `acceptsIntermediateBishopMoves` |
+| MV151 | (6, 1) → (2, 5) | White bishop, clear | Distance 4, row −, column + | `true` | No | `acceptsIntermediateBishopMoves` |
+| MV152 | (6, 6) → (1, 1) | Black bishop, clear | Distance 5, row −, column − | `true` | No | `acceptsIntermediateBishopMoves` |
+| MV153 | (0, 1) → (6, 7) | White bishop, clear | Distance 6 between edges | `true` | No | `acceptsIntermediateBishopMoves` |
+| MV154 | (0, 0) → (7, 7) | White bishop, clear | Distance 7, row +, column + | `true` | No | `acceptsFullBoardBishopMoves` |
+| MV155 | (0, 7) → (7, 0) | Black bishop, clear | Distance 7, row +, column − | `true` | No | `acceptsFullBoardBishopMoves` |
+| MV156 | (7, 0) → (0, 7) | White bishop, clear | Distance 7, row −, column + | `true` | No | `acceptsFullBoardBishopMoves` |
+| MV157 | (7, 7) → (0, 0) | Black bishop, clear | Distance 7, row −, column − | `true` | No | `acceptsFullBoardBishopMoves` |
+
+Invalid geometry stays within board bounds. In the same-square case the
+bishop itself occupies the destination. The geometry check must reject zero
+before path traversal even though the shared occupancy rule would also reject
+that destination.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV158 | (3, 3) → (3, 3) | White bishop on both endpoints, which are the same square | (0, 0), zero distance | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV159 | (3, 3) → (3, 4) | Empty destination | (0, 1), one square horizontally | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV160 | (3, 3) → (4, 3) | Empty destination | (1, 0), one square vertically | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV161 | (3, 3) → (3, 6) | Empty destination | (0, 3), horizontal at distance 3 | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV162 | (3, 3) → (6, 3) | Empty destination | (3, 0), vertical at distance 3 | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV163 | (3, 3) → (4, 5) | Empty destination | (1, 2), knight shape, row one below column | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV164 | (3, 3) → (5, 4) | Empty destination | (2, 1), knight shape, column one below row | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV165 | (3, 3) → (5, 6) | Empty destination | (2, 3), column one above row | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV166 | (3, 3) → (6, 5) | Empty destination | (3, 2), row one above column | `false` | No | `rejectsInvalidBishopDisplacement` |
+
+### Bishop endpoints and shared guards
+
+MV01–MV16 and MV80–MV87 cover the shared per-axis bounds. MV32 covers
+the shared empty-source guard. Bishop-specific endpoint cases use otherwise
+diagonal displacements. The valid geometry cases exercise 0, 1, 6, and 7
+at the edges or beside them. The stub throws on any invalid lookup.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV167 | (-1, 2) → (0, 3) | Empty strict stub, invalid source cannot hold a bishop | Source row −1, adjacent diagonal into board | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopSource` |
+| MV168 | (6, 8) → (5, 7) | Empty strict stub, invalid source cannot hold a bishop | Source column 8, adjacent diagonal into board | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopSource` |
+| MV169 | (1, 2) → (-1, 0) | White bishop | Destination row −1, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
+| MV170 | (6, 6) → (8, 8) | Black bishop | Destination row and column 8, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
+| MV171 | (3, 1) → (1, -1) | White bishop | Destination column −1, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
+| MV172 | (3, 3) → (4, 4) | Empty source and destination | Empty source on an otherwise valid diagonal | `false` | No | `rejectsEmptyBishopSource` |
+
+### Bishop diagonal path obstruction
+
+Blockers of either color prevent traversal. The first, middle, and last
+intervening-square cases and their clear-path counterparts distinguish
+endpoint inclusion, skipped squares, and wrong steps along either axis.
+Occupied squares beside the path, behind the source, and beyond the
+destination leave a valid diagonal clear.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV173 | (1, 1) → (3, 3) | White blocker at (2, 2), empty destination | Only intervening square, row +, column + | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV174 | (1, 6) → (4, 3) | Black blocker at (2, 5), empty destination | Opposing blocker first, row +, column − | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV175 | (6, 1) → (3, 4) | White blocker at (5, 2), empty destination | Friendly blocker first, row −, column + | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV176 | (6, 6) → (3, 3) | Black blocker at (4, 4), empty destination | Opposing blocker last, row −, column − | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV177 | (0, 0) → (7, 7) | Black blocker at (1, 1), empty destination | Maximum distance, first of six intervening squares | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV178 | (0, 7) → (7, 0) | White blocker at (3, 4), empty destination | Maximum distance, middle blocker | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV179 | (7, 0) → (0, 7) | Black blocker at (1, 6), empty destination | Maximum distance, last blocker before the corner | `false` | No | `rejectsBishopWithSingleBlocker` |
+| MV180 | (7, 7) → (0, 0) | White blocker at (5, 5), black blocker at (2, 2), empty destination | Multiple blockers on a maximum reverse diagonal | `false` | No | `rejectsBishopWithMultipleBlockers` |
+| MV181 | (1, 1) → (4, 4) | White pawn at (0, 0), black pawn at (5, 5), black pawn at (2, 3), empty destination | Behind source, beyond destination, and off diagonal | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
+| MV182 | (5, 2) → (2, 5) | Black bishop, white pawns at (4, 2) and (5, 3), empty destination | Probes incorrect row-only and column-only steps | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
+
+### Bishop destinations and board preservation
+
+The opposing destination is excluded from the path scan. When an intervening
+piece blocks the path, the destination remains unreachable regardless of color.
+For the preservation assertions, snapshot all 64 piece references before the
+call and compare them with `assertSame` afterward for both the stub and the
+real Board scenarios.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV183 | (1, 1) → (4, 4) | White bishop, clear path and empty destination | Accepted non-adjacent move | `true`, all references unchanged | No | `acceptsBishopMoveWithoutChangingBoard` |
+| MV184 | (3, 3) → (4, 4) | White bishop, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | No | `rejectsBishopFriendlyDestination` |
+| MV185 | (5, 5) → (2, 2) | Black bishop, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | No | `rejectsBishopFriendlyDestination` |
+| MV186 | (3, 3) → (4, 2) | White bishop, black pawn at destination | Adjacent opposing destination, no intervening squares | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
+| MV187 | (7, 0) → (0, 7) | Black bishop, white pawn at destination, clear path | Opposing destination at maximum distance | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
+| MV188 | (1, 1) → (4, 4) | White blocker at (2, 2), black pawn at destination | Opposing destination behind a friendly blocker | `false`, all references unchanged | No | `rejectsBishopBlockedOpposingDestination` |
+| MV189 | (6, 6) → (3, 3) | Black bishop, white blocker at (4, 4), white pawn at destination | Opposing destination behind an opposing blocker | `false`, all references unchanged | No | `rejectsBishopBlockedOpposingDestination` |
+| MV190 | (5, 5) → (2, 2) | Black bishop, clear path and empty destination | Accepted non-adjacent move, black bishop | `true`, all references unchanged | No | `acceptsBishopMoveWithoutChangingBoard` |
+| MV191 | (0, 2) → (2, 4) | Real starting board, black pawn blocks (1, 3) | Starting black bishop, one intervening blocker | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
+| MV192 | (0, 2) → (1, 3) | Real starting board, black pawn at destination | Starting black bishop, adjacent friendly destination | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyBishopMoveWithoutChangingBoard` |
+| MV193 | (7, 2) → (5, 4) | Real starting board, white pawn blocks (6, 3) | Starting white bishop, reverse diagonal blocked | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
+
+The standard setup leaves bishops blocked or facing friendly pieces, and the
+current Board API supplies only standard setup and lookup. Successful
+diagonals and opposing destinations therefore use the stub. The real-board
+tests cover the movement-validator collaboration for the starting position.
+
+### Bishop dispatch and regression
+
+Preserve the history and identifiers of MV36, MV141, and MV142. When the tests
+change, narrow the unsupported-source partition in
+`MovementValidatorTest.rejectsUnsupportedPieceTypes` and
+`rejectsUnsupportedPiecesOnRookGeometry` to PAWN, QUEEN, and KING, and update
+those BVA mappings. Bishop rejection on those same displacements is covered
+by MV164 and MV161 under invalid geometry. Continue to run the existing knight
+jump tests (MV35, MV143), rook straight and blocked path tests (MV42–MV67,
+MV88–MV115), rook diagonal rejections (MV69–MV72, MV79), and existing destination
+tests (MV33–MV34, MV40–MV41, MV120–MV135).
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV194 | (3, 3) → (5, 5) | White PAWN, QUEEN, or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry | `false` for each type | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+
+### Proposed TDD increments
+
+1. Add the adjacent diagonal cases MV145–MV148 and revise the unsupported
+   partitions when adding the tests. The existing dispatch should reject these
+   bishops. After observing assertion failures, add nonzero diagonal geometry
+   to the bishop dispatch.
+2. Verify MV149–MV172 and MV194 against the existing guards and the new
+   geometry. Record any tests that already pass as coverage additions. The
+   explicit nonzero geometry check remains required before path traversal.
+3. Use MV173–MV180 and MV188–MV189 to drive the path check for bishops. The
+   existing `isPathClear` uses independent signed row and column steps, starts
+   one step after the source, and stops at the destination. It already
+   supports nonzero diagonals. Extend its call site to include bishops while
+   keeping knights outside the path check.
+4. Verify outside-path occupancy, both colors, destination occupancy, and
+   board preservation with MV181–MV187 and MV190–MV193. Run the knight and rook
+   regression tests and all quality gates. Record tests that pass on
+   introduction as coverage additions.
