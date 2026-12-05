@@ -8,13 +8,89 @@
 
 ## Dependencies
 - JDK 11
-- JUnit 5.10
+- JUnit 5.10.0
 - Gradle 8.10
+- JaCoCo 0.8.12
+- PIT 1.15.0
+
+## Testing
+
+### Automated Tests
+
+Run all automated tests:
+
+```bash
+bash gradlew test
+```
+
+### Code Coverage
+
+Generate the JaCoCo coverage report:
+
+```bash
+bash gradlew test jacocoTestReport
+```
+
+The HTML report is available at:
+
+`build/reports/jacoco/test/html/index.html`
+
+The project requires zero missed cyclomatic complexity
+for all non-exempt production classes.
+
+### Mutation Testing
+
+Run PIT mutation testing:
+
+```bash
+bash gradlew pitest
+```
+
+The HTML report is available at:
+
+`build/reports/pitest/index.html`
+
+The project targets 100% mutation coverage, excluding
+documented equivalent mutants.
+
+### Full Quality Verification
+
+```bash
+bash gradlew clean build pitest
+```
+
+## Continuous Integration
+
+GitHub Actions runs automated tests, cyclomatic coverage
+verification, and mutation testing on pull requests
+and pushes to main.
+
+JUnit, JaCoCo, and PIT reports are uploaded as
+GitHub Actions artifacts.
+
+## Quality Baseline
+
+Recorded December 5, 2026:
+
+- Instruction coverage: 100%
+- Branch coverage: 100%
+- Cyclomatic coverage: 100% (0 missed complexity)
+- Mutation coverage: 100% (9/9 mutants killed)
+- Test strength: 100%
 
 ## Exceptions
+
 ### Code Coverage
-N/A
+
+The course rubric permits coverage exemptions for View,
+Main, and Enum classes. No explicit coverage exclusions
+are currently configured.
+
 ### Mutation Testing
-N/A
+
+No equivalent mutants identified at the initial baseline.
+PIT currently targets the domain package.
+
 ### Others
+
 N/A
