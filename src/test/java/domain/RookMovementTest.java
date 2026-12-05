@@ -3,6 +3,7 @@ package domain;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -210,6 +211,110 @@ class RookMovementTest {
         board.place(blackRow, blackCol, new Piece(PieceType.PAWN, Color.BLACK));
 
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @Test
+    void acceptsRookWithOccupiedSquaresOutsideIncreasingColumnPath() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.WHITE, 3, 2);
+        placePawn(board, Color.BLACK, 3, 7);
+        placePawn(board, Color.WHITE, 4, 4);
+        placePawn(board, Color.BLACK, 2, 5);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 3, 6));
+    }
+
+    @Test
+    void acceptsRookWithOccupiedSquaresOutsideDecreasingColumnPath() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.WHITE, 3, 4);
+        placePawn(board, Color.BLACK, 3, 0);
+        placePawn(board, Color.WHITE, 4, 2);
+        placePawn(board, Color.BLACK, 2, 2);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 3, 1));
+    }
+
+    @Test
+    void acceptsRookWithOccupiedSquaresOutsideIncreasingRowPath() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.WHITE, 2, 3);
+        placePawn(board, Color.BLACK, 7, 3);
+        placePawn(board, Color.WHITE, 4, 4);
+        placePawn(board, Color.BLACK, 5, 2);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 6, 3));
+    }
+
+    @Test
+    void acceptsRookWithOccupiedSquaresOutsideDecreasingRowPath() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.WHITE, 4, 3);
+        placePawn(board, Color.BLACK, 0, 3);
+        placePawn(board, Color.WHITE, 2, 2);
+        placePawn(board, Color.BLACK, 2, 4);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 1, 3));
+    }
+
+    @ParameterizedTest
+    @EnumSource(Color.class)
+    void acceptsRookToEmptyDestinationForBothColors(Color rookColor) {
+        BoardStub board = boardWithRook(rookColor, 3, 3);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 3, 6));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, WHITE, PAWN, 3, 6",
+        "BLACK, BLACK, PAWN, 3, 6",
+        "WHITE, WHITE, PAWN, 3, 4",
+        "BLACK, BLACK, PAWN, 4, 3",
+        "BLACK, BLACK, ROOK, 0, 3"
+    })
+    void rejectsRookFriendlyDestination(Color rookColor, Color targetColor, PieceType targetType,
+                                        int toRow, int toCol) {
+        BoardStub board = boardWithRook(rookColor, 3, 3);
+        board.place(toRow, toCol, new Piece(targetType, targetColor));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, PAWN, 3, 3, 3, 6",
+        "BLACK, WHITE, PAWN, 3, 3, 3, 6",
+        "WHITE, BLACK, PAWN, 3, 3, 2, 3",
+        "BLACK, WHITE, PAWN, 3, 3, 3, 2",
+        "WHITE, BLACK, ROOK, 3, 3, 6, 3",
+        "WHITE, BLACK, PAWN, 0, 0, 0, 7"
+    })
+    void acceptsRookCapturableDestination(Color rookColor, Color targetColor, PieceType targetType,
+                                          int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithRook(rookColor, fromRow, fromCol);
+        board.place(toRow, toCol, new Piece(targetType, targetColor));
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3, 6, 3, 4, WHITE",
+        "3, 6, 3, 5, BLACK",
+        "0, 3, 2, 3, WHITE"
+    })
+    void rejectsRookBlockedOpposingDestination(int toRow, int toCol, int blockerRow, int blockerCol,
+                                               Color blockerColor) {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.BLACK, toRow, toCol);
+        placePawn(board, blockerColor, blockerRow, blockerCol);
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
+    }
+
+    private void placePawn(BoardStub board, Color color, int row, int col) {
+        board.place(row, col, new Piece(PieceType.PAWN, color));
     }
 
     private void assertBlocked(int fromRow, int fromCol, int toRow, int toCol,

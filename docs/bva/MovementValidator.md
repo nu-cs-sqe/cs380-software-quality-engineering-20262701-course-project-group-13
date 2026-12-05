@@ -237,10 +237,10 @@ Pieces behind the source, beyond the destination, and beside the path must not a
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV116 | (3, 3) → (3, 6) | White pawn at (3, 2) behind the source, black pawn at (3, 7) beyond the destination, white pawn at (4, 4) and black pawn at (2, 5) beside the path | Occupied squares outside the path, increasing column | `true` | No | `acceptsRookWithOccupiedSquaresOutsidePath` |
-| MV117 | (3, 3) → (3, 1) | White pawn at (3, 4) behind the source, black pawn at (3, 0) beyond the destination, white pawn at (4, 2) and black pawn at (2, 2) beside the path | Occupied squares outside the path, decreasing column | `true` | No | `acceptsRookWithOccupiedSquaresOutsidePath` |
-| MV118 | (3, 3) → (6, 3) | White pawn at (2, 3) behind the source, black pawn at (7, 3) beyond the destination, white pawn at (4, 4) and black pawn at (5, 2) beside the path | Occupied squares outside the path, increasing row | `true` | No | `acceptsRookWithOccupiedSquaresOutsidePath` |
-| MV119 | (3, 3) → (1, 3) | White pawn at (4, 3) behind the source, black pawn at (0, 3) beyond the destination, white pawn at (2, 2) and black pawn at (2, 4) beside the path | Occupied squares outside the path, decreasing row | `true` | No | `acceptsRookWithOccupiedSquaresOutsidePath` |
+| MV116 | (3, 3) → (3, 6) | White pawn at (3, 2) behind the source, black pawn at (3, 7) beyond the destination, white pawn at (4, 4) and black pawn at (2, 5) beside the path | Occupied squares outside the path, increasing column | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideIncreasingColumnPath` |
+| MV117 | (3, 3) → (3, 1) | White pawn at (3, 4) behind the source, black pawn at (3, 0) beyond the destination, white pawn at (4, 2) and black pawn at (2, 2) beside the path | Occupied squares outside the path, decreasing column | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideDecreasingColumnPath` |
+| MV118 | (3, 3) → (6, 3) | White pawn at (2, 3) behind the source, black pawn at (7, 3) beyond the destination, white pawn at (4, 4) and black pawn at (5, 2) beside the path | Occupied squares outside the path, increasing row | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideIncreasingRowPath` |
+| MV119 | (3, 3) → (1, 3) | White pawn at (4, 3) behind the source, black pawn at (0, 3) beyond the destination, white pawn at (2, 2) and black pawn at (2, 4) beside the path | Occupied squares outside the path, decreasing row | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideDecreasingRowPath` |
 
 ### Rook: destination occupancy
 
@@ -248,22 +248,22 @@ An opposing piece at the destination can be captured but never counts as a path 
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV120 | (3, 3) → (3, 6) | White rook, destination empty | Empty destination, white rook | `true` | No | `acceptsRookToEmptyDestinationForBothColors` |
-| MV121 | (3, 3) → (3, 6) | Black rook, destination empty | Empty destination, black rook | `true` | No | `acceptsRookToEmptyDestinationForBothColors` |
-| MV122 | (3, 3) → (3, 6) | White rook, white pawn at the destination | Friendly destination several squares away | `false` | No | `rejectsRookFriendlyDestination` |
-| MV123 | (3, 3) → (3, 6) | Black rook, black pawn at the destination | Friendly destination several squares away | `false` | No | `rejectsRookFriendlyDestination` |
-| MV124 | (3, 3) → (3, 6) | White rook, black pawn at the destination, clear path | Opposing destination several squares away | `true` | No | `acceptsRookCapturableDestination` |
-| MV125 | (3, 3) → (3, 6) | Black rook, white pawn at the destination, clear path | Opposing destination several squares away | `true` | No | `acceptsRookCapturableDestination` |
-| MV126 | (3, 3) → (3, 4) | White rook, white pawn at the destination | Adjacent friendly destination | `false` | No | `rejectsRookFriendlyDestination` |
-| MV127 | (3, 3) → (4, 3) | Black rook, black pawn at the destination | Adjacent friendly destination | `false` | No | `rejectsRookFriendlyDestination` |
-| MV128 | (3, 3) → (2, 3) | White rook, black pawn at the destination | Adjacent opposing destination | `true` | No | `acceptsRookCapturableDestination` |
-| MV129 | (3, 3) → (3, 2) | Black rook, white pawn at the destination | Adjacent opposing destination | `true` | No | `acceptsRookCapturableDestination` |
-| MV130 | (3, 3) → (6, 3) | White rook, black rook at the destination | Opposing destination of a different piece type, increasing row | `true` | No | `acceptsRookCapturableDestination` |
-| MV131 | (3, 3) → (0, 3) | Black rook, black rook at the destination | Friendly destination of the same piece type, decreasing row | `false` | No | `rejectsRookFriendlyDestination` |
-| MV132 | (3, 3) → (3, 6) | White rook, black pawn at the destination, white pawn at (3, 4) | Opposing destination, friendly blocker in the path | `false` | No | `rejectsRookBlockedOpposingDestination` |
-| MV133 | (3, 3) → (3, 6) | White rook, black pawn at the destination, black pawn at (3, 5) | Opposing destination, opposing blocker in the path | `false` | No | `rejectsRookBlockedOpposingDestination` |
-| MV134 | (3, 3) → (0, 3) | White rook, black pawn at the destination, white pawn at (2, 3) | Opposing destination, friendly blocker, decreasing row | `false` | No | `rejectsRookBlockedOpposingDestination` |
-| MV135 | (0, 0) → (0, 7) | White rook, black pawn at the destination, squares between empty | Opposing destination at maximum distance is not an obstruction | `true` | No | `acceptsRookCapturableDestination` |
+| MV120 | (3, 3) → (3, 6) | White rook, destination empty | Empty destination, white rook | `true` | Yes | `acceptsRookToEmptyDestinationForBothColors` |
+| MV121 | (3, 3) → (3, 6) | Black rook, destination empty | Empty destination, black rook | `true` | Yes | `acceptsRookToEmptyDestinationForBothColors` |
+| MV122 | (3, 3) → (3, 6) | White rook, white pawn at the destination | Friendly destination several squares away | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV123 | (3, 3) → (3, 6) | Black rook, black pawn at the destination | Friendly destination several squares away | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV124 | (3, 3) → (3, 6) | White rook, black pawn at the destination, clear path | Opposing destination several squares away | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV125 | (3, 3) → (3, 6) | Black rook, white pawn at the destination, clear path | Opposing destination several squares away | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV126 | (3, 3) → (3, 4) | White rook, white pawn at the destination | Adjacent friendly destination | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV127 | (3, 3) → (4, 3) | Black rook, black pawn at the destination | Adjacent friendly destination | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV128 | (3, 3) → (2, 3) | White rook, black pawn at the destination | Adjacent opposing destination | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV129 | (3, 3) → (3, 2) | Black rook, white pawn at the destination | Adjacent opposing destination | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV130 | (3, 3) → (6, 3) | White rook, black rook at the destination | Opposing destination of a different piece type, increasing row | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV131 | (3, 3) → (0, 3) | Black rook, black rook at the destination | Friendly destination of the same piece type, decreasing row | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV132 | (3, 3) → (3, 6) | White rook, black pawn at the destination, white pawn at (3, 4) | Opposing destination, friendly blocker in the path | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV133 | (3, 3) → (3, 6) | White rook, black pawn at the destination, black pawn at (3, 5) | Opposing destination, opposing blocker in the path | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV134 | (3, 3) → (0, 3) | White rook, black pawn at the destination, white pawn at (2, 3) | Opposing destination, friendly blocker, decreasing row | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV135 | (0, 0) → (0, 7) | White rook, black pawn at the destination, squares between empty | Opposing destination at maximum distance is not an obstruction | `true` | Yes | `acceptsRookCapturableDestination` |
 
 ### Rook: board preservation
 
