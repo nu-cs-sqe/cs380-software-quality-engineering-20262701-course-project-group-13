@@ -472,14 +472,14 @@ checks the full extent of the board in every direction.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV195 | (3, 3) → (4, 3) | White queen, clear | Distance 1, row + | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV196 | (3, 3) → (2, 3) | Black queen, clear | Distance 1, row − | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV197 | (3, 3) → (3, 4) | White queen, clear | Distance 1, column + | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV198 | (3, 3) → (3, 2) | Black queen, clear | Distance 1, column − | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV199 | (3, 3) → (4, 4) | White queen, clear | Distance 1, row +, column + | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV200 | (3, 3) → (4, 2) | Black queen, clear | Distance 1, row +, column − | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV201 | (3, 3) → (2, 4) | White queen, clear | Distance 1, row −, column + | `true` | No | `acceptsAdjacentQueenMoves` |
-| MV202 | (3, 3) → (2, 2) | Black queen, clear | Distance 1, row −, column − | `true` | No | `acceptsAdjacentQueenMoves` |
+| MV195 | (3, 3) → (4, 3) | White queen, clear | Distance 1, row + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV196 | (3, 3) → (2, 3) | Black queen, clear | Distance 1, row − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV197 | (3, 3) → (3, 4) | White queen, clear | Distance 1, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV198 | (3, 3) → (3, 2) | Black queen, clear | Distance 1, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV199 | (3, 3) → (4, 4) | White queen, clear | Distance 1, row +, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV200 | (3, 3) → (4, 2) | Black queen, clear | Distance 1, row +, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV201 | (3, 3) → (2, 4) | White queen, clear | Distance 1, row −, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV202 | (3, 3) → (2, 2) | Black queen, clear | Distance 1, row −, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
 | MV203 | (1, 1) → (1, 3) | White queen, clear | Distance 2, exactly one horizontal intervening square | `true` | No | `acceptsIntermediateQueenMoves` |
 | MV204 | (1, 1) → (3, 3) | Black queen, clear | Distance 2, exactly one diagonal intervening square | `true` | No | `acceptsIntermediateQueenMoves` |
 | MV205 | (3, 4) → (0, 4) | White queen, clear | Distance 3 vertically to an edge | `true` | No | `acceptsIntermediateQueenMoves` |
@@ -576,8 +576,8 @@ MV173–MV189).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV246 | (3, 3) → (3, 6) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen straight geometry | `false` for each type | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
-| MV247 | (3, 3) → (5, 5) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry | `false` for each type | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV246 | (3, 3) → (3, 6) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen straight geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
+| MV247 | (3, 3) → (5, 5) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Proposed queen TDD increments
 

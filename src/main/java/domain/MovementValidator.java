@@ -37,6 +37,8 @@ public class MovementValidator {
                 return isRookDisplacement(rowDistance, colDistance);
             case BISHOP:
                 return isBishopDisplacement(rowDistance, colDistance);
+            case QUEEN:
+                return isRookDisplacement(rowDistance, colDistance) || isBishopDisplacement(rowDistance, colDistance);
             default:
                 return false;
         }
