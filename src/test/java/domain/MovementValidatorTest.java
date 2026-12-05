@@ -55,6 +55,11 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @Test
+    void rejectsEmptySource() {
+        assertFalse(validator.isValidMovement(new BoardStub(), 3, 3, 5, 4));
+    }
+
     private static final class BoardStub extends Board {
         private final Piece[][] pieces = new Piece[8][8];
 
