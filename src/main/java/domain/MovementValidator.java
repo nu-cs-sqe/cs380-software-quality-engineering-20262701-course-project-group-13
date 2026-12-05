@@ -13,13 +13,15 @@ public class MovementValidator {
             return false;
         }
 
+        PieceType type = source.getType();
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        if (!hasValidDisplacement(source.getType(), rowDistance, colDistance)) {
+        if (!hasValidDisplacement(type, rowDistance, colDistance)) {
             return false;
         }
 
-        if (source.getType() == PieceType.ROOK && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
+        if ((type == PieceType.ROOK || type == PieceType.BISHOP)
+                && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
 
@@ -33,6 +35,8 @@ public class MovementValidator {
                 return isKnightDisplacement(rowDistance, colDistance);
             case ROOK:
                 return isRookDisplacement(rowDistance, colDistance);
+            case BISHOP:
+                return isBishopDisplacement(rowDistance, colDistance);
             default:
                 return false;
         }
@@ -44,6 +48,10 @@ public class MovementValidator {
 
     private boolean isRookDisplacement(int rowDistance, int colDistance) {
         return (rowDistance == 0) != (colDistance == 0);
+    }
+
+    private boolean isBishopDisplacement(int rowDistance, int colDistance) {
+        return rowDistance == colDistance && rowDistance != 0;
     }
 
     private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {

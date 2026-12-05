@@ -56,6 +56,26 @@ class MovementValidatorIntegrationTest {
         assertBoardUnchanged(before);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "0, 2, 2, 4",
+        "7, 2, 5, 4"
+    })
+    void rejectsBlockedBishopMoveWithoutChangingBoard(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void rejectsFriendlyBishopMoveWithoutChangingBoard() {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, 0, 2, 1, 3));
+        assertBoardUnchanged(before);
+    }
+
     private Piece[][] snapshot() {
         Piece[][] pieces = new Piece[BOARD_SIZE][BOARD_SIZE];
         for (int row = 0; row < BOARD_SIZE; row++) {

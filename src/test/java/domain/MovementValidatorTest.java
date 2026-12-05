@@ -105,7 +105,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
+    @EnumSource(value = PieceType.class, names = {"PAWN", "QUEEN", "KING"})
     void rejectsUnsupportedPieceTypes(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
@@ -114,12 +114,21 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
+    @EnumSource(value = PieceType.class, names = {"PAWN", "QUEEN", "KING"})
     void rejectsUnsupportedPiecesOnRookGeometry(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
 
         assertFalse(validator.isValidMovement(board, 3, 3, 3, 6));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = {"PAWN", "QUEEN", "KING"})
+    void rejectsUnsupportedPiecesOnBishopGeometry(PieceType type) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(type, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 5, 5));
     }
 
     @Test
