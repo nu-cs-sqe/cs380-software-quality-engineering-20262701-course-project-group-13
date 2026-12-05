@@ -142,18 +142,18 @@ Covers all four directions at distances 1, 2, 3, 6, and 7, including board edges
 | MV53 | (3, 3) → (3, 0) | White rook at source, otherwise empty | Distance 3, decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
 | MV54 | (0, 0) → (6, 0) | White rook at source, otherwise empty | Distance 6 (maximum - 1), increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
 | MV55 | (7, 7) → (7, 1) | White rook at source, otherwise empty | Distance 6 (maximum - 1), decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
-| MV56 | (0, 0) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing row | `true` | No | `acceptsFullBoardRookMoves` |
-| MV57 | (7, 0) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing row | `true` | No | `acceptsFullBoardRookMoves` |
-| MV58 | (0, 0) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing column | `true` | No | `acceptsFullBoardRookMoves` |
-| MV59 | (0, 7) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing column | `true` | No | `acceptsFullBoardRookMoves` |
-| MV60 | (7, 7) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing row | `true` | No | `acceptsFullBoardRookMoves` |
-| MV61 | (0, 7) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing row | `true` | No | `acceptsFullBoardRookMoves` |
-| MV62 | (7, 7) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing column | `true` | No | `acceptsFullBoardRookMoves` |
-| MV63 | (7, 0) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing column | `true` | No | `acceptsFullBoardRookMoves` |
-| MV64 | (3, 0) → (3, 7) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior row | `true` | No | `acceptsFullBoardRookMoves` |
-| MV65 | (3, 7) → (3, 0) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | No | `acceptsFullBoardRookMoves` |
-| MV66 | (0, 3) → (7, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior column | `true` | No | `acceptsFullBoardRookMoves` |
-| MV67 | (7, 3) → (0, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | No | `acceptsFullBoardRookMoves` |
+| MV56 | (0, 0) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV57 | (7, 0) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV58 | (0, 0) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV59 | (0, 7) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV60 | (7, 7) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV61 | (0, 7) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV62 | (7, 7) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV63 | (7, 0) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV64 | (3, 0) → (3, 7) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV65 | (3, 7) → (3, 0) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV66 | (0, 3) → (7, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV67 | (7, 3) → (0, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | Yes | `acceptsFullBoardRookMoves` |
 
 ### Rook: invalid displacement
 
@@ -180,14 +180,14 @@ MV01–MV08 already cover the shared coordinate check before piece lookup. These
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV80 | (-1, 3) → (3, 3) | Strict Board stub | Source row below range, straight line to an in-range square | `false` | No | `rejectsRookOutOfBoundsSource` |
-| MV81 | (8, 3) → (3, 3) | Strict Board stub | Source row above range, straight line to an in-range square | `false` | No | `rejectsRookOutOfBoundsSource` |
-| MV82 | (3, -1) → (3, 3) | Strict Board stub | Source column below range, straight line to an in-range square | `false` | No | `rejectsRookOutOfBoundsSource` |
-| MV83 | (3, 8) → (3, 3) | Strict Board stub | Source column above range, straight line to an in-range square | `false` | No | `rejectsRookOutOfBoundsSource` |
-| MV84 | (0, 3) → (-1, 3) | White rook at source on the edge, otherwise empty | Rook on the top edge, row 0 → -1, one square past the boundary | `false` | No | `rejectsRookOutOfBoundsDestination` |
-| MV85 | (7, 3) → (8, 3) | White rook at source on the edge, otherwise empty | Rook on the bottom edge, row 7 → 8, one square past the boundary | `false` | No | `rejectsRookOutOfBoundsDestination` |
-| MV86 | (3, 0) → (3, -1) | White rook at source on the edge, otherwise empty | Rook on the left edge, column 0 → -1, one square past the boundary | `false` | No | `rejectsRookOutOfBoundsDestination` |
-| MV87 | (3, 7) → (3, 8) | White rook at source on the edge, otherwise empty | Rook on the right edge, column 7 → 8, one square past the boundary | `false` | No | `rejectsRookOutOfBoundsDestination` |
+| MV80 | (-1, 3) → (3, 3) | Strict Board stub | Source row below range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV81 | (8, 3) → (3, 3) | Strict Board stub | Source row above range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV82 | (3, -1) → (3, 3) | Strict Board stub | Source column below range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV83 | (3, 8) → (3, 3) | Strict Board stub | Source column above range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV84 | (0, 3) → (-1, 3) | White rook at source on the edge, otherwise empty | Rook on the top edge, row 0 → -1, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV85 | (7, 3) → (8, 3) | White rook at source on the edge, otherwise empty | Rook on the bottom edge, row 7 → 8, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV86 | (3, 0) → (3, -1) | White rook at source on the edge, otherwise empty | Rook on the left edge, column 0 → -1, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV87 | (3, 7) → (3, 8) | White rook at source on the edge, otherwise empty | Rook on the right edge, column 7 → 8, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
 
 ### Rook: short paths
 

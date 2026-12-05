@@ -42,6 +42,51 @@ class RookMovementTest {
         assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "0, 0, 7, 0",
+        "7, 0, 0, 0",
+        "0, 0, 0, 7",
+        "0, 7, 0, 0",
+        "7, 7, 0, 7",
+        "0, 7, 7, 7",
+        "7, 7, 7, 0",
+        "7, 0, 7, 7",
+        "3, 0, 3, 7",
+        "3, 7, 3, 0",
+        "0, 3, 7, 3",
+        "7, 3, 0, 3"
+    })
+    void acceptsFullBoardRookMoves(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithRook(Color.WHITE, fromRow, fromCol);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "-1, 3, 3, 3",
+        "8, 3, 3, 3",
+        "3, -1, 3, 3",
+        "3, 8, 3, 3"
+    })
+    void rejectsRookOutOfBoundsSource(int fromRow, int fromCol, int toRow, int toCol) {
+        assertFalse(validator.isValidMovement(new BoardStub(), fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "0, 3, -1, 3",
+        "7, 3, 8, 3",
+        "3, 0, 3, -1",
+        "3, 7, 3, 8"
+    })
+    void rejectsRookOutOfBoundsDestination(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithRook(Color.WHITE, fromRow, fromCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
     @Test
     void rejectsRookSameSquare() {
         BoardStub board = boardWithRook(Color.WHITE, 3, 3);
