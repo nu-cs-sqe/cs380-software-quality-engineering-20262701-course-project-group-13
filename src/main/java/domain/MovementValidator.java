@@ -8,13 +8,21 @@ public class MovementValidator {
             return false;
         }
 
-        if (board.getPieceAt(fromRow, fromCol) == null) {
+        Piece source = board.getPieceAt(fromRow, fromCol);
+        if (source == null) {
             return false;
         }
 
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
+        boolean knightDisplacement = (rowDistance == 2 && colDistance == 1)
+                || (rowDistance == 1 && colDistance == 2);
+        if (!knightDisplacement) {
+            return false;
+        }
+
+        Piece destination = board.getPieceAt(toRow, toCol);
+        return destination == null || destination.getColor() != source.getColor();
     }
 
     private boolean isInBounds(int row, int col) {

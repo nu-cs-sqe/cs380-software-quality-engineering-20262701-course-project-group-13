@@ -96,7 +96,7 @@ minus source.
 | ID | Source → destination | Board state | Expected output | Implemented? | Planned test |
 | --- | --- | --- | --- | --- | --- |
 | MV32 | `(3, 3) → (5, 4)` | Empty source and destination | `false` | Yes | `rejectsEmptySource` |
-| MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | No | `rejectsFriendlyDestination` |
+| MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | No | `acceptsJumpWithoutChangingBoard` |
 | MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, rook, bishop, queen, or king, tested once per type | `false` for each type | No | `rejectsUnsupportedPieceTypes` |
