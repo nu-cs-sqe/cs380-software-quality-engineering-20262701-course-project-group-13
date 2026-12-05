@@ -1,17 +1,18 @@
 package domain;
 
 public class Board {
+    private static final int BOARD_SIZE = 8;
     private static final int BLACK_BACK_RANK_ROW = 0;
     private static final int BLACK_PAWN_ROW = 1;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK_ROW = 7;
 
-    private final Piece[][] squares = new Piece[8][8];
+    private final Piece[][] squares = new Piece[BOARD_SIZE][BOARD_SIZE];
 
     public void setupStartingPosition() {
         PieceType[] backRank = {
-                PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
-                PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
+            PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
+            PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
         };
 
         for (int col = 0; col < backRank.length; col++) {

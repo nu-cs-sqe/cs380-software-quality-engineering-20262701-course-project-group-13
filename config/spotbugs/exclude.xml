@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<FindBugsFilter>
+    <!-- Rendering reads the live Board. BVA cases G03 and G04 verify its identity across calls and resets. -->
+    <Match>
+        <Class name="domain.Game"/>
+        <Method name="getBoard" params="" returns="domain.Board"/>
+        <Field name="board" type="domain.Board"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+
+    <!-- These assertThrows lambdas call getPieceAt for its bounds exception. -->
+    <Match>
+        <Class name="domain.BoardTest"/>
+        <Method name="~lambda\$(rejectsRowBelowZero|rejectsOutOfBoundsCoordinates)\$[0-9]+"/>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
+    </Match>
+</FindBugsFilter>

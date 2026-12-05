@@ -12,6 +12,8 @@
 - Gradle 8.10
 - JaCoCo 0.8.12
 - PIT 1.15.0
+- Checkstyle 10.17.0
+- SpotBugs 4.8.6 (Gradle plugin 6.0.26)
 
 ## Testing
 
@@ -53,6 +55,21 @@ The HTML report is available at:
 The project targets 100% mutation coverage, excluding
 documented equivalent mutants.
 
+### Static Analysis
+
+Checkstyle checks Java source conventions and SpotBugs analyzes compiled
+bytecode for potential defects.
+
+```bash
+bash gradlew checkstyleMain checkstyleTest
+bash gradlew spotbugsMain spotbugsTest
+```
+
+Checkstyle writes HTML and XML reports to `build/reports/checkstyle/`.
+SpotBugs writes HTML reports to `build/reports/spotbugs/`.
+See the [proposed coding standards](docs/coding-standards.md) for the rules
+and guidance on reviewing findings.
+
 ### Full Quality Verification
 
 ```bash
@@ -62,10 +79,10 @@ bash gradlew clean build pitest
 ## Continuous Integration
 
 GitHub Actions runs automated tests, cyclomatic coverage
-verification, and mutation testing on pull requests
+verification, Checkstyle, SpotBugs, and mutation testing on pull requests
 and pushes to main.
 
-JUnit, JaCoCo, and PIT reports are uploaded as
+JUnit, JaCoCo, PIT, Checkstyle, and SpotBugs reports are uploaded as
 GitHub Actions artifacts.
 
 ## Quality Baseline
@@ -91,6 +108,14 @@ are currently configured.
 No equivalent mutants identified at the initial baseline.
 PIT currently targets the domain package.
 
-### Others
+### Checkstyle
 
-N/A
+The proposed `MagicNumber` exception applies only under `src/test/java/`.
+Explicit numerical BVA inputs and expected values keep tests independent of
+production constants.
+
+### SpotBugs
+
+The filter covers the live-board getter used by the rendering design and two
+bounds-exception assertions that intentionally ignore return values.
+[Finding rationale and scope](docs/coding-standards.md#spotbugs)

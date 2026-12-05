@@ -11,11 +11,11 @@ public class Piece {
         this.color = Objects.requireNonNull(color, "color");
     }
 
-    public PieceType getType(){
+    public PieceType getType() {
         return type;
     }
 
-    public Color getColor(){
+    public Color getColor() {
         return color;
     }
 }
