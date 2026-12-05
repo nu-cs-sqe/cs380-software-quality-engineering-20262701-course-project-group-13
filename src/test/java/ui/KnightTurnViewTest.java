@@ -33,8 +33,8 @@ class KnightTurnViewTest {
             String white = language.equals("es") ? "Juegan las blancas" : "White to move";
             String black = language.equals("es") ? "Juegan las negras" : "Black to move";
             String error = language.equals("es")
-                    ? "Movimiento de caballo no válido. Elige otra casilla."
-                    : "Invalid knight move. Choose another square.";
+                    ? "Movimiento no válido. Elige otra casilla."
+                    : "Invalid move. Choose another square.";
             Piece knight = fixture.board.get().getPieceAt(7, 1);
 
             square(fixture, 0, 1).doClick();
@@ -94,6 +94,59 @@ class KnightTurnViewTest {
                     assertFalse(square(fixture, row, col).isSelected());
                 }
             }
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void playsRookAndBishopThroughSquareButtons(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            boolean spanish = language.equals("es");
+            String white = spanish ? "Juegan las blancas" : "White to move";
+            String black = spanish ? "Juegan las negras" : "Black to move";
+            String prompt = spanish ? "Selecciona una pieza y después su destino."
+                    : "Select a piece, then choose a destination.";
+            String error = spanish ? "Movimiento no válido. Elige otra casilla."
+                    : "Invalid move. Choose another square.";
+            assertEquals(prompt, label(fixture, "statusLabel").getText());
+
+            square(fixture, 7, 0).doClick();
+            assertTrue(square(fixture, 7, 0).isSelected());
+            square(fixture, 5, 0).doClick();
+            assertTrue(square(fixture, 7, 0).isSelected());
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            assertEquals(error, label(fixture, "statusLabel").getText());
+            assertNotNull(square(fixture, 7, 0).getIcon());
+            assertNull(square(fixture, 5, 0).getIcon());
+
+            clickMove(fixture, 7, 1, 5, 2);
+            clickMove(fixture, 0, 1, 2, 2);
+            Piece rook = fixture.board.get().getPieceAt(7, 0);
+            clickMove(fixture, 7, 0, 7, 1);
+
+            assertSame(rook, fixture.board.get().getPieceAt(7, 1));
+            assertNull(square(fixture, 7, 0).getIcon());
+            assertNotNull(square(fixture, 7, 1).getIcon());
+            assertEquals(black, label(fixture, "turnLabel").getText());
+            assertEquals(prompt, label(fixture, "statusLabel").getText());
+
+            clickMove(fixture, 0, 6, 2, 5);
+            clickMove(fixture, 5, 2, 3, 3);
+            clickMove(fixture, 2, 2, 0, 1);
+            clickMove(fixture, 3, 3, 1, 4);
+            Piece bishop = fixture.board.get().getPieceAt(0, 5);
+            assertNotNull(fixture.board.get().getPieceAt(1, 4));
+            square(fixture, 0, 5).doClick();
+            assertTrue(square(fixture, 0, 5).isSelected());
+            square(fixture, 1, 4).doClick();
+
+            assertSame(bishop, fixture.board.get().getPieceAt(1, 4));
+            assertNull(square(fixture, 0, 5).getIcon());
+            assertNotNull(square(fixture, 1, 4).getIcon());
+            assertFalse(square(fixture, 1, 4).isSelected());
+            assertEquals(30, countIcons(fixture));
+            assertEquals(white, label(fixture, "turnLabel").getText());
         });
     }
 

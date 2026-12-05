@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GameMovementTest {
     @Test
-    void selectsOnlyActiveKnights() {
+    void selectsActiveKnights() {
         Game game = new Game();
 
         assertTrue(game.canSelectPiece(7, 1));
@@ -26,7 +26,7 @@ class GameMovementTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 0", "7, 2", "7, 3", "7, 4", "7, 7"})
+    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 3", "7, 4"})
     void rejectsUnselectableSquares(int row, int col) {
         assertFalse(new Game().canSelectPiece(row, col));
     }
@@ -113,6 +113,43 @@ class GameMovementTest {
                 }
             }
         }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0", "2", "5", "7"})
+    void selectsActiveSlidingPieces(int col) {
+        Game game = new Game();
+
+        assertTrue(game.canSelectPiece(7, col));
+        assertFalse(game.canSelectPiece(0, col));
+        assertTrue(game.tryMove(7, 1, 5, 2));
+        assertTrue(game.canSelectPiece(0, col));
+        assertFalse(game.canSelectPiece(7, col));
+    }
+
+    @Test
+    void movesRookAfterKnightClearsPath() {
+        Game game = new Game();
+        play(game, new int[][] {{7, 1, 5, 2}, {0, 1, 2, 2}});
+
+        assertTransfer(game, 7, 0, 7, 1, Color.BLACK);
+    }
+
+    @Test
+    void bishopCapturesAfterKnightOpensDiagonal() {
+        Game game = new Game();
+        play(game, new int[][] {{7, 1, 5, 2}, {0, 1, 2, 2}, {5, 2, 3, 3}, {2, 2, 0, 1}, {3, 3, 1, 4}});
+        assertRejected(game, 0, 5, 2, 3);
+
+        assertTransfer(game, 0, 5, 1, 4, Color.WHITE);
+
+        assertEquals(30, countPieces(game.getBoard()));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0, 0", "2, 4"})
+    void rejectsBlockedSlidingMoves(int fromCol, int toCol) {
+        assertRejected(new Game(), 7, fromCol, 5, toCol);
     }
 
     private static Game prepareCapture(Color color) {
