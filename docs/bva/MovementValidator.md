@@ -532,14 +532,14 @@ pieces check that only the traversed squares influence obstruction.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV227 | (1, 3) → (3, 3) | White blocker at (2, 3), empty destination | Row +, sole intervening square, friendly | `false` | No | `rejectsQueenWithSingleBlocker` |
-| MV228 | (7, 3) → (0, 3) | Black blocker at (6, 3), empty destination | Row −, maximum distance, opposing first blocker | `false` | No | `rejectsQueenWithSingleBlocker` |
-| MV229 | (3, 0) → (3, 7) | Black blocker at (3, 3), empty destination | Column +, middle blocker on a maximum path | `false` | No | `rejectsQueenWithSingleBlocker` |
-| MV230 | (3, 6) → (3, 2) | White blocker at (3, 3), black pawn at destination | Column −, last blocker before opposing destination | `false` | No | `rejectsQueenBlockedOpposingDestination` |
-| MV231 | (1, 1) → (3, 3) | Black queen, white blocker at (2, 2), empty destination | Row +, column +, sole intervening square, opposing | `false` | No | `rejectsQueenWithSingleBlocker` |
-| MV232 | (0, 7) → (7, 0) | White blocker at (1, 6) and black blocker at (4, 3), empty destination | Row +, column −, multiple blockers on maximum diagonal | `false` | No | `rejectsQueenWithMultipleBlockers` |
-| MV233 | (6, 1) → (3, 4) | Black queen, white blocker at (4, 3), white pawn at destination | Row −, column +, last blocker and destination both opposing | `false` | No | `rejectsQueenBlockedOpposingDestination` |
-| MV234 | (7, 7) → (0, 0) | White blocker at (4, 4), empty destination | Row −, column −, middle blocker on maximum diagonal | `false` | No | `rejectsQueenWithSingleBlocker` |
+| MV227 | (1, 3) → (3, 3) | White blocker at (2, 3), empty destination | Row +, sole intervening square, friendly | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV228 | (7, 3) → (0, 3) | Black blocker at (6, 3), empty destination | Row −, maximum distance, opposing first blocker | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV229 | (3, 0) → (3, 7) | Black blocker at (3, 3), empty destination | Column +, middle blocker on a maximum path | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV230 | (3, 6) → (3, 2) | White blocker at (3, 3), black pawn at destination | Column −, last blocker before opposing destination | `false` | Yes | `rejectsQueenBlockedOpposingDestination` |
+| MV231 | (1, 1) → (3, 3) | Black queen, white blocker at (2, 2), empty destination | Row +, column +, sole intervening square, opposing | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV232 | (0, 7) → (7, 0) | White blocker at (1, 6) and black blocker at (4, 3), empty destination | Row +, column −, multiple blockers on maximum diagonal | `false` | Yes | `rejectsQueenWithMultipleBlockers` |
+| MV233 | (6, 1) → (3, 4) | Black queen, white blocker at (4, 3), white pawn at destination | Row −, column +, last blocker and destination both opposing | `false` | Yes | `rejectsQueenBlockedOpposingDestination` |
+| MV234 | (7, 7) → (0, 0) | White blocker at (4, 4), empty destination | Row −, column −, middle blocker on maximum diagonal | `false` | Yes | `rejectsQueenWithSingleBlocker` |
 | MV235 | (3, 2) → (3, 5) | White pawn at (3, 1), black pawn at (3, 6), white pawn at (2, 4), empty destination | Occupied squares behind, beyond, and beside a straight path | `true` | No | `acceptsQueenWithPiecesOutsideStraightPath` |
 | MV236 | (5, 2) → (2, 5) | Black queen, white pawns at (4, 2) and (5, 3), empty destination | Occupancy along either single axis beside the diagonal | `true` | No | `acceptsQueenWithPiecesOutsideDiagonalPath` |
 

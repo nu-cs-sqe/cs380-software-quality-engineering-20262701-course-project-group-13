@@ -20,7 +20,7 @@ public class MovementValidator {
             return false;
         }
 
-        if ((type == PieceType.ROOK || type == PieceType.BISHOP)
+        if ((type == PieceType.ROOK || type == PieceType.BISHOP || type == PieceType.QUEEN)
                 && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
