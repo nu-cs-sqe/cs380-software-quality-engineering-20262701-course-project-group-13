@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RookMovementTest {
@@ -311,6 +312,43 @@ class RookMovementTest {
         placePawn(board, blockerColor, blockerRow, blockerCol);
 
         assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
+    }
+
+    @Test
+    void acceptsRookMoveWithoutChangingBoard() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 3, 6));
+        assertBoardUnchanged(board, before);
+    }
+
+    @Test
+    void acceptsRookCaptureWithoutChangingBoard() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+        placePawn(board, Color.BLACK, 3, 6);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 3, 6));
+        assertBoardUnchanged(board, before);
+    }
+
+    private Piece[][] snapshot(BoardStub board) {
+        Piece[][] pieces = new Piece[8][8];
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                pieces[row][col] = board.getPieceAt(row, col);
+            }
+        }
+        return pieces;
+    }
+
+    private void assertBoardUnchanged(BoardStub board, Piece[][] before) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                assertSame(before[row][col], board.getPieceAt(row, col), "Changed square (" + row + ", " + col + ")");
+            }
+        }
     }
 
     private void placePawn(BoardStub board, Color color, int row, int col) {

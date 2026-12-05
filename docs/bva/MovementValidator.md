@@ -271,11 +271,11 @@ The starting position leaves every rook blocked or facing a friendly piece, and 
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV136 | (0, 0) → (3, 0) | Real starting board, black rook at the source, black pawn at (1, 0) | Invalid blocked move on a real board | `false`, all 64 squares retain their original piece references | No | `rejectsBlockedRookMoveWithoutChangingBoard` |
-| MV137 | (7, 7) → (6, 7) | Real starting board, white rook at the source, white pawn at the destination | Invalid friendly destination on a real board | `false`, all 64 squares retain their original piece references | No | `rejectsFriendlyRookMoveWithoutChangingBoard` |
-| MV138 | (7, 0) → (0, 0) | Real starting board, white rook at the source, black rook at the destination, white pawn at (6, 0) | Blocked move toward an opposing destination on a real board | `false`, all 64 squares retain their original piece references | No | `rejectsBlockedRookMoveWithoutChangingBoard` |
-| MV139 | (3, 3) → (3, 6) | White rook, otherwise empty, Board stub | Valid move leaves the board unchanged | `true`, all 64 squares retain their original piece references | No | `acceptsRookMoveWithoutChangingBoard` |
-| MV140 | (3, 3) → (3, 6) | White rook, black pawn at the destination, Board stub | Accepted capture destination leaves the board unchanged | `true`, all 64 squares retain their original piece references | No | `acceptsRookCaptureWithoutChangingBoard` |
+| MV136 | (0, 0) → (3, 0) | Real starting board, black rook at the source, black pawn at (1, 0) | Invalid blocked move on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsBlockedRookMoveWithoutChangingBoard` |
+| MV137 | (7, 7) → (6, 7) | Real starting board, white rook at the source, white pawn at the destination | Invalid friendly destination on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyRookMoveWithoutChangingBoard` |
+| MV138 | (7, 0) → (0, 0) | Real starting board, white rook at the source, black rook at the destination, white pawn at (6, 0) | Blocked move toward an opposing destination on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsBlockedRookMoveWithoutChangingBoard` |
+| MV139 | (3, 3) → (3, 6) | White rook, otherwise empty, Board stub | Valid move leaves the board unchanged | `true`, all 64 squares retain their original piece references | Yes | `acceptsRookMoveWithoutChangingBoard` |
+| MV140 | (3, 3) → (3, 6) | White rook, black pawn at the destination, Board stub | Accepted capture destination leaves the board unchanged | `true`, all 64 squares retain their original piece references | Yes | `acceptsRookCaptureWithoutChangingBoard` |
 
 ### Regression
 
