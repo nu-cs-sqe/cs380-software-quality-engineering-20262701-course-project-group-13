@@ -46,17 +46,17 @@ These cases are planned in `KnightTurnControllerTest`.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| C09 | `handleSquareClick` | Before language/start | IllegalStateException; no callback | No | `requiresStartedGameBeforeClick` |
-| C10 | `handleSquareClick` | No selection; active knight clicked | Selected coordinates reported; board/turn unchanged | No | `selectsActiveKnight` |
-| C11 | `handleSquareClick` | No selection; empty, opponent, unsupported piece, or out-of-bounds square | No selection or state change | No | `ignoresUnselectableFirstClick` |
-| C12 | `handleSquareClick` | Selected knight clicked again | Selection becomes (-1,-1); next empty click does not move | No | `clickingSelectedKnightDeselects` |
-| C13 | `handleSquareClick` | Another active knight clicked | Selection moves to that knight | No | `canReselectAnotherKnight` |
-| C14 | `handleSquareClick` | Valid destination after selection, White then Black | Two real moves; each clears selection, refreshes board and switches turns | No | `playsAlternatingKnightTurns` |
-| C15 | `handleSquareClick` | Invalid destination after selection, including each out-of-bounds axis | Board/turn/selection preserved; localized error; valid retry succeeds | No | `invalidDestinationKeepsSelection` |
-| C16 | `newGame` | Selected/moved game or game with error | Fresh board, White active, no selection; locale retained | No | `newGameClearsSelectionAndErrors` |
-| C17 | `startGame` | New locale chosen after selection | Fresh board, new locale, no selection | No | `startingAgainClearsSelection` |
-| C18 | `startGame(null)` | Selected Spanish knight | Exception; existing selection and locale remain usable | No | `nullLocalePreservesSelection` |
-| C19 | Optional view callbacks | View implements only showGame | Start/select/invalid attempt do not require extra callbacks | No | `optionalViewCallbacksRemainUsable` |
+| C09 | `handleSquareClick` | Before language/start | IllegalStateException; no callback | Yes | `requiresStartedGameBeforeClick` |
+| C10 | `handleSquareClick` | No selection; active knight clicked | Selected coordinates reported; board/turn unchanged | Yes | `selectsActiveKnight` |
+| C11 | `handleSquareClick` | No selection; empty, opponent, unsupported piece, or out-of-bounds square | No selection or state change | Yes | `ignoresUnselectableFirstClick` |
+| C12 | `handleSquareClick` | Selected knight clicked again | Selection becomes (-1,-1); next empty click does not move | Yes | `clickingSelectedKnightDeselects` |
+| C13 | `handleSquareClick` | Another active knight clicked | Selection moves to that knight | Yes | `canReselectAnotherKnight` |
+| C14 | `handleSquareClick` | Valid destination after selection, White then Black | Two real moves; each clears selection, refreshes board and switches turns | Yes | `playsAlternatingKnightTurns` |
+| C15 | `handleSquareClick` | Invalid destination after selection, including each out-of-bounds axis | Board/turn/selection preserved; localized error; valid retry succeeds | Yes | `invalidDestinationKeepsSelection` |
+| C16 | `newGame` | Selected/moved game or game with error | Fresh board, White active, no selection; locale retained | Yes | `newGameClearsSelectionAndErrors` |
+| C17 | `startGame` | New locale chosen after selection | Fresh board, new locale, no selection | Yes | `startingAgainClearsSelection` |
+| C18 | `startGame(null)` | Selected Spanish knight | Exception; existing selection and locale remain usable | Yes | `nullLocalePreservesSelection` |
+| C19 | Optional view callbacks | View implements only showGame | Start/select/invalid attempt do not require extra callbacks | Yes | `optionalViewCallbacksRemainUsable` |
 
 The Swing integration checks will click real square buttons, inspect the
 selection highlight and localized turn/error labels, execute a capture through

@@ -31,7 +31,7 @@ editing Java. The initial languages are English and Spanish.
 | M10 | `supportedLocales` | Attempt to append another locale | Throws `UnsupportedOperationException` | Yes | `configuredLocalesAreReadOnly` |
 | M11 | Resource bundles | Compare English and Spanish files directly | Same complete key set, nonblank translations, every key loadable | Yes | `bundlesHaveMatchingKeys` |
 | M12 | Constructor, `text` | Test-only French bundle | French title loaded without language-specific Java code; missing keys use base | Yes | `loadsAdditionalBundleWithoutCodeChanges` |
-| M13 | `text` | Invalid knight destination in English or Spanish | Localized retry message | No | `KnightTurnControllerTest.invalidDestinationKeepsSelection` |
+| M13 | `text` | Invalid knight destination in English or Spanish | Localized retry message | Yes | `KnightTurnControllerTest.invalidDestinationKeepsSelection` |
 
 Tests are in `src/test/java/application/MessagesTest.java`. The French bundle
 is a test fixture, not an advertised third production language.
