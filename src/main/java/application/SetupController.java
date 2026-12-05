@@ -27,4 +27,8 @@ public class SetupController {
         game.startNewGame();
         view.showGame(game.getBoard(), game.getActiveColor(), messages);
     }
+
+    public void handleSquareClick(int row, int col) {
+        // Implement after the selection and turn tests fail.
+    }
 }
