@@ -9,7 +9,7 @@ public class MovementValidator {
         }
 
         Piece source = board.getPieceAt(fromRow, fromCol);
-        if (source == null) {
+        if (source == null || source.getType() != PieceType.KNIGHT) {
             return false;
         }
 
