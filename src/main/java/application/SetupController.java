@@ -33,13 +33,13 @@ public class SetupController {
     public void handleSquareClick(int row, int col) {
         requireStartedGame();
         if (game.canSelectPiece(row, col)) {
-            selectKnight(row, col);
+            selectPiece(row, col);
         } else if (selectedRow != NO_SELECTION) {
             attemptMove(row, col);
         }
     }
 
-    private void selectKnight(int row, int col) {
+    private void selectPiece(int row, int col) {
         if (row == selectedRow && col == selectedCol) {
             clearSelection();
         } else {

@@ -57,8 +57,8 @@ Test names below refer to `GameMovementTest`.
 | G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | Yes | `capturesOpposingPieceForBothColors` |
 | G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | Yes | `resetAfterPlayRestoresStartingPosition` |
 | G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | Yes | `selectsKnightOnFileBoundary` |
-| G16 | `canSelectPiece` | Starting board, each rook/bishop file, both colors on their respective turns | Only the active color can select its rooks and bishops | No | `selectsActiveSlidingPieces` |
-| G17 | `tryMove` | White a1-b1 after the b1 knight moves and Black completes a turn | Rook moves, source clears, other squares stay unchanged, Black active | No | `movesRookAfterKnightClearsPath` |
-| G18 | `tryMove` | After White captures on e7 with a knight, Black plays bishop f8-e7 | Bishop replaces opponent, source clears, other squares stay unchanged, White active | No | `bishopCapturesAfterKnightOpensDiagonal` |
-| G19 | `tryMove` | White a1-a3 through its pawn or c1-e3 through its pawn | False, board/turn unchanged | No | `rejectsBlockedSlidingMoves` |
-| G20 | `tryMove` | Black bishop f8-d6 through the opposing knight on e7 | False, board/turn unchanged | No | `bishopCapturesAfterKnightOpensDiagonal` |
+| G16 | `canSelectPiece` | Starting board, each rook/bishop file, both colors on their respective turns | Only the active color can select its rooks and bishops | Yes | `selectsActiveSlidingPieces` |
+| G17 | `tryMove` | White a1-b1 after the b1 knight moves and Black completes a turn | Rook moves, source clears, other squares stay unchanged, Black active | Yes | `movesRookAfterKnightClearsPath` |
+| G18 | `tryMove` | After White captures on e7 with a knight, Black plays bishop f8-e7 | Bishop replaces opponent, source clears, other squares stay unchanged, White active | Yes | `bishopCapturesAfterKnightOpensDiagonal` |
+| G19 | `tryMove` | White a1-a3 through its pawn or c1-e3 through its pawn | False, board/turn unchanged | Yes | `rejectsBlockedSlidingMoves` |
+| G20 | `tryMove` | Black bishop f8-d6 through the opposing knight on e7 | False, board/turn unchanged | Yes | `bishopCapturesAfterKnightOpensDiagonal` |

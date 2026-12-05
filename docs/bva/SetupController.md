@@ -67,4 +67,4 @@ exercise the Play a Turn feature in addition to the existing New Game feature.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| C20 | `handleSquareClick` | English and Spanish boards, select a rook and attempt a blocked move, move that rook once its path clears, then capture with a bishop | Highlights and prompts match the active locale, the blocked move preserves the turn and selection, successful moves update pieces and turn | No | `KnightTurnViewTest.playsRookAndBishopThroughSquareButtons` |
+| C20 | `handleSquareClick` | English and Spanish boards, select a rook and attempt a blocked move, move that rook once its path clears, then capture with a bishop | Highlights and prompts match the active locale, the blocked move preserves the turn and selection, successful moves update pieces and turn | Yes | `KnightTurnViewTest.playsRookAndBishopThroughSquareButtons` |
