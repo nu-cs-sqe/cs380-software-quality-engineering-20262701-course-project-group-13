@@ -161,18 +161,18 @@ Every destination is in bounds and empty, so only the displacement can cause rej
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV68 | (3, 3) → (3, 3) | White rook at source, otherwise empty | Zero displacement | `false` | No | `rejectsRookSameSquare` |
-| MV69 | (3, 3) → (4, 4) | White rook at source, otherwise empty | Adjacent diagonal | `false` | No | `rejectsRookDiagonalMoves` |
-| MV70 | (3, 3) → (2, 2) | White rook at source, otherwise empty | Adjacent diagonal, opposite direction | `false` | No | `rejectsRookDiagonalMoves` |
-| MV71 | (3, 3) → (5, 5) | White rook at source, otherwise empty | Wider diagonal | `false` | No | `rejectsRookDiagonalMoves` |
-| MV72 | (3, 3) → (6, 0) | White rook at source, otherwise empty | Wider anti-diagonal | `false` | No | `rejectsRookDiagonalMoves` |
-| MV73 | (3, 3) → (5, 4) | White rook at source, otherwise empty | Knight displacement (+2, +1) | `false` | No | `rejectsRookKnightDisplacements` |
-| MV74 | (3, 3) → (4, 5) | White rook at source, otherwise empty | Knight displacement (+1, +2) | `false` | No | `rejectsRookKnightDisplacements` |
-| MV75 | (3, 3) → (1, 2) | White rook at source, otherwise empty | Knight displacement (-2, -1) | `false` | No | `rejectsRookKnightDisplacements` |
-| MV76 | (3, 3) → (2, 1) | White rook at source, otherwise empty | Knight displacement (-1, -2) | `false` | No | `rejectsRookKnightDisplacements` |
-| MV77 | (3, 3) → (6, 4) | White rook at source, otherwise empty | Both axes change, (+3, +1) | `false` | No | `rejectsRookOtherNonStraightMoves` |
-| MV78 | (3, 3) → (7, 0) | White rook at source, otherwise empty | Both axes change, (+4, -3) | `false` | No | `rejectsRookOtherNonStraightMoves` |
-| MV79 | (0, 0) → (7, 7) | White rook at source, otherwise empty | Longest diagonal, distance 7 on both axes | `false` | No | `rejectsRookDiagonalMoves` |
+| MV68 | (3, 3) → (3, 3) | White rook at source, otherwise empty | Zero displacement | `false` | Yes | `rejectsRookSameSquare` |
+| MV69 | (3, 3) → (4, 4) | White rook at source, otherwise empty | Adjacent diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV70 | (3, 3) → (2, 2) | White rook at source, otherwise empty | Adjacent diagonal, opposite direction | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV71 | (3, 3) → (5, 5) | White rook at source, otherwise empty | Wider diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV72 | (3, 3) → (6, 0) | White rook at source, otherwise empty | Wider anti-diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV73 | (3, 3) → (5, 4) | White rook at source, otherwise empty | Knight displacement (+2, +1) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV74 | (3, 3) → (4, 5) | White rook at source, otherwise empty | Knight displacement (+1, +2) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV75 | (3, 3) → (1, 2) | White rook at source, otherwise empty | Knight displacement (-2, -1) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV76 | (3, 3) → (2, 1) | White rook at source, otherwise empty | Knight displacement (-1, -2) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV77 | (3, 3) → (6, 4) | White rook at source, otherwise empty | Both axes change, (+3, +1) | `false` | Yes | `rejectsRookOtherNonStraightMoves` |
+| MV78 | (3, 3) → (7, 0) | White rook at source, otherwise empty | Both axes change, (+4, -3) | `false` | Yes | `rejectsRookOtherNonStraightMoves` |
+| MV79 | (0, 0) → (7, 7) | White rook at source, otherwise empty | Longest diagonal, distance 7 on both axes | `false` | Yes | `rejectsRookDiagonalMoves` |
 
 ### Rook: coordinate boundaries
 

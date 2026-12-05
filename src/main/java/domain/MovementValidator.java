@@ -28,7 +28,7 @@ public class MovementValidator {
             case KNIGHT:
                 return isKnightDisplacement(rowDistance, colDistance);
             case ROOK:
-                return true;
+                return isRookDisplacement(rowDistance, colDistance);
             default:
                 return false;
         }
@@ -36,6 +36,10 @@ public class MovementValidator {
 
     private boolean isKnightDisplacement(int rowDistance, int colDistance) {
         return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
+    }
+
+    private boolean isRookDisplacement(int rowDistance, int colDistance) {
+        return (rowDistance == 0) != (colDistance == 0);
     }
 
     private boolean isInBounds(int row, int col) {
