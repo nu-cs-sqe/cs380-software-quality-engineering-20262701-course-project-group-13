@@ -1,8 +1,10 @@
 package domain;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RookMovementTest {
@@ -38,6 +40,51 @@ class RookMovementTest {
         BoardStub board = boardWithRook(Color.WHITE, fromRow, fromCol);
 
         assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @Test
+    void rejectsRookSameSquare() {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 3, 3));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3, 3, 4, 4",
+        "3, 3, 2, 2",
+        "3, 3, 5, 5",
+        "3, 3, 6, 0",
+        "0, 0, 7, 7"
+    })
+    void rejectsRookDiagonalMoves(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithRook(Color.WHITE, fromRow, fromCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "5, 4",
+        "4, 5",
+        "1, 2",
+        "2, 1"
+    })
+    void rejectsRookKnightDisplacements(int toRow, int toCol) {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "6, 4",
+        "7, 0"
+    })
+    void rejectsRookOtherNonStraightMoves(int toRow, int toCol) {
+        BoardStub board = boardWithRook(Color.WHITE, 3, 3);
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
     }
 
     private BoardStub boardWithRook(Color color, int row, int col) {
