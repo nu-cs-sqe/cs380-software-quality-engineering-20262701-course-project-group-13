@@ -101,7 +101,7 @@ minus source.
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | Yes | `acceptsJumpWithoutChangingBoard` |
-| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, bishop, queen, or king, tested once per type. Revised for rook support: ROOK was removed here and is covered by MV42–MV140 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, queen, or king, tested once per type. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyMoveWithoutChangingBoard` |
 | MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
@@ -283,8 +283,8 @@ MV01–MV41 and their tests stay unchanged. The knight cases above them keep run
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV141 | (3, 3) → (5, 4) | Pawn, bishop, queen, or king at the source, once per type | Revised MV36: ROOK is now supported, so it leaves the unsupported partition | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
-| MV142 | (3, 3) → (3, 6) | Pawn, bishop, queen, or king at the source, clear path, destination empty | Unsupported pieces must not inherit rook geometry | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
+| MV141 | (3, 3) → (5, 4) | Pawn, queen, or king at the source, once per type | Revised MV36 for rook support and narrowed again for bishop support. MV164 covers bishop rejection on this displacement | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV142 | (3, 3) → (3, 6) | Pawn, queen, or king at the source, once per type, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
 | MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
 | MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
 
@@ -304,7 +304,7 @@ are pawns unless specified. The stub overrides lookup and rejects setup calls.
 Its inherited construction still allocates the real Board's unused backing
 array, and fixtures use real `Piece` instances. Coordinate order is
 `(row, col)`. Method names refer to the planned `BishopMovementTest` except
-where another test class is named. Every new case is pending implementation.
+where another test class is named. `Yes` marks a case whose automated test is implemented and passing.
 
 ### Bishop diagonal geometry
 
