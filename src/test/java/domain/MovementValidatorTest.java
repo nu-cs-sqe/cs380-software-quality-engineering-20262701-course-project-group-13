@@ -21,24 +21,43 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(new BoardStub(), fromRow, fromCol, toRow, toCol));
     }
 
-    @Test
-    void acceptsKnightDirections() {
-        BoardStub board = new BoardStub();
-        board.place(3, 3, new Piece(PieceType.KNIGHT, Color.WHITE));
+    @ParameterizedTest
+    @CsvSource({
+        "0, 0, 1, 2",
+        "1, 2, 0, 0",
+        "7, 7, 6, 5",
+        "6, 5, 7, 7",
+        "2, 0, 0, 1",
+        "0, 1, 2, 0",
+        "5, 7, 7, 6",
+        "7, 6, 5, 7"
+    })
+    void acceptsInBoundsEdgeAndCornerMoves(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithWhiteKnight(fromRow, fromCol);
 
-        assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
     @ParameterizedTest
     @CsvSource({
-        "0, 0, 1, 2",
-        "7, 7, 6, 5"
+        "5, 4",
+        "5, 2",
+        "1, 4",
+        "1, 2",
+        "4, 5",
+        "4, 1",
+        "2, 5",
+        "2, 1"
     })
-    void acceptsInBoundsEdgeAndCornerMoves(int fromRow, int fromCol, int toRow, int toCol) {
-        BoardStub board = new BoardStub();
-        board.place(fromRow, fromCol, new Piece(PieceType.KNIGHT, Color.WHITE));
+    void acceptsKnightDirections(int toRow, int toCol) {
+        assertTrue(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
+    }
 
-        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    private BoardStub boardWithWhiteKnight(int row, int col) {
+        BoardStub board = new BoardStub();
+        board.place(row, col, new Piece(PieceType.KNIGHT, Color.WHITE));
+
+        return board;
     }
 
     @ParameterizedTest
@@ -49,8 +68,7 @@ class MovementValidatorTest {
         "3, 6, 4, 8"
     })
     void rejectsOutOfBoundsDestination(int fromRow, int fromCol, int toRow, int toCol) {
-        BoardStub board = new BoardStub();
-        board.place(fromRow, fromCol, new Piece(PieceType.KNIGHT, Color.WHITE));
+        BoardStub board = boardWithWhiteKnight(fromRow, fromCol);
 
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }

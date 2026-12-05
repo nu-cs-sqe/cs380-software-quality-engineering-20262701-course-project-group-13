@@ -56,13 +56,13 @@ cases preserve a valid L-shaped displacement.
 | MV07 | `(3, 1) → (4, -1)` | Destination column below range | `false` | Yes | `rejectsOutOfBoundsDestination` |
 | MV08 | `(3, 6) → (4, 8)` | Destination column above range | `false` | Yes | `rejectsOutOfBoundsDestination` |
 | MV09 | `(0, 0) → (1, 2)` | Inward from the first corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV10 | `(1, 2) → (0, 0)` | Onto the first corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV10 | `(1, 2) → (0, 0)` | Onto the first corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV11 | `(7, 7) → (6, 5)` | Inward from the opposite corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV12 | `(6, 5) → (7, 7)` | Onto the opposite corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV13 | `(2, 0) → (0, 1)` | Between adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV14 | `(0, 1) → (2, 0)` | Reverse move between adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV15 | `(5, 7) → (7, 6)` | Between the opposite adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV16 | `(7, 6) → (5, 7)` | Reverse move between the opposite adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV12 | `(6, 5) → (7, 7)` | Onto the opposite corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV13 | `(2, 0) → (0, 1)` | Between adjacent edges | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV14 | `(0, 1) → (2, 0)` | Reverse move between adjacent edges | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV15 | `(5, 7) → (7, 6)` | Between the opposite adjacent edges | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV16 | `(7, 6) → (5, 7)` | Reverse move between the opposite adjacent edges | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
 
 MV09–MV16 exercise `0, 1, 6, 7` on both axes at both endpoints.
 
@@ -74,13 +74,13 @@ minus source.
 | ID | Destination | Displacement (row, col) | Expected output | Implemented? | Planned test |
 | --- | --- | --- | --- | --- | --- |
 | MV17 | `(5, 4)` | `(+2, +1)` | `true` | Yes | `acceptsKnightDirections` |
-| MV18 | `(5, 2)` | `(+2, -1)` | `true` | No | `acceptsKnightDirections` |
-| MV19 | `(1, 4)` | `(-2, +1)` | `true` | No | `acceptsKnightDirections` |
-| MV20 | `(1, 2)` | `(-2, -1)` | `true` | No | `acceptsKnightDirections` |
-| MV21 | `(4, 5)` | `(+1, +2)` | `true` | No | `acceptsKnightDirections` |
-| MV22 | `(4, 1)` | `(+1, -2)` | `true` | No | `acceptsKnightDirections` |
-| MV23 | `(2, 5)` | `(-1, +2)` | `true` | No | `acceptsKnightDirections` |
-| MV24 | `(2, 1)` | `(-1, -2)` | `true` | No | `acceptsKnightDirections` |
+| MV18 | `(5, 2)` | `(+2, -1)` | `true` | Yes | `acceptsKnightDirections` |
+| MV19 | `(1, 4)` | `(-2, +1)` | `true` | Yes | `acceptsKnightDirections` |
+| MV20 | `(1, 2)` | `(-2, -1)` | `true` | Yes | `acceptsKnightDirections` |
+| MV21 | `(4, 5)` | `(+1, +2)` | `true` | Yes | `acceptsKnightDirections` |
+| MV22 | `(4, 1)` | `(+1, -2)` | `true` | Yes | `acceptsKnightDirections` |
+| MV23 | `(2, 5)` | `(-1, +2)` | `true` | Yes | `acceptsKnightDirections` |
+| MV24 | `(2, 1)` | `(-1, -2)` | `true` | Yes | `acceptsKnightDirections` |
 | MV25 | `(3, 3)` | `(0, 0)`, same square | `false` | No | `rejectsInvalidDisplacement` |
 | MV26 | `(5, 3)` | `(2, 0)`, straight along a column | `false` | No | `rejectsInvalidDisplacement` |
 | MV27 | `(3, 5)` | `(0, 2)`, straight along a row | `false` | No | `rejectsInvalidDisplacement` |
