@@ -124,8 +124,8 @@ class KnightTurnControllerTest {
         assertEquals(Color.WHITE, fixture.color());
         assertEquals(1, fixture.boards.size());
         String expected = language.equals("es")
-                ? "Movimiento de caballo no válido. Elige otra casilla."
-                : "Invalid knight move. Choose another square.";
+                ? "Movimiento no válido. Elige otra casilla."
+                : "Invalid move. Choose another square.";
         assertEquals(expected, fixture.error);
         fixture.controller.handleSquareClick(5, 2);
         assertEquals(Color.BLACK, fixture.color());
