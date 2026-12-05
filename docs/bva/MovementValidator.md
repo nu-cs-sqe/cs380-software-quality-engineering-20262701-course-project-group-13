@@ -319,15 +319,15 @@ distances include the value just below the maximum.
 | MV146 | (3, 3) → (4, 2) | White bishop, clear | Distance 1, row +, column − | `true` | Yes | `acceptsAdjacentBishopMoves` |
 | MV147 | (3, 3) → (2, 4) | Black bishop, clear | Distance 1, row −, column + | `true` | Yes | `acceptsAdjacentBishopMoves` |
 | MV148 | (3, 3) → (2, 2) | Black bishop, clear | Distance 1, row −, column − | `true` | Yes | `acceptsAdjacentBishopMoves` |
-| MV149 | (1, 1) → (3, 3) | White bishop, clear | Distance 2, exactly one empty intervening square | `true` | No | `acceptsIntermediateBishopMoves` |
-| MV150 | (1, 6) → (4, 3) | Black bishop, clear | Distance 3, two empty intervening squares | `true` | No | `acceptsIntermediateBishopMoves` |
-| MV151 | (6, 1) → (2, 5) | White bishop, clear | Distance 4, row −, column + | `true` | No | `acceptsIntermediateBishopMoves` |
-| MV152 | (6, 6) → (1, 1) | Black bishop, clear | Distance 5, row −, column − | `true` | No | `acceptsIntermediateBishopMoves` |
-| MV153 | (0, 1) → (6, 7) | White bishop, clear | Distance 6 between edges | `true` | No | `acceptsIntermediateBishopMoves` |
-| MV154 | (0, 0) → (7, 7) | White bishop, clear | Distance 7, row +, column + | `true` | No | `acceptsFullBoardBishopMoves` |
-| MV155 | (0, 7) → (7, 0) | Black bishop, clear | Distance 7, row +, column − | `true` | No | `acceptsFullBoardBishopMoves` |
-| MV156 | (7, 0) → (0, 7) | White bishop, clear | Distance 7, row −, column + | `true` | No | `acceptsFullBoardBishopMoves` |
-| MV157 | (7, 7) → (0, 0) | Black bishop, clear | Distance 7, row −, column − | `true` | No | `acceptsFullBoardBishopMoves` |
+| MV149 | (1, 1) → (3, 3) | White bishop, clear | Distance 2, exactly one empty intervening square | `true` | Yes | `acceptsIntermediateBishopMoves` |
+| MV150 | (1, 6) → (4, 3) | Black bishop, clear | Distance 3, two empty intervening squares | `true` | Yes | `acceptsIntermediateBishopMoves` |
+| MV151 | (6, 1) → (2, 5) | White bishop, clear | Distance 4, row −, column + | `true` | Yes | `acceptsIntermediateBishopMoves` |
+| MV152 | (6, 6) → (1, 1) | Black bishop, clear | Distance 5, row −, column − | `true` | Yes | `acceptsIntermediateBishopMoves` |
+| MV153 | (0, 1) → (6, 7) | White bishop, clear | Distance 6 between edges | `true` | Yes | `acceptsIntermediateBishopMoves` |
+| MV154 | (0, 0) → (7, 7) | White bishop, clear | Distance 7, row +, column + | `true` | Yes | `acceptsFullBoardBishopMoves` |
+| MV155 | (0, 7) → (7, 0) | Black bishop, clear | Distance 7, row +, column − | `true` | Yes | `acceptsFullBoardBishopMoves` |
+| MV156 | (7, 0) → (0, 7) | White bishop, clear | Distance 7, row −, column + | `true` | Yes | `acceptsFullBoardBishopMoves` |
+| MV157 | (7, 7) → (0, 0) | Black bishop, clear | Distance 7, row −, column − | `true` | Yes | `acceptsFullBoardBishopMoves` |
 
 Invalid geometry stays within board bounds. In the same-square case the
 bishop itself occupies the destination. The geometry check must reject zero
@@ -355,12 +355,12 @@ at the edges or beside them. The stub throws on any invalid lookup.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV167 | (-1, 2) → (0, 3) | Empty strict stub, invalid source cannot hold a bishop | Source row −1, adjacent diagonal into board | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopSource` |
-| MV168 | (6, 8) → (5, 7) | Empty strict stub, invalid source cannot hold a bishop | Source column 8, adjacent diagonal into board | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopSource` |
-| MV169 | (1, 2) → (-1, 0) | White bishop | Destination row −1, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
-| MV170 | (6, 6) → (8, 8) | Black bishop | Destination row and column 8, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
-| MV171 | (3, 1) → (1, -1) | White bishop | Destination column −1, otherwise distance 2 | `false` without out-of-range lookup | No | `rejectsOutOfBoundsBishopDestination` |
-| MV172 | (3, 3) → (4, 4) | Empty source and destination | Empty source on an otherwise valid diagonal | `false` | No | `rejectsEmptyBishopSource` |
+| MV167 | (-1, 2) → (0, 3) | Empty strict stub, invalid source cannot hold a bishop | Source row −1, adjacent diagonal into board | `false` without out-of-range lookup | Yes | `rejectsOutOfBoundsBishopSource` |
+| MV168 | (6, 8) → (5, 7) | Empty strict stub, invalid source cannot hold a bishop | Source column 8, adjacent diagonal into board | `false` without out-of-range lookup | Yes | `rejectsOutOfBoundsBishopSource` |
+| MV169 | (1, 2) → (-1, 0) | White bishop | Destination row −1, otherwise distance 2 | `false` without out-of-range lookup | Yes | `rejectsOutOfBoundsBishopDestination` |
+| MV170 | (6, 6) → (8, 8) | Black bishop | Destination row and column 8, otherwise distance 2 | `false` without out-of-range lookup | Yes | `rejectsOutOfBoundsBishopDestination` |
+| MV171 | (3, 1) → (1, -1) | White bishop | Destination column −1, otherwise distance 2 | `false` without out-of-range lookup | Yes | `rejectsOutOfBoundsBishopDestination` |
+| MV172 | (3, 3) → (4, 4) | Empty source and destination | Empty source on an otherwise valid diagonal | `false` | Yes | `rejectsEmptyBishopSource` |
 
 ### Bishop diagonal path obstruction
 
@@ -424,7 +424,7 @@ tests (MV33–MV34, MV40–MV41, MV120–MV135).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV194 | (3, 3) → (5, 5) | White PAWN, QUEEN, or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry | `false` for each type | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV194 | (3, 3) → (5, 5) | White PAWN, QUEEN, or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Proposed TDD increments
 
