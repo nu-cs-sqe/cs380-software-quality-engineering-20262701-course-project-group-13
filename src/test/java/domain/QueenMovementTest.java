@@ -98,6 +98,49 @@ class QueenMovementTest {
         assertFalse(validator.isValidMovement(new BoardStub(), 3, 3, 4, 4));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 1, 3, 3, 3, WHITE, 2, 3",
+        "WHITE, 7, 3, 0, 3, BLACK, 6, 3",
+        "WHITE, 3, 0, 3, 7, BLACK, 3, 3",
+        "BLACK, 1, 1, 3, 3, WHITE, 2, 2",
+        "WHITE, 7, 7, 0, 0, WHITE, 4, 4"
+    })
+    void rejectsQueenWithSingleBlocker(Color queenColor, int fromRow, int fromCol, int toRow, int toCol,
+                                       Color blockerColor, int blockerRow, int blockerCol) {
+        BoardStub board = boardWithQueen(queenColor, fromRow, fromCol);
+        placePawn(board, blockerColor, blockerRow, blockerCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 6, 3, 2, BLACK, 3, 3",
+        "BLACK, 6, 1, 3, 4, WHITE, 4, 3"
+    })
+    void rejectsQueenBlockedOpposingDestination(Color queenColor, int fromRow, int fromCol, int toRow, int toCol,
+                                                Color targetColor, int blockerRow, int blockerCol) {
+        BoardStub board = boardWithQueen(queenColor, fromRow, fromCol);
+        placePawn(board, Color.WHITE, blockerRow, blockerCol);
+        placePawn(board, targetColor, toRow, toCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @Test
+    void rejectsQueenWithMultipleBlockers() {
+        BoardStub board = boardWithQueen(Color.WHITE, 0, 7);
+        placePawn(board, Color.WHITE, 1, 6);
+        placePawn(board, Color.BLACK, 4, 3);
+
+        assertFalse(validator.isValidMovement(board, 0, 7, 7, 0));
+    }
+
+    private void placePawn(BoardStub board, Color color, int row, int col) {
+        board.place(row, col, new Piece(PieceType.PAWN, color));
+    }
+
     private BoardStub boardWithQueen(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.QUEEN, color));
