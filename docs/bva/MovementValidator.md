@@ -501,11 +501,11 @@ itself must exclude zero before traversal.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV217 | (3, 3) → (3, 3) | White queen occupies the single endpoint square | Zero displacement | `false` | No | `rejectsInvalidQueenDisplacement` |
-| MV218 | (3, 3) → (4, 5) | Empty destination | Knight shape (1, 2) | `false` | No | `rejectsInvalidQueenDisplacement` |
-| MV219 | (3, 3) → (5, 4) | Empty destination | Knight shape (2, 1) | `false` | No | `rejectsInvalidQueenDisplacement` |
-| MV220 | (3, 3) → (5, 6) | Empty destination | Unequal displacement (2, 3) | `false` | No | `rejectsInvalidQueenDisplacement` |
-| MV221 | (3, 3) → (6, 5) | Empty destination | Unequal displacement (3, 2) | `false` | No | `rejectsInvalidQueenDisplacement` |
+| MV217 | (3, 3) → (3, 3) | White queen occupies the single endpoint square | Zero displacement | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV218 | (3, 3) → (4, 5) | Empty destination | Knight shape (1, 2) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV219 | (3, 3) → (5, 4) | Empty destination | Knight shape (2, 1) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV220 | (3, 3) → (5, 6) | Empty destination | Unequal displacement (2, 3) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV221 | (3, 3) → (6, 5) | Empty destination | Unequal displacement (3, 2) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
 
 ### Queen endpoints and shared guards
 
