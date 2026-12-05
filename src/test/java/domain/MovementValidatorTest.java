@@ -105,7 +105,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "PAWN")
     void rejectsUnsupportedPieceTypes(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
@@ -114,7 +114,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "PAWN")
     void rejectsUnsupportedPiecesOnRookGeometry(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
@@ -123,12 +123,24 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "PAWN")
     void rejectsUnsupportedPiecesOnBishopGeometry(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
 
         assertFalse(validator.isValidMovement(board, 3, 3, 5, 5));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "4, 3",
+        "4, 4"
+    })
+    void rejectsUnsupportedPieceOnKingGeometry(int toRow, int toCol) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(PieceType.PAWN, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
     }
 
     @Test
