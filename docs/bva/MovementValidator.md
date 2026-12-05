@@ -101,7 +101,7 @@ minus source.
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | Yes | `acceptsJumpWithoutChangingBoard` |
-| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn or king, tested once per type. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164. Queen rejection is covered by MV219 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164. Queen rejection is covered by MV219. King rejection is covered by MV261 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyMoveWithoutChangingBoard` |
 | MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
@@ -283,8 +283,8 @@ MV01–MV41 and their tests stay unchanged. The knight cases above them keep run
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV141 | (3, 3) → (5, 4) | Pawn or king at the source, once per type | Revised MV36 for rook support and narrowed for bishop and queen support. MV164 covers bishop rejection on this displacement and MV219 covers queen rejection | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
-| MV142 | (3, 3) → (3, 6) | Pawn or king at the source, once per type, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement and MV203–MV208 cover queen straight and diagonal geometry | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
+| MV141 | (3, 3) → (5, 4) | Pawn at the source | Revised MV36 for rook support and narrowed for bishop and queen support. MV164 covers bishop rejection on this displacement and MV219 covers queen rejection. King rejection on this displacement is covered by MV261 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV142 | (3, 3) → (3, 6) | Pawn at the source, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement and MV203–MV208 cover queen straight and diagonal geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
 | MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
 | MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
 
@@ -424,7 +424,7 @@ tests (MV33–MV34, MV40–MV41, MV120–MV135).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV194 | (3, 3) → (5, 5) | White PAWN or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry. Queen diagonal support is covered by MV199–MV202 and MV204 | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV194 | (3, 3) → (5, 5) | White PAWN at source, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry. Queen diagonal support is covered by MV199–MV202 and MV204. King rejection on this displacement is covered by MV259 | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Proposed TDD increments
 
@@ -576,8 +576,8 @@ MV173–MV189).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV246 | (3, 3) → (3, 6) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen straight geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
-| MV247 | (3, 3) → (5, 5) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV246 | (3, 3) → (3, 6) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen straight geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
+| MV247 | (3, 3) → (5, 5) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry. King rejection on this displacement is covered by MV259 | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Proposed queen TDD increments
 
@@ -613,7 +613,7 @@ white king and the rest of the board is empty. Tests use the existing
 `BoardStub` and real `Piece` instances. Stub lookup reads fixture squares,
 stub setup fails if invoked, and inherited Board construction still
 allocates its unused backing array. Unqualified methods belong to the
-planned `KingMovementTest`. `No` means the case is pending implementation.
+planned `KingMovementTest`. `Yes` means the mapped test passes and `No` means it is pending verification.
 
 ### King geometry
 
