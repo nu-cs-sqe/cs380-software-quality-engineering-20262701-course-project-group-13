@@ -73,11 +73,13 @@ public class MovementValidator {
                 return isBishopDisplacement(rowDistance, colDistance);
             case QUEEN:
                 return isRookDisplacement(rowDistance, colDistance) || isBishopDisplacement(rowDistance, colDistance);
-            case KING:
-                return Math.max(rowDistance, colDistance) == 1;
-            default:
-                return false;
+            default: // KING. Pawns are validated before this switch.
+                return isKingDisplacement(rowDistance, colDistance);
         }
+    }
+
+    private boolean isKingDisplacement(int rowDistance, int colDistance) {
+        return Math.max(rowDistance, colDistance) == 1;
     }
 
     private boolean isKnightDisplacement(int rowDistance, int colDistance) {
