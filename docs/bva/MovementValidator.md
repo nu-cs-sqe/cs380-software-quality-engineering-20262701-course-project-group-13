@@ -480,20 +480,20 @@ checks the full extent of the board in every direction.
 | MV200 | (3, 3) → (4, 2) | Black queen, clear | Distance 1, row +, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
 | MV201 | (3, 3) → (2, 4) | White queen, clear | Distance 1, row −, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
 | MV202 | (3, 3) → (2, 2) | Black queen, clear | Distance 1, row −, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
-| MV203 | (1, 1) → (1, 3) | White queen, clear | Distance 2, exactly one horizontal intervening square | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV204 | (1, 1) → (3, 3) | Black queen, clear | Distance 2, exactly one diagonal intervening square | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV205 | (3, 4) → (0, 4) | White queen, clear | Distance 3 vertically to an edge | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV206 | (5, 1) → (1, 5) | Black queen, clear | Distance 4 on an interior diagonal | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV207 | (2, 6) → (2, 1) | White queen, clear | Distance 5 horizontally | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV208 | (0, 1) → (6, 7) | Black queen, clear | Distance 6 between edges | `true` | No | `acceptsIntermediateQueenMoves` |
-| MV209 | (0, 3) → (7, 3) | White queen, clear | Distance 7, row + | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV210 | (7, 3) → (0, 3) | Black queen, clear | Distance 7, row − | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV211 | (3, 0) → (3, 7) | White queen, clear | Distance 7, column + | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV212 | (3, 7) → (3, 0) | Black queen, clear | Distance 7, column − | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV213 | (0, 0) → (7, 7) | White queen, clear | Distance 7, row +, column + | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV214 | (0, 7) → (7, 0) | Black queen, clear | Distance 7, row +, column − | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV215 | (7, 0) → (0, 7) | White queen, clear | Distance 7, row −, column + | `true` | No | `acceptsFullBoardQueenMoves` |
-| MV216 | (7, 7) → (0, 0) | Black queen, clear | Distance 7, row −, column − | `true` | No | `acceptsFullBoardQueenMoves` |
+| MV203 | (1, 1) → (1, 3) | White queen, clear | Distance 2, exactly one horizontal intervening square | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV204 | (1, 1) → (3, 3) | Black queen, clear | Distance 2, exactly one diagonal intervening square | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV205 | (3, 4) → (0, 4) | White queen, clear | Distance 3 vertically to an edge | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV206 | (5, 1) → (1, 5) | Black queen, clear | Distance 4 on an interior diagonal | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV207 | (2, 6) → (2, 1) | White queen, clear | Distance 5 horizontally | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV208 | (0, 1) → (6, 7) | Black queen, clear | Distance 6 between edges | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV209 | (0, 3) → (7, 3) | White queen, clear | Distance 7, row + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV210 | (7, 3) → (0, 3) | Black queen, clear | Distance 7, row − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV211 | (3, 0) → (3, 7) | White queen, clear | Distance 7, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV212 | (3, 7) → (3, 0) | Black queen, clear | Distance 7, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV213 | (0, 0) → (7, 7) | White queen, clear | Distance 7, row +, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV214 | (0, 7) → (7, 0) | Black queen, clear | Distance 7, row +, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV215 | (7, 0) → (0, 7) | White queen, clear | Distance 7, row −, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV216 | (7, 7) → (0, 0) | Black queen, clear | Distance 7, row −, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
 
 All invalid geometry cases below use in-range endpoints. The shared
 destination color check would also reject a same-square move, so geometry
@@ -517,11 +517,11 @@ geometry cases.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV222 | (-1, 3) → (1, 3) | Empty stub, invalid source cannot hold a queen | Source row −1 on a straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsQueenSource` |
-| MV223 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a queen | Source column 8 on a diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsQueenSource` |
-| MV224 | (3, 1) → (3, -1) | White queen | Destination column −1 on a straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsQueenDestination` |
-| MV225 | (6, 5) → (8, 7) | Black queen | Destination row 8 on a diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsQueenDestination` |
-| MV226 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | No | `rejectsEmptyQueenSource` |
+| MV222 | (-1, 3) → (1, 3) | Empty stub, invalid source cannot hold a queen | Source row −1 on a straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenSource` |
+| MV223 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a queen | Source column 8 on a diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenSource` |
+| MV224 | (3, 1) → (3, -1) | White queen | Destination column −1 on a straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenDestination` |
+| MV225 | (6, 5) → (8, 7) | Black queen | Destination row 8 on a diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenDestination` |
+| MV226 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | Yes | `rejectsEmptyQueenSource` |
 
 ### Queen obstruction
 
