@@ -159,6 +159,37 @@ class MovementValidatorIntegrationTest {
         assertBoardUnchanged(before);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "0, 1",
+        "7, 6"
+    })
+    void rejectsFriendlyKingMoveWithoutChangingBoard(int fromRow, int toRow) {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, fromRow, 4, toRow, 4));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void acceptsKingMoveWithoutChangingBoard() {
+        board.movePiece(1, 4, 2, 4);
+        Piece[][] before = snapshot();
+
+        assertTrue(validator.isValidMovement(board, 0, 4, 1, 4));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void acceptsKingOpposingDestinationWithoutChangingBoard() {
+        board.movePiece(1, 5, 2, 5);
+        board.movePiece(6, 5, 1, 5);
+        Piece[][] before = snapshot();
+
+        assertTrue(validator.isValidMovement(board, 0, 4, 1, 5));
+        assertBoardUnchanged(before);
+    }
+
     private Piece[][] snapshot() {
         Piece[][] pieces = new Piece[BOARD_SIZE][BOARD_SIZE];
         for (int row = 0; row < BOARD_SIZE; row++) {

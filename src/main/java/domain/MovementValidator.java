@@ -73,6 +73,8 @@ public class MovementValidator {
                 return isBishopDisplacement(rowDistance, colDistance);
             case QUEEN:
                 return isRookDisplacement(rowDistance, colDistance) || isBishopDisplacement(rowDistance, colDistance);
+            case KING:
+                return Math.max(rowDistance, colDistance) == 1;
             default:
                 return false;
         }
