@@ -101,7 +101,7 @@ minus source.
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | Yes | `acceptsJumpWithoutChangingBoard` |
-| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, queen, or king, tested once per type. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn or king, tested once per type. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164. Queen rejection is covered by MV219 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyMoveWithoutChangingBoard` |
 | MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
@@ -283,8 +283,8 @@ MV01–MV41 and their tests stay unchanged. The knight cases above them keep run
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV141 | (3, 3) → (5, 4) | Pawn, queen, or king at the source, once per type | Revised MV36 for rook support and narrowed again for bishop support. MV164 covers bishop rejection on this displacement | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
-| MV142 | (3, 3) → (3, 6) | Pawn, queen, or king at the source, once per type, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
+| MV141 | (3, 3) → (5, 4) | Pawn or king at the source, once per type | Revised MV36 for rook support and narrowed for bishop and queen support. MV164 covers bishop rejection on this displacement and MV219 covers queen rejection | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV142 | (3, 3) → (3, 6) | Pawn or king at the source, once per type, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement and MV203–MV208 cover queen straight and diagonal geometry | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
 | MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
 | MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
 
@@ -424,7 +424,7 @@ tests (MV33–MV34, MV40–MV41, MV120–MV135).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV194 | (3, 3) → (5, 5) | White PAWN, QUEEN, or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV194 | (3, 3) → (5, 5) | White PAWN or KING at source, tested once per type, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry. Queen diagonal support is covered by MV199–MV202 and MV204 | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Proposed TDD increments
 
@@ -444,3 +444,154 @@ tests (MV33–MV34, MV40–MV41, MV120–MV135).
    board preservation with MV181–MV187 and MV190–MV193. Run the knight and rook
    regression tests and all quality gates. Record tests that pass on
    introduction as coverage additions.
+
+## Queen movement
+
+These cases extend `MovementValidator.isValidMovement` to basic queen
+movement. A queen uses the existing nonzero rook or bishop displacement
+rules and the shared path traversal. Only squares between the endpoints
+are checked for blockers. The shared destination check permits an empty
+square or an opposing piece. Validation leaves the board unchanged.
+Null-board behavior remains unspecified. Move execution, turn management,
+and king safety are outside this contract.
+
+Coordinates are `(row, col)`. Except where specified, the source holds a
+white queen and all other squares are empty. Tests use the existing
+`BoardStub` and real `Piece` objects. Stub lookup reads fixture squares,
+stub setup fails if invoked, and inherited Board construction still
+allocates its unused backing array. Listed blockers and destination pieces
+are pawns unless stated otherwise. Unqualified planned methods belong to
+`QueenMovementTest`. `Yes` means the mapped test passes, and `No` means the case is pending verification.
+
+### Queen geometry
+
+Adjacent cases exercise all eight directions with no intervening squares.
+The distance-two cases exercise exactly one intervening square on each path
+type. Distances three through six sample longer paths, and distance seven
+checks the full extent of the board in every direction.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV195 | (3, 3) → (4, 3) | White queen, clear | Distance 1, row + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV196 | (3, 3) → (2, 3) | Black queen, clear | Distance 1, row − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV197 | (3, 3) → (3, 4) | White queen, clear | Distance 1, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV198 | (3, 3) → (3, 2) | Black queen, clear | Distance 1, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV199 | (3, 3) → (4, 4) | White queen, clear | Distance 1, row +, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV200 | (3, 3) → (4, 2) | Black queen, clear | Distance 1, row +, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV201 | (3, 3) → (2, 4) | White queen, clear | Distance 1, row −, column + | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV202 | (3, 3) → (2, 2) | Black queen, clear | Distance 1, row −, column − | `true` | Yes | `acceptsAdjacentQueenMoves` |
+| MV203 | (1, 1) → (1, 3) | White queen, clear | Distance 2, exactly one horizontal intervening square | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV204 | (1, 1) → (3, 3) | Black queen, clear | Distance 2, exactly one diagonal intervening square | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV205 | (3, 4) → (0, 4) | White queen, clear | Distance 3 vertically to an edge | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV206 | (5, 1) → (1, 5) | Black queen, clear | Distance 4 on an interior diagonal | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV207 | (2, 6) → (2, 1) | White queen, clear | Distance 5 horizontally | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV208 | (0, 1) → (6, 7) | Black queen, clear | Distance 6 between edges | `true` | Yes | `acceptsIntermediateQueenMoves` |
+| MV209 | (0, 3) → (7, 3) | White queen, clear | Distance 7, row + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV210 | (7, 3) → (0, 3) | Black queen, clear | Distance 7, row − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV211 | (3, 0) → (3, 7) | White queen, clear | Distance 7, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV212 | (3, 7) → (3, 0) | Black queen, clear | Distance 7, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV213 | (0, 0) → (7, 7) | White queen, clear | Distance 7, row +, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV214 | (0, 7) → (7, 0) | Black queen, clear | Distance 7, row +, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV215 | (7, 0) → (0, 7) | White queen, clear | Distance 7, row −, column + | `true` | Yes | `acceptsFullBoardQueenMoves` |
+| MV216 | (7, 7) → (0, 0) | Black queen, clear | Distance 7, row −, column − | `true` | Yes | `acceptsFullBoardQueenMoves` |
+
+All invalid geometry cases below use in-range endpoints. The shared
+destination color check would also reject a same-square move, so geometry
+itself must exclude zero before traversal.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV217 | (3, 3) → (3, 3) | White queen occupies the single endpoint square | Zero displacement | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV218 | (3, 3) → (4, 5) | Empty destination | Knight shape (1, 2) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV219 | (3, 3) → (5, 4) | Empty destination | Knight shape (2, 1) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV220 | (3, 3) → (5, 6) | Empty destination | Unequal displacement (2, 3) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+| MV221 | (3, 3) → (6, 5) | Empty destination | Unequal displacement (3, 2) | `false` | Yes | `rejectsInvalidQueenDisplacement` |
+
+### Queen endpoints and shared guards
+
+MV01–MV16 and MV80–MV87 cover per-axis bounds. MV32 and MV172 cover the
+shared empty-source guard. The queen cases exercise both straight and
+diagonal geometry with invalid endpoints. The fixture throws on an
+out-of-range lookup. Valid endpoints at 0, 1, 6, and 7 appear in the clear
+geometry cases.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV222 | (-1, 3) → (1, 3) | Empty stub, invalid source cannot hold a queen | Source row −1 on a straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenSource` |
+| MV223 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a queen | Source column 8 on a diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenSource` |
+| MV224 | (3, 1) → (3, -1) | White queen | Destination column −1 on a straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenDestination` |
+| MV225 | (6, 5) → (8, 7) | Black queen | Destination row 8 on a diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsQueenDestination` |
+| MV226 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | Yes | `rejectsEmptyQueenSource` |
+
+### Queen obstruction
+
+Exercise every direction without repeating each distance for every blocker
+position. Both blocker colors stop traversal. The clear-path counterparts
+cover correct initialization and termination, and the cases with off-path
+pieces check that only the traversed squares influence obstruction.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV227 | (1, 3) → (3, 3) | White blocker at (2, 3), empty destination | Row +, sole intervening square, friendly | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV228 | (7, 3) → (0, 3) | Black blocker at (6, 3), empty destination | Row −, maximum distance, opposing first blocker | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV229 | (3, 0) → (3, 7) | Black blocker at (3, 3), empty destination | Column +, middle blocker on a maximum path | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV230 | (3, 6) → (3, 2) | White blocker at (3, 3), black pawn at destination | Column −, last blocker before opposing destination | `false` | Yes | `rejectsQueenBlockedOpposingDestination` |
+| MV231 | (1, 1) → (3, 3) | Black queen, white blocker at (2, 2), empty destination | Row +, column +, sole intervening square, opposing | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV232 | (0, 7) → (7, 0) | White blocker at (1, 6) and black blocker at (4, 3), empty destination | Row +, column −, multiple blockers on maximum diagonal | `false` | Yes | `rejectsQueenWithMultipleBlockers` |
+| MV233 | (6, 1) → (3, 4) | Black queen, white blocker at (4, 3), white pawn at destination | Row −, column +, last blocker and destination both opposing | `false` | Yes | `rejectsQueenBlockedOpposingDestination` |
+| MV234 | (7, 7) → (0, 0) | White blocker at (4, 4), empty destination | Row −, column −, middle blocker on maximum diagonal | `false` | Yes | `rejectsQueenWithSingleBlocker` |
+| MV235 | (3, 2) → (3, 5) | White pawn at (3, 1), black pawn at (3, 6), white pawn at (2, 4), empty destination | Occupied squares behind, beyond, and beside a straight path | `true` | Yes | `acceptsQueenWithPiecesOutsideStraightPath` |
+| MV236 | (5, 2) → (2, 5) | Black queen, white pawns at (4, 2) and (5, 3), empty destination | Occupancy along either single axis beside the diagonal | `true` | Yes | `acceptsQueenWithPiecesOutsideDiagonalPath` |
+
+### Queen destinations and board preservation
+
+Compare every square's original piece reference with `assertSame` after
+validation. Accepted opposing destinations leave the opposing piece in
+place. The standard board blocks queens with friendly pieces, and the
+current Board API provides only standard setup and lookup. Use the stub for
+successful custom positions and the real standard board for rejected moves.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV237 | (3, 2) → (3, 5) | White queen, clear, empty destination | White queen to empty square on straight path | `true`, all references unchanged | Yes | `acceptsQueenMoveWithoutChangingBoard` |
+| MV238 | (5, 2) → (2, 5) | Black queen, clear, empty destination | Black queen to empty square on diagonal path | `true`, all references unchanged | Yes | `acceptsQueenMoveWithoutChangingBoard` |
+| MV239 | (3, 3) → (3, 4) | White queen, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | Yes | `rejectsQueenFriendlyDestination` |
+| MV240 | (5, 5) → (2, 2) | Black queen, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | Yes | `rejectsQueenFriendlyDestination` |
+| MV241 | (3, 3) → (4, 4) | White queen, black pawn at destination | Adjacent opposing destination with no intervening squares | `true`, all references unchanged | Yes | `acceptsQueenOpposingDestination` |
+| MV242 | (7, 0) → (0, 0) | Black queen, white pawn at destination, clear path | Opposing destination on a maximum straight path | `true`, all references unchanged | Yes | `acceptsQueenOpposingDestination` |
+| MV243 | (0, 3) → (2, 3) | Standard board, black queen, black pawn at (1, 3) | Starting queen blocked on a straight path | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
+| MV244 | (7, 3) → (5, 5) | Standard board, white queen, white pawn at (6, 4) | Starting queen blocked on a diagonal path | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
+| MV245 | (0, 3) → (0, 4) | Standard board, black queen and friendly king at destination | Adjacent friendly destination on standard board | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsFriendlyQueenMoveWithoutChangingBoard` |
+
+### Queen dispatch and regression
+
+Retain MV36, MV141, MV142, and MV194 and their historical purpose. When the
+queen tests are added, narrow their unsupported-source test inputs to PAWN
+and KING and update the mappings. MV207 and MV208 cover accepted queen
+movement in the straight and diagonal partitions. MV219 covers rejection
+of the same knight-shaped displacement used in MV36 and MV141. Run the
+existing knight jump regressions (MV35, MV143), rook path regressions
+(MV88–MV119), and bishop geometry and obstruction regressions (MV145–MV166,
+MV173–MV189).
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV246 | (3, 3) → (3, 6) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen straight geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
+| MV247 | (3, 3) → (5, 5) | White pawn or king at source, tested once per type, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry | `false` for each type | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+
+### Proposed queen TDD increments
+
+1. Run MV217–MV221 before changing dispatch and record any immediate passes
+   as added coverage. Add MV195–MV202 and revise the existing unsupported
+   inputs in the dispatch RED increment. Observe the assertions for valid
+   adjacent moves failing before adding queen dispatch. Use the existing
+   rook or bishop geometry checks for GREEN. Re-run the recorded geometry
+   cases and the regression suite.
+2. Add MV227–MV234 before enabling path checks for queens. Observe blocked
+   moves being accepted in RED, then include queens in the existing path
+   guard for GREEN. Independent signed steps already support both path
+   types. Re-run the existing knight, rook, and bishop path cases.
+3. Add the remaining distances, endpoint, off-path, occupancy, preservation,
+   integration, and unsupported regression mappings. Record immediate
+   passes as coverage additions. The Java 11 clean build and PIT run must
+   preserve the existing five quality gates.

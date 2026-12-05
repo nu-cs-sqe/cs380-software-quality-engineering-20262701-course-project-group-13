@@ -20,7 +20,7 @@ public class MovementValidator {
             return false;
         }
 
-        if ((type == PieceType.ROOK || type == PieceType.BISHOP)
+        if ((type == PieceType.ROOK || type == PieceType.BISHOP || type == PieceType.QUEEN)
                 && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
@@ -37,6 +37,8 @@ public class MovementValidator {
                 return isRookDisplacement(rowDistance, colDistance);
             case BISHOP:
                 return isBishopDisplacement(rowDistance, colDistance);
+            case QUEEN:
+                return isRookDisplacement(rowDistance, colDistance) || isBishopDisplacement(rowDistance, colDistance);
             default:
                 return false;
         }
