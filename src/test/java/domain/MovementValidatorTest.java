@@ -113,6 +113,38 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(board, 3, 3, 5, 4));
     }
 
+    @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
+    void rejectsUnsupportedPiecesOnRookGeometry(PieceType type) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(type, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 3, 6));
+    }
+
+    @Test
+    void acceptsKnightSurroundedByPieces() {
+        BoardStub board = boardWithWhiteKnight(3, 3);
+        for (int row = 2; row <= 4; row++) {
+            for (int col = 2; col <= 4; col++) {
+                if (row != 3 || col != 3) {
+                    board.place(row, col, new Piece(PieceType.PAWN, Color.BLACK));
+                }
+            }
+        }
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3, 6",
+        "6, 3"
+    })
+    void rejectsKnightStraightLineMoves(int toRow, int toCol) {
+        assertFalse(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
+    }
+
     private BoardStub boardWithWhiteKnight(int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.KNIGHT, Color.WHITE));
