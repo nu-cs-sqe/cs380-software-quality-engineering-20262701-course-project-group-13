@@ -41,7 +41,8 @@ public class MovementValidator {
         int rowChange = toRow - fromRow;
         int colDistance = Math.abs(toCol - fromCol);
         if (rowChange == forward && colDistance == 1) {
-            return true;
+            Piece target = board.getPieceAt(toRow, toCol);
+            return target != null && target.getColor() != pawn.getColor();
         }
         if (colDistance != 0 || board.getPieceAt(toRow, toCol) != null) {
             return false;

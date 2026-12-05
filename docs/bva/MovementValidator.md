@@ -713,14 +713,14 @@ Column displacement 1 with one row forward is the only capture geometry. Rejecte
 | MV301 | White | (4, 3) → (3, 4) | Black queen at the destination | Opposing piece of another type | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
 | MV302 | Black | (4, 3) → (5, 2) | White knight at the destination | Opposing piece of another type | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
 | MV303 | White | (4, 3) → (3, 2) | Black king at the destination | Opposing king at the geometry layer. Check handling is outside this contract | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
-| MV304 | White | (4, 3) → (3, 2) | Destination empty | Forward-left diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
-| MV305 | White | (4, 3) → (3, 4) | Destination empty | Forward-right diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
-| MV306 | Black | (4, 3) → (5, 2) | Destination empty | Forward-left, increasing row diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
-| MV307 | Black | (4, 3) → (5, 4) | Destination empty | Forward-right, increasing row diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
-| MV308 | White | (4, 3) → (3, 2) | White pawn at the destination | Forward-left diagonal onto a friendly piece | Partition | `false` | No | `rejectsPawnDiagonalOntoFriendlyPiece` |
-| MV309 | White | (4, 3) → (3, 4) | White pawn at the destination | Forward-right diagonal onto a friendly piece | Partition | `false` | No | `rejectsPawnDiagonalOntoFriendlyPiece` |
-| MV310 | Black | (4, 3) → (5, 2) | Black pawn at the destination | Forward-left, increasing row diagonal onto a friendly piece | Partition | `false` | No | `rejectsPawnDiagonalOntoFriendlyPiece` |
-| MV311 | Black | (4, 3) → (5, 4) | Black pawn at the destination | Forward-right, increasing row diagonal onto a friendly piece | Partition | `false` | No | `rejectsPawnDiagonalOntoFriendlyPiece` |
+| MV304 | White | (4, 3) → (3, 2) | Destination empty | Forward-left diagonal onto an empty square. En passant is excluded | Partition | `false` | Yes | `rejectsPawnDiagonalOntoEmptySquare` |
+| MV305 | White | (4, 3) → (3, 4) | Destination empty | Forward-right diagonal onto an empty square. En passant is excluded | Partition | `false` | Yes | `rejectsPawnDiagonalOntoEmptySquare` |
+| MV306 | Black | (4, 3) → (5, 2) | Destination empty | Forward-left, increasing row diagonal onto an empty square. En passant is excluded | Partition | `false` | Yes | `rejectsPawnDiagonalOntoEmptySquare` |
+| MV307 | Black | (4, 3) → (5, 4) | Destination empty | Forward-right, increasing row diagonal onto an empty square. En passant is excluded | Partition | `false` | Yes | `rejectsPawnDiagonalOntoEmptySquare` |
+| MV308 | White | (4, 3) → (3, 2) | White pawn at the destination | Forward-left diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
+| MV309 | White | (4, 3) → (3, 4) | White pawn at the destination | Forward-right diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
+| MV310 | Black | (4, 3) → (5, 2) | Black pawn at the destination | Forward-left, increasing row diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
+| MV311 | Black | (4, 3) → (5, 4) | Black pawn at the destination | Forward-right, increasing row diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
 | MV312 | White | (4, 3) → (5, 2) | Black pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
 | MV313 | White | (4, 3) → (5, 4) | Black pawn at the destination | Backward-right diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
 | MV314 | Black | (4, 3) → (3, 2) | White pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
