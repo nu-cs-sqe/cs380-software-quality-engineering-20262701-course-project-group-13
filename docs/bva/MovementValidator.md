@@ -683,10 +683,10 @@ snapshot and before invoking the validator.
 | MV280 | (3, 3) → (4, 2) | Black king, black pawn at destination | Friendly destination, black king | `false`, all references unchanged | Yes | `rejectsKingFriendlyDestination` |
 | MV281 | (3, 3) → (4, 4) | White king, black pawn at destination | Opposing destination, white king | `true`, all references unchanged | Yes | `acceptsKingOpposingDestination` |
 | MV282 | (3, 3) → (2, 3) | Black king, white pawn at destination | Opposing destination, black king | `true`, all references unchanged | Yes | `acceptsKingOpposingDestination` |
-| MV283 | (0, 4) → (1, 4) | Standard board, black king and black pawn | Starting black king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
-| MV284 | (7, 4) → (6, 4) | Standard board, white king and white pawn | Starting white king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
-| MV285 | (0, 4) → (1, 4) | Standard board after moving black pawn (1, 4) → (2, 4) | Real board with an empty adjacent destination | `true`, all references unchanged | No | `MovementValidatorIntegrationTest.acceptsKingMoveWithoutChangingBoard` |
-| MV286 | (0, 4) → (1, 5) | Standard board after moving black pawn (1, 5) → (2, 5), then white pawn (6, 5) → (1, 5) | Real board with an adjacent opposing destination | `true`, all references unchanged | No | `MovementValidatorIntegrationTest.acceptsKingOpposingDestinationWithoutChangingBoard` |
+| MV283 | (0, 4) → (1, 4) | Standard board, black king and black pawn | Starting black king faces a friendly pawn | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
+| MV284 | (7, 4) → (6, 4) | Standard board, white king and white pawn | Starting white king faces a friendly pawn | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
+| MV285 | (0, 4) → (1, 4) | Standard board after moving black pawn (1, 4) → (2, 4) | Real board with an empty adjacent destination | `true`, all references unchanged | Yes | `MovementValidatorIntegrationTest.acceptsKingMoveWithoutChangingBoard` |
+| MV286 | (0, 4) → (1, 5) | Standard board after moving black pawn (1, 5) → (2, 5), then white pawn (6, 5) → (1, 5) | Real board with an adjacent opposing destination | `true`, all references unchanged | Yes | `MovementValidatorIntegrationTest.acceptsKingOpposingDestinationWithoutChangingBoard` |
 
 ### King dispatch and regression
 
