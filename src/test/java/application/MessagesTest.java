@@ -132,7 +132,9 @@ class MessagesTest {
         Properties properties = new Properties();
         try (InputStream stream = MessagesTest.class.getResourceAsStream(name)) {
             assertNotNull(stream, name);
-            properties.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
+            try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                properties.load(reader);
+            }
         }
         return properties;
     }

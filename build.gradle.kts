@@ -1,6 +1,7 @@
 
 plugins {
     id("java")
+    id("application")
     id("jacoco")
     id("checkstyle")
     id("info.solidsoft.pitest") version "1.15.0"
@@ -12,6 +13,10 @@ version = "1.0"
 
 repositories {
     mavenCentral()
+}
+
+application {
+    mainClass.set("ui.Main")
 }
 
 dependencies {
@@ -40,8 +45,14 @@ jacoco {
     toolVersion = "0.8.12"
 }
 
+// The rubric exempts View/Main classes. Application logic remains covered.
+val coverageClasses = sourceSets.main.get().output.classesDirs.asFileTree.matching {
+    exclude("ui/Main.class", "ui/SetupWindow*.class", "ui/BoardView*.class")
+}
+
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
+    classDirectories.setFrom(coverageClasses)
 
     reports {
         html.required.set(true)
@@ -52,6 +63,7 @@ tasks.jacocoTestReport {
 
 tasks.jacocoTestCoverageVerification {
     dependsOn(tasks.test)
+    classDirectories.setFrom(coverageClasses)
 
     violationRules {
         rule {
@@ -72,8 +84,8 @@ tasks.check {
 
 pitest {
     junit5PluginVersion.set("1.2.2")
-    targetClasses.set(setOf("domain.*"))
-    targetTests.set(setOf("domain.*"))
+    targetClasses.set(setOf("domain.*", "application.*"))
+    targetTests.set(setOf("domain.*", "application.*", "ui.*"))
     outputFormats.set(setOf("HTML", "XML"))
     timestampedReports.set(false)
     mutationThreshold.set(100)
