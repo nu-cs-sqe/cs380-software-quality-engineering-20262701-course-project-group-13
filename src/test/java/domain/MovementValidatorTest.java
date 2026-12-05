@@ -41,6 +41,20 @@ class MovementValidatorTest {
         assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "1, 3, -1, 4",
+        "6, 3, 8, 4",
+        "3, 1, 4, -1",
+        "3, 6, 4, 8"
+    })
+    void rejectsOutOfBoundsDestination(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = new BoardStub();
+        board.place(fromRow, fromCol, new Piece(PieceType.KNIGHT, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
     private static final class BoardStub extends Board {
         private final Piece[][] pieces = new Piece[8][8];
 
