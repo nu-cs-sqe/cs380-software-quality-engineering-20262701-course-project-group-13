@@ -1,0 +1,5 @@
+Chess piece images supplied with the CS380 Swing reference project by Dr. Yiji Zhang.
+Source: https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-example-gui-evanliang1556
+The reference credits Creative Commons images from:
+https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+Images are retained as supplied; scaling is performed only for display.

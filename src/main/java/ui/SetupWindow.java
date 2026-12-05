@@ -1,0 +1,127 @@
+package ui;
+
+import application.Messages;
+import application.SetupController;
+import application.SetupView;
+import domain.Board;
+import domain.Color;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.util.Locale;
+
+public class SetupWindow extends JFrame implements SetupView {
+    private static final long serialVersionUID = 1L;
+    private static final int WELCOME_WIDTH = 640;
+    private static final int WELCOME_HEIGHT = 420;
+    private static final int PADDING = 40;
+    private static final int GAP = 16;
+    private static final int TITLE_SIZE = 30;
+    private static final int TEXT_SIZE = 15;
+    private static final java.awt.Color BACKGROUND = new java.awt.Color(246, 244, 239);
+    private static final java.awt.Color INK = new java.awt.Color(30, 45, 41);
+    private final transient SetupController controller;
+    private final JComboBox<Locale> languages;
+    private final JLabel eyebrow = new JLabel();
+    private final JLabel title = new JLabel();
+    private final JLabel description = new JLabel();
+    private final JLabel languageLabel = new JLabel();
+    private final JButton start = BoardView.actionButton("");
+
+    public SetupWindow() {
+        controller = new SetupController(this);
+        languages = new JComboBox<>(Messages.supportedLocales().toArray(new Locale[0]));
+        languages.setName("languageSelector");
+        languages.setRenderer(new LanguageRenderer());
+        start.setName("startButton");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+        setContentPane(createWelcome());
+        languages.addActionListener(event -> updateWelcomeText());
+        start.addActionListener(event -> controller.startGame((Locale) languages.getSelectedItem()));
+        updateWelcomeText();
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    @Override
+    public void showGame(Board board, Color activeColor, Messages messages) {
+        setTitle(messages.text("app.title"));
+        setContentPane(new BoardView(board, activeColor, messages, controller::newGame));
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private JPanel createWelcome() {
+        JPanel content = new JPanel(new BorderLayout(GAP, GAP));
+        content.setPreferredSize(new Dimension(WELCOME_WIDTH, WELCOME_HEIGHT));
+        content.setBackground(BACKGROUND);
+        content.setBorder(BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING));
+        JPanel headings = new JPanel();
+        headings.setOpaque(false);
+        headings.setLayout(new BoxLayout(headings, BoxLayout.Y_AXIS));
+        style(eyebrow, TEXT_SIZE, Font.BOLD);
+        style(title, TITLE_SIZE, Font.BOLD);
+        style(description, TEXT_SIZE, Font.PLAIN);
+        headings.add(eyebrow);
+        headings.add(Box.createVerticalStrut(GAP));
+        headings.add(title);
+        headings.add(Box.createVerticalStrut(GAP));
+        headings.add(description);
+        content.add(headings, BorderLayout.NORTH);
+        JPanel controls = new JPanel(new BorderLayout(GAP, GAP));
+        controls.setOpaque(false);
+        style(languageLabel, TEXT_SIZE, Font.BOLD);
+        languageLabel.setLabelFor(languages);
+        languages.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, TEXT_SIZE));
+        controls.add(languageLabel, BorderLayout.NORTH);
+        controls.add(languages, BorderLayout.CENTER);
+        controls.add(start, BorderLayout.SOUTH);
+        content.add(controls, BorderLayout.SOUTH);
+        return content;
+    }
+
+    private void updateWelcomeText() {
+        Messages messages = new Messages((Locale) languages.getSelectedItem());
+        setTitle(messages.text("app.title"));
+        eyebrow.setText(messages.text("welcome.eyebrow"));
+        title.setText(messages.text("welcome.title"));
+        description.setText(messages.text("welcome.description"));
+        languageLabel.setText(messages.text("welcome.language"));
+        start.setText(messages.text("action.start"));
+        languages.getAccessibleContext().setAccessibleName(messages.text("welcome.language"));
+    }
+
+    private static void style(JLabel label, int size, int weight) {
+        label.setFont(new Font(Font.SANS_SERIF, weight, size));
+        label.setForeground(INK);
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+    }
+
+    private static class LanguageRenderer extends DefaultListCellRenderer {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                     boolean selected, boolean focus) {
+            super.getListCellRendererComponent(list, value, index, selected, focus);
+            if (value instanceof Locale) {
+                Locale locale = (Locale) value;
+                setText(locale.getDisplayLanguage(locale));
+            }
+            return this;
+        }
+    }
+}
