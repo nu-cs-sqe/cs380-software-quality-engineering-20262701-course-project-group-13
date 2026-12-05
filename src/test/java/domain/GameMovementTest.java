@@ -26,7 +26,7 @@ class GameMovementTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 3", "7, 4"})
+    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 4"})
     void rejectsUnselectableSquares(int row, int col) {
         assertFalse(new Game().canSelectPiece(row, col));
     }
@@ -150,6 +150,43 @@ class GameMovementTest {
     @CsvSource({"0, 0", "2, 4"})
     void rejectsBlockedSlidingMoves(int fromCol, int toCol) {
         assertRejected(new Game(), 7, fromCol, 5, toCol);
+    }
+
+    @Test
+    void selectsOnlyActiveQueen() {
+        Game game = new Game();
+
+        assertTrue(game.canSelectPiece(7, 3));
+        assertFalse(game.canSelectPiece(0, 3));
+        assertTrue(game.tryMove(7, 1, 5, 0));
+        assertTrue(game.canSelectPiece(0, 3));
+        assertFalse(game.canSelectPiece(7, 3));
+    }
+
+    @Test
+    void rejectsBlockedQueenMove() {
+        assertRejected(new Game(), 7, 3, 5, 3);
+    }
+
+    @Test
+    void queenCapturesAndMovesOnClearPaths() {
+        Game game = new Game();
+        play(game, new int[][] {
+            {7, 1, 5, 0}, {0, 1, 2, 2},
+            {5, 0, 3, 1}, {2, 2, 4, 3},
+            {3, 1, 5, 0}, {4, 3, 6, 4}
+        });
+        Piece target = game.getBoard().getPieceAt(6, 4);
+        assertNotNull(target);
+        assertEquals(PieceType.KNIGHT, target.getType());
+        assertEquals(Color.BLACK, target.getColor());
+
+        assertTransfer(game, 7, 3, 6, 4, Color.BLACK);
+
+        assertEquals(30, countPieces(game.getBoard()));
+        assertTrue(game.tryMove(0, 6, 2, 5));
+        assertTransfer(game, 6, 4, 5, 4, Color.BLACK);
+        assertEquals(30, countPieces(game.getBoard()));
     }
 
     private static Game prepareCapture(Color color) {
