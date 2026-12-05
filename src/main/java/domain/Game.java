@@ -4,7 +4,8 @@ import java.util.Set;
 
 public class Game {
     private static final int BOARD_SIZE = 8;
-    private static final Set<PieceType> PLAYABLE_TYPES = Set.of(PieceType.KNIGHT, PieceType.ROOK, PieceType.BISHOP);
+    private static final Set<PieceType> PLAYABLE_TYPES =
+            Set.of(PieceType.KNIGHT, PieceType.ROOK, PieceType.BISHOP, PieceType.QUEEN);
     private final MovementValidator movementValidator = new MovementValidator();
     private Board board;
     private Color activeColor;

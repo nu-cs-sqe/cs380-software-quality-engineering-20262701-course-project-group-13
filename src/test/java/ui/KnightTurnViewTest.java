@@ -150,6 +150,53 @@ class KnightTurnViewTest {
         });
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void playsQueenThroughSquareButtons(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            boolean spanish = language.equals("es");
+            String white = spanish ? "Juegan las blancas" : "White to move";
+            String black = spanish ? "Juegan las negras" : "Black to move";
+            String error = spanish ? "Movimiento no válido. Elige otra casilla."
+                    : "Invalid move. Choose another square.";
+            Piece queen = fixture.board.get().getPieceAt(7, 3);
+
+            square(fixture, 7, 3).doClick();
+            assertTrue(square(fixture, 7, 3).isSelected());
+            square(fixture, 5, 3).doClick();
+            assertTrue(square(fixture, 7, 3).isSelected());
+            assertSame(queen, fixture.board.get().getPieceAt(7, 3));
+            assertNull(square(fixture, 5, 3).getIcon());
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            assertEquals(error, label(fixture, "statusLabel").getText());
+
+            clickMove(fixture, 7, 1, 5, 0);
+            clickMove(fixture, 0, 1, 2, 2);
+            clickMove(fixture, 5, 0, 3, 1);
+            clickMove(fixture, 2, 2, 4, 3);
+            clickMove(fixture, 3, 1, 5, 0);
+            clickMove(fixture, 4, 3, 6, 4);
+
+            clickMove(fixture, 7, 3, 6, 4);
+            assertSame(queen, fixture.board.get().getPieceAt(6, 4));
+            assertNull(square(fixture, 7, 3).getIcon());
+            assertNotNull(square(fixture, 6, 4).getIcon());
+            assertFalse(square(fixture, 6, 4).isSelected());
+            assertEquals(30, countIcons(fixture));
+            assertEquals(black, label(fixture, "turnLabel").getText());
+
+            clickMove(fixture, 0, 6, 2, 5);
+            clickMove(fixture, 6, 4, 5, 4);
+            assertSame(queen, fixture.board.get().getPieceAt(5, 4));
+            assertNull(square(fixture, 6, 4).getIcon());
+            assertNotNull(square(fixture, 5, 4).getIcon());
+            assertFalse(square(fixture, 5, 4).isSelected());
+            assertEquals(30, countIcons(fixture));
+            assertEquals(black, label(fixture, "turnLabel").getText());
+        });
+    }
+
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
         square(fixture, fromRow, fromCol).doClick();
         square(fixture, toRow, toCol).doClick();
