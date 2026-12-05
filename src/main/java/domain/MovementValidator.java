@@ -8,7 +8,13 @@ public class MovementValidator {
             return false;
         }
 
-        return board.getPieceAt(fromRow, fromCol) != null;
+        if (board.getPieceAt(fromRow, fromCol) == null) {
+            return false;
+        }
+
+        int rowDistance = Math.abs(toRow - fromRow);
+        int colDistance = Math.abs(toCol - fromCol);
+        return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
     }
 
     private boolean isInBounds(int row, int col) {

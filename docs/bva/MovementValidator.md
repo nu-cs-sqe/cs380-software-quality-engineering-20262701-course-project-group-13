@@ -81,15 +81,15 @@ minus source.
 | MV22 | `(4, 1)` | `(+1, -2)` | `true` | Yes | `acceptsKnightDirections` |
 | MV23 | `(2, 5)` | `(-1, +2)` | `true` | Yes | `acceptsKnightDirections` |
 | MV24 | `(2, 1)` | `(-1, -2)` | `true` | Yes | `acceptsKnightDirections` |
-| MV25 | `(3, 3)` | `(0, 0)`, same square | `false` | No | `rejectsInvalidDisplacement` |
-| MV26 | `(5, 3)` | `(2, 0)`, straight along a column | `false` | No | `rejectsInvalidDisplacement` |
-| MV27 | `(3, 5)` | `(0, 2)`, straight along a row | `false` | No | `rejectsInvalidDisplacement` |
-| MV28 | `(4, 4)` | `(1, 1)`, adjacent diagonal | `false` | No | `rejectsInvalidDisplacement` |
-| MV29 | `(5, 5)` | `(2, 2)`, wider diagonal | `false` | No | `rejectsInvalidDisplacement` |
-| MV30 | `(6, 4)` | `(3, 1)`, row displacement too large | `false` | No | `rejectsInvalidDisplacement` |
-| MV31 | `(4, 6)` | `(1, 3)`, column displacement too large | `false` | No | `rejectsInvalidDisplacement` |
-| MV38 | `(4, 3)` | `(1, 0)`, one square along a column | `false` | No | `rejectsInvalidDisplacement` |
-| MV39 | `(3, 4)` | `(0, 1)`, one square along a row | `false` | No | `rejectsInvalidDisplacement` |
+| MV25 | `(3, 3)` | `(0, 0)`, same square | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV26 | `(5, 3)` | `(2, 0)`, straight along a column | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV27 | `(3, 5)` | `(0, 2)`, straight along a row | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV28 | `(4, 4)` | `(1, 1)`, adjacent diagonal | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV29 | `(5, 5)` | `(2, 2)`, wider diagonal | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV30 | `(6, 4)` | `(3, 1)`, row displacement too large | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV31 | `(4, 6)` | `(1, 3)`, column displacement too large | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV38 | `(4, 3)` | `(1, 0)`, one square along a column | `false` | Yes | `rejectsInvalidDisplacement` |
+| MV39 | `(3, 4)` | `(0, 1)`, one square along a row | `false` | Yes | `rejectsInvalidDisplacement` |
 
 ### Occupancy, piece type, and board preservation
 
