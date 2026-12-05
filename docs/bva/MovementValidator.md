@@ -595,3 +595,127 @@ MV173–MV189).
    integration, and unsupported regression mappings. Record immediate
    passes as coverage additions. The Java 11 clean build and PIT run must
    preserve the existing five quality gates.
+
+## King movement
+
+These cases extend `MovementValidator.isValidMovement` to basic king
+movement. A valid displacement has absolute row and column distances of at
+most one, with at least one of them equal to one. The common bounds,
+empty-source, and destination color checks apply. A one-square move has no
+intervening squares, so the king stays outside the path-traversal guard.
+Validation leaves the board unchanged. Checking for attacked squares and
+king safety belongs in a separate layer. Castling, checkmate, move
+execution, and turn management are outside this contract. Null-board
+behavior remains unspecified.
+
+Coordinates are `(row, col)`. Except where specified, the source holds a
+white king and the rest of the board is empty. Tests use the existing
+`BoardStub` and real `Piece` instances. Stub lookup reads fixture squares,
+stub setup fails if invoked, and inherited Board construction still
+allocates its unused backing array. Unqualified methods belong to the
+planned `KingMovementTest`. `No` means the case is pending implementation.
+
+### King geometry
+
+The valid directions exercise all signed combinations of the one-square
+boundary with at least one axis changing. The invalid cases keep both
+endpoints in bounds and each distinct destination empty so bounds and
+occupancy cannot mask invalid geometry. The source is also the destination
+for zero displacement, so the geometry check must reject zero even though
+the destination color check would also reject it.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV248 | (3, 3) → (4, 3) | White king, empty destination | Row +, absolute displacement (1, 0) | `true` | No | `acceptsAdjacentKingMoves` |
+| MV249 | (3, 3) → (2, 3) | Black king, empty destination | Row −, absolute displacement (1, 0) | `true` | No | `acceptsAdjacentKingMoves` |
+| MV250 | (3, 3) → (3, 4) | White king, empty destination | Column +, absolute displacement (0, 1) | `true` | No | `acceptsAdjacentKingMoves` |
+| MV251 | (3, 3) → (3, 2) | Black king, empty destination | Column −, absolute displacement (0, 1) | `true` | No | `acceptsAdjacentKingMoves` |
+| MV252 | (3, 3) → (4, 4) | White king, empty destination | Row +, column + | `true` | No | `acceptsAdjacentKingMoves` |
+| MV253 | (3, 3) → (4, 2) | Black king, empty destination | Row +, column − | `true` | No | `acceptsAdjacentKingMoves` |
+| MV254 | (3, 3) → (2, 4) | White king, empty destination | Row −, column + | `true` | No | `acceptsAdjacentKingMoves` |
+| MV255 | (3, 3) → (2, 2) | Black king, empty destination | Row −, column − | `true` | No | `acceptsAdjacentKingMoves` |
+| MV256 | (3, 3) → (3, 3) | White king occupies the single endpoint square | (0, 0), zero displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV257 | (3, 3) → (3, 5) | White king, empty destination | (0, 2), just above the horizontal limit | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV258 | (3, 3) → (5, 3) | White king, empty destination | (2, 0), just above the vertical limit | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV259 | (3, 3) → (5, 5) | White king, empty destination | (2, 2), just above the diagonal limit | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV260 | (3, 3) → (4, 5) | White king, empty destination | (1, 2), knight-shaped, column outside limit | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV261 | (3, 3) → (5, 4) | White king, empty destination | (2, 1), knight-shaped, row outside limit | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV262 | (3, 3) → (3, 6) | White king, empty destination | (0, 3), longer horizontal displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV263 | (3, 3) → (6, 3) | White king, empty destination | (3, 0), longer vertical displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV264 | (3, 3) → (6, 6) | White king, empty destination | (3, 3), longer diagonal displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV265 | (3, 3) → (5, 6) | White king, empty destination | (2, 3), unequal long displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+
+### King endpoints and shared guards
+
+MV01–MV16 and MV80–MV87 cover bounds on each axis. MV32, MV172, and
+MV226 cover the shared empty-source guard. These king cases exercise valid
+inward movement from corners and edges, plus otherwise valid one-square
+geometry with invalid endpoints. The stub throws on out-of-range lookup.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV266 | (0, 0) → (0, 1) | White king, empty destination | Corner along the top edge | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV267 | (0, 7) → (1, 6) | Black king, empty destination | Inward diagonal from upper-right corner | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV268 | (7, 0) → (6, 0) | White king, empty destination | Corner along the left edge | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV269 | (7, 7) → (6, 6) | Black king, empty destination | Inward diagonal from lower-right corner | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV270 | (0, 3) → (1, 3) | Black king, empty destination | Inward from a non-corner top-edge square | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV271 | (6, 4) → (7, 4) | White king, empty destination | Onto a non-corner bottom-edge square | `true` | No | `acceptsKingEdgeAndCornerMoves` |
+| MV272 | (-1, 3) → (0, 3) | Empty stub, invalid source cannot hold a king | Source row −1 on an adjacent straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingSource` |
+| MV273 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a king | Source column 8 on an adjacent diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingSource` |
+| MV274 | (0, 3) → (-1, 3) | Black king on the top edge | Destination row −1 on an adjacent straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingDestination` |
+| MV275 | (6, 7) → (7, 8) | White king on the right edge | Destination column 8 on an adjacent diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingDestination` |
+| MV276 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | No | `rejectsEmptyKingSource` |
+
+### King destinations and board preservation
+
+The common occupancy rule permits empty and opposing destinations. For
+these cases, snapshot all 64 original piece references before validation
+and compare every square with `assertSame` afterward. Accepted opposing
+destinations retain the opposing piece. Real-board tests start with normal
+setup. Preparatory `Board.movePiece` calls arrange fixtures before the
+snapshot and before invoking the validator.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV277 | (3, 3) → (4, 3) | White king, empty destination | White king to empty straight destination | `true`, all references unchanged | No | `acceptsKingMoveWithoutChangingBoard` |
+| MV278 | (3, 3) → (2, 2) | Black king, empty destination | Black king to empty diagonal destination | `true`, all references unchanged | No | `acceptsKingMoveWithoutChangingBoard` |
+| MV279 | (3, 3) → (3, 4) | White king, white pawn at destination | Friendly destination, white king | `false`, all references unchanged | No | `rejectsKingFriendlyDestination` |
+| MV280 | (3, 3) → (4, 2) | Black king, black pawn at destination | Friendly destination, black king | `false`, all references unchanged | No | `rejectsKingFriendlyDestination` |
+| MV281 | (3, 3) → (4, 4) | White king, black pawn at destination | Opposing destination, white king | `true`, all references unchanged | No | `acceptsKingOpposingDestination` |
+| MV282 | (3, 3) → (2, 3) | Black king, white pawn at destination | Opposing destination, black king | `true`, all references unchanged | No | `acceptsKingOpposingDestination` |
+| MV283 | (0, 4) → (1, 4) | Standard board, black king and black pawn | Starting black king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
+| MV284 | (7, 4) → (6, 4) | Standard board, white king and white pawn | Starting white king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
+| MV285 | (0, 4) → (1, 4) | Standard board after moving black pawn (1, 4) → (2, 4) | Real board with an empty adjacent destination | `true`, all references unchanged | No | `MovementValidatorIntegrationTest.acceptsKingMoveWithoutChangingBoard` |
+| MV286 | (0, 4) → (1, 5) | Standard board after moving black pawn (1, 5) → (2, 5), then white pawn (6, 5) → (1, 5) | Real board with an adjacent opposing destination | `true`, all references unchanged | No | `MovementValidatorIntegrationTest.acceptsKingOpposingDestinationWithoutChangingBoard` |
+
+### King dispatch and regression
+
+Preserve the historical IDs and purpose of MV36, MV141, MV142, MV194,
+MV246, and MV247. When changing their automated tests, narrow the unsupported
+source set to PAWN and update the mappings. The former long and knight-shaped
+king displacements are covered by MV259, MV261, and MV262. Continue to run
+the knight, rook, bishop, and queen suites and the existing Game tests.
+Game selection, actual movement, and turn behavior remain outside this
+increment.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV287 | (3, 3) → (4, 3) | White pawn at source, empty destination | Unsupported piece with adjacent straight king geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
+| MV288 | (3, 3) → (4, 4) | White pawn at source, empty destination | Unsupported piece with adjacent diagonal king geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
+| MV289 | (3, 3) → (5, 4) | White pawn at source, empty destination | Unsupported piece with knight geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
+
+### Proposed king TDD increments
+
+1. Run MV256–MV265 before changing dispatch and commit cases that pass as
+   additional coverage. Introduce MV248–MV255 and update unsupported-piece
+   test inputs and their historical BVA mappings. Observe the adjacent
+   moves failing before committing RED. Add king dispatch using
+   `Math.max(rowDistance, colDistance) == 1` and verify the full regression
+   suite and quality gates before committing GREEN.
+2. Verify MV266–MV282 and MV287–MV289. Reuse the shared bounds, source and
+   destination checks and leave kings outside the path guard. Record tests
+   that pass on introduction as coverage.
+3. Add the real-board cases MV283–MV286. Verify board identity at every
+   square after validation. Run the Java 11 clean build, mutation suite,
+   and both analyzers. If SpotBugs reports are missing, force its tasks to
+   regenerate them before reviewing findings.
