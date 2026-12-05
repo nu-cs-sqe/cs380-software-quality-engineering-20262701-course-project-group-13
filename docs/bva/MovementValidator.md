@@ -47,10 +47,10 @@ cases preserve a valid L-shaped displacement.
 | MV02 | `(8, 3) → (6, 4)` | Source row above range | `false` | Yes | `rejectsOutOfBoundsSource` |
 | MV03 | `(3, -1) → (4, 1)` | Source column below range | `false` | Yes | `rejectsOutOfBoundsSource` |
 | MV04 | `(3, 8) → (4, 6)` | Source column above range | `false` | Yes | `rejectsOutOfBoundsSource` |
-| MV05 | `(1, 3) → (-1, 4)` | Destination row below range | `false` | No | `rejectsOutOfBoundsDestination` |
-| MV06 | `(6, 3) → (8, 4)` | Destination row above range | `false` | No | `rejectsOutOfBoundsDestination` |
-| MV07 | `(3, 1) → (4, -1)` | Destination column below range | `false` | No | `rejectsOutOfBoundsDestination` |
-| MV08 | `(3, 6) → (4, 8)` | Destination column above range | `false` | No | `rejectsOutOfBoundsDestination` |
+| MV05 | `(1, 3) → (-1, 4)` | Destination row below range | `false` | Yes | `rejectsOutOfBoundsDestination` |
+| MV06 | `(6, 3) → (8, 4)` | Destination row above range | `false` | Yes | `rejectsOutOfBoundsDestination` |
+| MV07 | `(3, 1) → (4, -1)` | Destination column below range | `false` | Yes | `rejectsOutOfBoundsDestination` |
+| MV08 | `(3, 6) → (4, 8)` | Destination column above range | `false` | Yes | `rejectsOutOfBoundsDestination` |
 | MV09 | `(0, 0) → (1, 2)` | Inward from the first corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV10 | `(1, 2) → (0, 0)` | Onto the first corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV11 | `(7, 7) → (6, 5)` | Inward from the opposite corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
