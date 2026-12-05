@@ -202,6 +202,51 @@ class PawnMovementTest {
         assertFalse(validator.isValidMovement(board, 4, 3, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 5, 2",
+        "WHITE, BLACK, 5, 4",
+        "BLACK, WHITE, 3, 2",
+        "BLACK, WHITE, 3, 4"
+    })
+    void rejectsPawnBackwardDiagonalCapture(Color pawnColor, Color targetColor, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, 4, 3);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertFalse(validator.isValidMovement(board, 4, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 3, 5",
+        "WHITE, BLACK, 3, 1",
+        "BLACK, WHITE, 5, 1",
+        "BLACK, WHITE, 5, 5"
+    })
+    void rejectsPawnWideDiagonalCapture(Color pawnColor, Color targetColor, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, 4, 3);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertFalse(validator.isValidMovement(board, 4, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 6, 3, 4, 4",
+        "WHITE, BLACK, 6, 3, 4, 2",
+        "BLACK, WHITE, 1, 3, 3, 2",
+        "BLACK, WHITE, 1, 3, 3, 4",
+        "WHITE, BLACK, 6, 3, 4, 5",
+        "BLACK, WHITE, 1, 3, 3, 1"
+    })
+    void rejectsPawnTwoRowDiagonalMoves(Color pawnColor, Color targetColor,
+                                        int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, fromRow, fromCol);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
     private BoardStub boardWithPawn(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.PAWN, color));

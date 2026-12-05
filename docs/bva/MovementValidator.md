@@ -721,20 +721,20 @@ Column displacement 1 with one row forward is the only capture geometry. Rejecte
 | MV309 | White | (4, 3) → (3, 4) | White pawn at the destination | Forward-right diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
 | MV310 | Black | (4, 3) → (5, 2) | Black pawn at the destination | Forward-left, increasing row diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
 | MV311 | Black | (4, 3) → (5, 4) | Black pawn at the destination | Forward-right, increasing row diagonal onto a friendly piece | Partition | `false` | Yes | `rejectsPawnDiagonalOntoFriendlyPiece` |
-| MV312 | White | (4, 3) → (5, 2) | Black pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
-| MV313 | White | (4, 3) → (5, 4) | Black pawn at the destination | Backward-right diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
-| MV314 | Black | (4, 3) → (3, 2) | White pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
-| MV315 | Black | (4, 3) → (3, 4) | White pawn at the destination | Backward-right diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | No | `rejectsPawnBackwardDiagonalCapture` |
-| MV316 | White | (4, 3) → (3, 5) | Black pawn at the destination | Column distance 2, positive, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | No | `rejectsPawnWideDiagonalCapture` |
-| MV317 | White | (4, 3) → (3, 1) | Black pawn at the destination | Column distance 2, negative, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | No | `rejectsPawnWideDiagonalCapture` |
-| MV318 | Black | (4, 3) → (5, 1) | White pawn at the destination | Column distance 2, negative, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | No | `rejectsPawnWideDiagonalCapture` |
-| MV319 | Black | (4, 3) → (5, 5) | White pawn at the destination | Column distance 2, positive, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | No | `rejectsPawnWideDiagonalCapture` |
-| MV320 | White | (6, 3) → (4, 4) | Black pawn at the destination | Knight-shaped (-2, +1) from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
-| MV321 | White | (6, 3) → (4, 2) | Black pawn at the destination | Knight-shaped (-2, -1) from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
-| MV322 | Black | (1, 3) → (3, 2) | White pawn at the destination | Knight-shaped (+2, -1) from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
-| MV323 | Black | (1, 3) → (3, 4) | White pawn at the destination | Knight-shaped (+2, +1) from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
-| MV324 | White | (6, 3) → (4, 5) | Black pawn at the destination | Two-square diagonal from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
-| MV325 | Black | (1, 3) → (3, 1) | White pawn at the destination | Two-square diagonal from the starting row, opposing piece at the destination | Boundary | `false` | No | `rejectsPawnTwoRowDiagonalMoves` |
+| MV312 | White | (4, 3) → (5, 2) | Black pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | Yes | `rejectsPawnBackwardDiagonalCapture` |
+| MV313 | White | (4, 3) → (5, 4) | Black pawn at the destination | Backward-right diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | Yes | `rejectsPawnBackwardDiagonalCapture` |
+| MV314 | Black | (4, 3) → (3, 2) | White pawn at the destination | Backward-left diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | Yes | `rejectsPawnBackwardDiagonalCapture` |
+| MV315 | Black | (4, 3) → (3, 4) | White pawn at the destination | Backward-right diagonal onto an opposing piece, so only the direction can reject | Interaction | `false` | Yes | `rejectsPawnBackwardDiagonalCapture` |
+| MV316 | White | (4, 3) → (3, 5) | Black pawn at the destination | Column distance 2, positive, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | Yes | `rejectsPawnWideDiagonalCapture` |
+| MV317 | White | (4, 3) → (3, 1) | Black pawn at the destination | Column distance 2, negative, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | Yes | `rejectsPawnWideDiagonalCapture` |
+| MV318 | Black | (4, 3) → (5, 1) | White pawn at the destination | Column distance 2, negative, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | Yes | `rejectsPawnWideDiagonalCapture` |
+| MV319 | Black | (4, 3) → (5, 5) | White pawn at the destination | Column distance 2, positive, one row forward, opposing piece so occupancy cannot reject | Boundary | `false` | Yes | `rejectsPawnWideDiagonalCapture` |
+| MV320 | White | (6, 3) → (4, 4) | Black pawn at the destination | Knight-shaped (-2, +1) from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
+| MV321 | White | (6, 3) → (4, 2) | Black pawn at the destination | Knight-shaped (-2, -1) from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
+| MV322 | Black | (1, 3) → (3, 2) | White pawn at the destination | Knight-shaped (+2, -1) from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
+| MV323 | Black | (1, 3) → (3, 4) | White pawn at the destination | Knight-shaped (+2, +1) from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
+| MV324 | White | (6, 3) → (4, 5) | Black pawn at the destination | Two-square diagonal from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
+| MV325 | Black | (1, 3) → (3, 1) | White pawn at the destination | Two-square diagonal from the starting row, opposing piece at the destination | Boundary | `false` | Yes | `rejectsPawnTwoRowDiagonalMoves` |
 
 ### Pawn: edge columns and out-of-bounds sources
 
