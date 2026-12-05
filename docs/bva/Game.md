@@ -32,28 +32,33 @@ rook `(7, 7)`.
 | G05 | `Game()`, `startNewGame()`, `getBoard()` | A new `Game`, and a `Game` after `startNewGame()` | Board matches the standard starting position at the representative squares | Yes | `GameTest.constructorSetsUpStartingPosition`, `GameTest.startNewGameSetsUpStartingPosition` |
 | G06 | `startNewGame()`, `getBoard()`, `getActiveColor()` | `startNewGame()` called several times in a row | Each call gives a new, initialized `Board`, and `WHITE` is active after each call | Yes | `GameTest.repeatedStartNewGameResetsEachTime` |
 
-## Basic knight turns
+## Basic piece turns
 
-`canSelectPiece(row, col)` accepts only an in-bounds knight of the active color.
+`canSelectPiece(row, col)` accepts an in-bounds knight, rook, or bishop of the active color.
 `tryMove(fromRow, fromCol, toRow, toCol)` returns false without changing any
 square or the turn when selection or MovementValidator rejects the move.
 Otherwise it transfers the same piece, clears the source, replaces an opposing
 destination piece if present, and switches the active color once. The current
 Board instance is retained. This increment does not implement king-safety,
-check/checkmate, or rules for other pieces.
+check/checkmate, or rules for the remaining pieces.
 
 Coordinates have boundaries -1, 0, 1, 6, 7, 8. Tests inspect all 64 references
 when checking rejection or preservation outside the two changed squares.
-The following cases are implemented in `GameMovementTest`.
+Test names below refer to `GameMovementTest`.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| G07 | `canSelectPiece` | Active White or Black knight, including columns 1 and 6 and rows 0 and 7 | true | Yes | `selectsOnlyActiveKnights` |
-| G08 | `canSelectPiece` | Empty square, inactive piece, or active non-knight | false | Yes | `rejectsUnselectableSquares` |
+| G07 | `canSelectPiece` | Active White or Black knight, including columns 1 and 6 and rows 0 and 7 | true | Yes | `selectsActiveKnights` |
+| G08 | `canSelectPiece` | Empty square, inactive piece, or active piece without gameplay support | false | Yes | `rejectsUnselectableSquares` |
 | G09 | `canSelectPiece` | Row or column -1 or 8 | false without throwing | Yes | `rejectsOutOfBoundsSelection` |
 | G10 | `tryMove` | White b1-c3, then Black b8-c6 | true; each transfer changes exactly source/destination, keeps board identity, and alternates turns | Yes | `movesBothColorsAndAlternatesTurns` |
 | G11 | `tryMove` | Any endpoint outside the board | false; all squares and active player unchanged | Yes | `rejectsOutOfBoundsMoves` |
-| G12 | `tryMove` | Inactive knight, empty source, non-knight, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | Yes | `rejectsMovesWithoutChangingState` |
+| G12 | `tryMove` | Inactive knight, empty source, unsupported piece, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | Yes | `rejectsMovesWithoutChangingState` |
 | G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | Yes | `capturesOpposingPieceForBothColors` |
 | G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | Yes | `resetAfterPlayRestoresStartingPosition` |
 | G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | Yes | `selectsKnightOnFileBoundary` |
+| G16 | `canSelectPiece` | Starting board, each rook/bishop file, both colors on their respective turns | Only the active color can select its rooks and bishops | Yes | `selectsActiveSlidingPieces` |
+| G17 | `tryMove` | White a1-b1 after the b1 knight moves and Black completes a turn | Rook moves, source clears, other squares stay unchanged, Black active | Yes | `movesRookAfterKnightClearsPath` |
+| G18 | `tryMove` | After White captures on e7 with a knight, Black plays bishop f8-e7 | Bishop replaces opponent, source clears, other squares stay unchanged, White active | Yes | `bishopCapturesAfterKnightOpensDiagonal` |
+| G19 | `tryMove` | White a1-a3 through its pawn or c1-e3 through its pawn | False, board/turn unchanged | Yes | `rejectsBlockedSlidingMoves` |
+| G20 | `tryMove` | Black bishop f8-d6 through the opposing knight on e7 | False, board/turn unchanged | Yes | `bishopCapturesAfterKnightOpensDiagonal` |
