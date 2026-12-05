@@ -35,20 +35,32 @@ public class MovementValidator {
     }
 
     private boolean isValidPawnMove(Board board, Piece pawn, int fromRow, int fromCol, int toRow, int toCol) {
-        boolean white = pawn.getColor() == Color.WHITE;
-        int forward = white ? -1 : 1;
-        int startRow = white ? WHITE_PAWN_START_ROW : BLACK_PAWN_START_ROW;
+        Color color = pawn.getColor();
         int rowChange = toRow - fromRow;
         int colDistance = Math.abs(toCol - fromCol);
-        if (rowChange == forward && colDistance == 1) {
-            Piece target = board.getPieceAt(toRow, toCol);
-            return target != null && target.getColor() != pawn.getColor();
+        Piece destination = board.getPieceAt(toRow, toCol);
+        if (colDistance == 1) {
+            return rowChange == forwardDirection(color) && destination != null && destination.getColor() != color;
         }
-        if (colDistance != 0 || board.getPieceAt(toRow, toCol) != null) {
+        if (colDistance != 0 || destination != null) {
             return false;
         }
-        return rowChange == forward
-                || (rowChange == 2 * forward && fromRow == startRow && board.getPieceAt(fromRow + forward, fromCol) == null);
+        return rowChange == forwardDirection(color) || isClearDoubleAdvance(board, color, fromRow, fromCol, toRow);
+    }
+
+    private boolean isClearDoubleAdvance(Board board, Color color, int fromRow, int fromCol, int toRow) {
+        int intermediateRow = fromRow + forwardDirection(color);
+        return toRow == intermediateRow + forwardDirection(color)
+                && fromRow == pawnStartRow(color)
+                && board.getPieceAt(intermediateRow, fromCol) == null;
+    }
+
+    private int forwardDirection(Color color) {
+        return color == Color.WHITE ? -1 : 1;
+    }
+
+    private int pawnStartRow(Color color) {
+        return color == Color.WHITE ? WHITE_PAWN_START_ROW : BLACK_PAWN_START_ROW;
     }
 
     private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {
