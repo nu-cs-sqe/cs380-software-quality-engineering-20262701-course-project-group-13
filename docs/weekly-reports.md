@@ -1,3 +1,10 @@
+# Legacy weekly reports
+
+Current planning and progress are recorded in
+[docs/weekly-report/report.md](weekly-report/report.md), the path requested by
+the weekly guidance. The original entries below are preserved as recorded;
+their placeholders are not evidence of completed planning or work.
+
 # Week 3 (10/12/2026-10/18/2026)
 **Planning and Progress Tracking**:
 1. [done] Person: Whole Team; Task: Setting up repo and communicating plan for the project
