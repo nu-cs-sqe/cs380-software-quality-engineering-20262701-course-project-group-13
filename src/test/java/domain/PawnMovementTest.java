@@ -175,6 +175,33 @@ class PawnMovementTest {
         assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 2",
+        "WHITE, 3, 4",
+        "BLACK, 5, 2",
+        "BLACK, 5, 4"
+    })
+    void rejectsPawnDiagonalOntoEmptySquare(Color color, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, 4, 3);
+
+        assertFalse(validator.isValidMovement(board, 4, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 2",
+        "WHITE, 3, 4",
+        "BLACK, 5, 2",
+        "BLACK, 5, 4"
+    })
+    void rejectsPawnDiagonalOntoFriendlyPiece(Color color, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, 4, 3);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, color));
+
+        assertFalse(validator.isValidMovement(board, 4, 3, toRow, toCol));
+    }
+
     private BoardStub boardWithPawn(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.PAWN, color));
