@@ -30,4 +30,35 @@ classes. Swing rendering is verified separately.
 
 Tests are in `src/test/java/application/SetupControllerTest.java`. C04-C06
 exercise real model collaboration for the New Game feature, not a second
-gameplay feature. Reset after moves will be added when movement exists.
+gameplay feature.
+
+## Square selection and knight turns
+
+`handleSquareClick(row, col)` requires a started game. An active knight can be
+selected, reselected, or deselected by clicking it again. With a selection,
+another destination is passed to Game.tryMove. Success clears selection and
+renders the updated board/turn. Rejection preserves both game state and the
+selection and reports a localized error. With no selection, unselectable
+squares are ignored. New Game clears selection and errors and keeps the locale.
+`SetupView.showSelection` and `showInvalidMove` are optional view callbacks.
+
+These cases are planned in `KnightTurnControllerTest`.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C09 | `handleSquareClick` | Before language/start | IllegalStateException; no callback | No | `requiresStartedGameBeforeClick` |
+| C10 | `handleSquareClick` | No selection; active knight clicked | Selected coordinates reported; board/turn unchanged | No | `selectsActiveKnight` |
+| C11 | `handleSquareClick` | No selection; empty, opponent, unsupported piece, or out-of-bounds square | No selection or state change | No | `ignoresUnselectableFirstClick` |
+| C12 | `handleSquareClick` | Selected knight clicked again | Selection becomes (-1,-1); next empty click does not move | No | `clickingSelectedKnightDeselects` |
+| C13 | `handleSquareClick` | Another active knight clicked | Selection moves to that knight | No | `canReselectAnotherKnight` |
+| C14 | `handleSquareClick` | Valid destination after selection, White then Black | Two real moves; each clears selection, refreshes board and switches turns | No | `playsAlternatingKnightTurns` |
+| C15 | `handleSquareClick` | Invalid destination after selection, including each out-of-bounds axis | Board/turn/selection preserved; localized error; valid retry succeeds | No | `invalidDestinationKeepsSelection` |
+| C16 | `newGame` | Selected/moved game or game with error | Fresh board, White active, no selection; locale retained | No | `newGameClearsSelectionAndErrors` |
+| C17 | `startGame` | New locale chosen after selection | Fresh board, new locale, no selection | No | `startingAgainClearsSelection` |
+| C18 | `startGame(null)` | Selected Spanish knight | Exception; existing selection and locale remain usable | No | `nullLocalePreservesSelection` |
+| C19 | Optional view callbacks | View implements only showGame | Start/select/invalid attempt do not require extra callbacks | No | `optionalViewCallbacksRemainUsable` |
+
+The Swing integration checks will click real square buttons, inspect the
+selection highlight and localized turn/error labels, execute a capture through
+legal knight displacements, and check reset in English and Spanish. These
+exercise the Play a Turn feature in addition to the existing New Game feature.
