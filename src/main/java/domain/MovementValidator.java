@@ -9,20 +9,33 @@ public class MovementValidator {
         }
 
         Piece source = board.getPieceAt(fromRow, fromCol);
-        if (source == null || source.getType() != PieceType.KNIGHT) {
+        if (source == null) {
             return false;
         }
 
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        boolean knightDisplacement = (rowDistance == 2 && colDistance == 1)
-                || (rowDistance == 1 && colDistance == 2);
-        if (!knightDisplacement) {
+        if (!hasValidDisplacement(source.getType(), rowDistance, colDistance)) {
             return false;
         }
 
         Piece destination = board.getPieceAt(toRow, toCol);
         return destination == null || destination.getColor() != source.getColor();
+    }
+
+    private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {
+        switch (type) {
+            case KNIGHT:
+                return isKnightDisplacement(rowDistance, colDistance);
+            case ROOK:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private boolean isKnightDisplacement(int rowDistance, int colDistance) {
+        return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
     }
 
     private boolean isInBounds(int row, int col) {

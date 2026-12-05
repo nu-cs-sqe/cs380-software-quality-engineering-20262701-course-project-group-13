@@ -128,20 +128,20 @@ Covers all four directions at distances 1, 2, 3, 6, and 7, including board edges
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV42 | (3, 3) → (4, 3) | White rook at source, otherwise empty | Minimum distance 1, increasing row | `true` | No | `acceptsAdjacentRookMoves` |
-| MV43 | (3, 3) → (2, 3) | White rook at source, otherwise empty | Minimum distance 1, decreasing row | `true` | No | `acceptsAdjacentRookMoves` |
-| MV44 | (3, 3) → (3, 4) | White rook at source, otherwise empty | Minimum distance 1, increasing column | `true` | No | `acceptsAdjacentRookMoves` |
-| MV45 | (3, 3) → (3, 2) | White rook at source, otherwise empty | Minimum distance 1, decreasing column | `true` | No | `acceptsAdjacentRookMoves` |
-| MV46 | (0, 0) → (0, 1) | White rook at source, otherwise empty | Distance 1 from a corner along an edge | `true` | No | `acceptsAdjacentRookMoves` |
-| MV47 | (7, 7) → (6, 7) | White rook at source, otherwise empty | Distance 1 from the opposite corner along an edge | `true` | No | `acceptsAdjacentRookMoves` |
-| MV48 | (3, 3) → (5, 3) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing row | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV49 | (3, 3) → (3, 5) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing column | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV50 | (3, 3) → (6, 3) | White rook at source, otherwise empty | Distance 3, increasing row | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV51 | (3, 3) → (0, 3) | White rook at source, otherwise empty | Distance 3, decreasing row | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV52 | (3, 3) → (3, 6) | White rook at source, otherwise empty | Distance 3, increasing column | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV53 | (3, 3) → (3, 0) | White rook at source, otherwise empty | Distance 3, decreasing column | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV54 | (0, 0) → (6, 0) | White rook at source, otherwise empty | Distance 6 (maximum - 1), increasing row | `true` | No | `acceptsIntermediateDistanceRookMoves` |
-| MV55 | (7, 7) → (7, 1) | White rook at source, otherwise empty | Distance 6 (maximum - 1), decreasing column | `true` | No | `acceptsIntermediateDistanceRookMoves` |
+| MV42 | (3, 3) → (4, 3) | White rook at source, otherwise empty | Minimum distance 1, increasing row | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV43 | (3, 3) → (2, 3) | White rook at source, otherwise empty | Minimum distance 1, decreasing row | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV44 | (3, 3) → (3, 4) | White rook at source, otherwise empty | Minimum distance 1, increasing column | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV45 | (3, 3) → (3, 2) | White rook at source, otherwise empty | Minimum distance 1, decreasing column | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV46 | (0, 0) → (0, 1) | White rook at source, otherwise empty | Distance 1 from a corner along an edge | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV47 | (7, 7) → (6, 7) | White rook at source, otherwise empty | Distance 1 from the opposite corner along an edge | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV48 | (3, 3) → (5, 3) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV49 | (3, 3) → (3, 5) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV50 | (3, 3) → (6, 3) | White rook at source, otherwise empty | Distance 3, increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV51 | (3, 3) → (0, 3) | White rook at source, otherwise empty | Distance 3, decreasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV52 | (3, 3) → (3, 6) | White rook at source, otherwise empty | Distance 3, increasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV53 | (3, 3) → (3, 0) | White rook at source, otherwise empty | Distance 3, decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV54 | (0, 0) → (6, 0) | White rook at source, otherwise empty | Distance 6 (maximum - 1), increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV55 | (7, 7) → (7, 1) | White rook at source, otherwise empty | Distance 6 (maximum - 1), decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
 | MV56 | (0, 0) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing row | `true` | No | `acceptsFullBoardRookMoves` |
 | MV57 | (7, 0) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing row | `true` | No | `acceptsFullBoardRookMoves` |
 | MV58 | (0, 0) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing column | `true` | No | `acceptsFullBoardRookMoves` |
