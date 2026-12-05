@@ -44,7 +44,7 @@ check/checkmate, or rules for other pieces.
 
 Coordinates have boundaries -1, 0, 1, 6, 7, 8. Tests inspect all 64 references
 when checking rejection or preservation outside the two changed squares.
-The following cases are planned in `GameMovementTest`.
+The following cases are implemented in `GameMovementTest`.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |

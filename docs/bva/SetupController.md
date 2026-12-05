@@ -42,7 +42,7 @@ selection and reports a localized error. With no selection, unselectable
 squares are ignored. New Game clears selection and errors and keeps the locale.
 `SetupView.showSelection` and `showInvalidMove` are optional view callbacks.
 
-These cases are planned in `KnightTurnControllerTest`.
+These cases are implemented in `KnightTurnControllerTest`.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ These cases are planned in `KnightTurnControllerTest`.
 | C18 | `startGame(null)` | Selected Spanish knight | Exception; existing selection and locale remain usable | Yes | `nullLocalePreservesSelection` |
 | C19 | Optional view callbacks | View implements only showGame | Start/select/invalid attempt do not require extra callbacks | Yes | `optionalViewCallbacksRemainUsable` |
 
-The Swing integration checks will click real square buttons, inspect the
-selection highlight and localized turn/error labels, execute a capture through
-legal knight displacements, and check reset in English and Spanish. These
+`KnightTurnViewTest` clicks real square buttons, inspects the
+selection highlight and localized turn/error labels, executes a capture through
+legal knight displacements, and checks reset in English and Spanish. These
 exercise the Play a Turn feature in addition to the existing New Game feature.
