@@ -64,3 +64,15 @@ back rank are listed from column `0` to column `7`.
 | `2–5` | Every square is empty |
 | `6` | One white pawn in each column |
 | `7` | White rook, knight, bishop, queen, king, bishop, knight, rook |
+
+## Internal validated transfer
+
+Package-private `movePiece(fromRow, fromCol, toRow, toCol)` is called by Game
+only after validation. It transfers the existing reference and clears the
+source; it does not decide legality or turn order. No public arbitrary setter
+is introduced. Invalid internal calls are outside this helper's contract.
+
+| ID | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- |
+| B21 | Validated move onto an empty square | Same piece at destination; source null; other 62 references unchanged | Yes | `GameMovementTest.movesBothColorsAndAlternatesTurns` |
+| B22 | Validated capture | Opposing piece replaced by the moving reference; source null; other 62 references unchanged | Yes | `GameMovementTest.capturesOpposingPieceForBothColors` |

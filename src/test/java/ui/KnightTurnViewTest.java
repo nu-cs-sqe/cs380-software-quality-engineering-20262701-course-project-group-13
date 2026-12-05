@@ -1,0 +1,154 @@
+package ui;
+
+import application.Messages;
+import application.SetupController;
+import application.SetupView;
+import domain.Board;
+import domain.Color;
+import domain.Piece;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class KnightTurnViewTest {
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void playsCapturesAndResetsThroughRealSquareButtons(String language) throws Exception {
+        // V02: real view/controller/model in both languages; selection, retry, turns, capture and reset.
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            String white = language.equals("es") ? "Juegan las blancas" : "White to move";
+            String black = language.equals("es") ? "Juegan las negras" : "Black to move";
+            String error = language.equals("es")
+                    ? "Movimiento de caballo no válido. Elige otra casilla."
+                    : "Invalid knight move. Choose another square.";
+            Piece knight = fixture.board.get().getPieceAt(7, 1);
+
+            square(fixture, 0, 1).doClick();
+            square(fixture, 6, 0).doClick();
+            assertFalse(square(fixture, 0, 1).isSelected());
+            assertFalse(square(fixture, 6, 0).isSelected());
+
+            square(fixture, 7, 1).doClick();
+            assertTrue(square(fixture, 7, 1).isSelected());
+            square(fixture, 7, 6).doClick();
+            assertFalse(square(fixture, 7, 1).isSelected());
+            assertTrue(square(fixture, 7, 6).isSelected());
+            square(fixture, 7, 6).doClick();
+            assertFalse(square(fixture, 7, 6).isSelected());
+
+            square(fixture, 7, 1).doClick();
+            square(fixture, 6, 3).doClick();
+            assertEquals(error, label(fixture, "statusLabel").getText());
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            assertTrue(square(fixture, 7, 1).isSelected());
+            BoardViewTest.writePreview(fixture.view.get(), language + "-selection");
+
+            square(fixture, 5, 2).doClick();
+            assertNull(square(fixture, 7, 1).getIcon());
+            assertNotNull(square(fixture, 5, 2).getIcon());
+            assertFalse(square(fixture, 5, 2).isSelected());
+            assertEquals(black, label(fixture, "turnLabel").getText());
+            assertFalse(label(fixture, "statusLabel").getText().equals(error));
+
+            clickMove(fixture, 0, 1, 2, 2);
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            clickMove(fixture, 5, 2, 3, 3);
+            clickMove(fixture, 2, 2, 0, 1);
+            clickMove(fixture, 3, 3, 1, 2);
+
+            assertSame(knight, fixture.board.get().getPieceAt(1, 2));
+            assertNull(fixture.board.get().getPieceAt(3, 3));
+            assertNull(square(fixture, 3, 3).getIcon());
+            assertNotNull(square(fixture, 1, 2).getIcon());
+            assertEquals(31, countIcons(fixture));
+            assertEquals(black, label(fixture, "turnLabel").getText());
+            BoardViewTest.writePreview(fixture.view.get(), language + "-capture");
+            Board playedBoard = fixture.board.get();
+            square(fixture, 0, 1).doClick();
+            assertTrue(square(fixture, 0, 1).isSelected());
+
+            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+
+            assertNotSame(playedBoard, fixture.board.get());
+            assertEquals(32, countIcons(fixture));
+            String button = language.equals("es") ? "Nueva partida" : "New game";
+            String rook = language.equals("es") ? "a8: torre (negras)" : "a8: Black rook";
+            BoardViewTest.assertBoard(fixture.view.get(), white, button, rook);
+            assertFalse(label(fixture, "statusLabel").getText().equals(error));
+            for (int row = 0; row < 8; row++) {
+                for (int col = 0; col < 8; col++) {
+                    assertFalse(square(fixture, row, col).isSelected());
+                }
+            }
+        });
+    }
+
+    private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
+        square(fixture, fromRow, fromCol).doClick();
+        square(fixture, toRow, toCol).doClick();
+    }
+
+    private static JButton square(Fixture fixture, int row, int col) {
+        JButton button = BoardViewTest.find(fixture.view.get(), "square." + row + "." + col, JButton.class);
+        assertNotNull(button);
+        return button;
+    }
+
+    private static JLabel label(Fixture fixture, String name) {
+        JLabel label = BoardViewTest.find(fixture.view.get(), name, JLabel.class);
+        assertNotNull(label);
+        return label;
+    }
+
+    private static int countIcons(Fixture fixture) {
+        int count = 0;
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                if (square(fixture, row, col).getIcon() != null) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private static final class Fixture implements SetupView {
+        private final AtomicReference<Board> board = new AtomicReference<>();
+        private final AtomicReference<BoardView> view = new AtomicReference<>();
+        private final SetupController controller = new SetupController(this);
+
+        Fixture(String language) {
+            controller.startGame(Locale.forLanguageTag(language));
+        }
+
+        @Override
+        public void showGame(Board model, Color color, Messages messages) {
+            board.set(model);
+            view.set(new BoardView(model, color, messages, controller));
+        }
+
+        @Override
+        public void showSelection(int row, int col) {
+            view.get().showSelection(row, col);
+        }
+
+        @Override
+        public void showInvalidMove(String message) {
+            view.get().showInvalidMove(message);
+        }
+    }
+}

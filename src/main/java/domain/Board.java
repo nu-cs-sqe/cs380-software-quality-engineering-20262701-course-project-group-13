@@ -26,4 +26,9 @@ public class Board {
     public Piece getPieceAt(int row, int col) {
         return squares[row][col];
     }
+
+    void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        squares[toRow][toCol] = squares[fromRow][fromCol];
+        squares[fromRow][fromCol] = null;
+    }
 }
