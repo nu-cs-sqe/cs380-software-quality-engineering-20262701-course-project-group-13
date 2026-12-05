@@ -33,6 +33,8 @@ public class MovementValidator {
                 return isKnightDisplacement(rowDistance, colDistance);
             case ROOK:
                 return isRookDisplacement(rowDistance, colDistance);
+            case BISHOP:
+                return isBishopDisplacement(rowDistance, colDistance);
             default:
                 return false;
         }
@@ -44,6 +46,10 @@ public class MovementValidator {
 
     private boolean isRookDisplacement(int rowDistance, int colDistance) {
         return (rowDistance == 0) != (colDistance == 0);
+    }
+
+    private boolean isBishopDisplacement(int rowDistance, int colDistance) {
+        return rowDistance == colDistance && rowDistance != 0;
     }
 
     private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {

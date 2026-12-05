@@ -315,10 +315,10 @@ distances include the value just below the maximum.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV145 | (3, 3) → (4, 4) | White bishop, clear | Distance 1, row +, column + | `true` | No | `acceptsAdjacentBishopMoves` |
-| MV146 | (3, 3) → (4, 2) | White bishop, clear | Distance 1, row +, column − | `true` | No | `acceptsAdjacentBishopMoves` |
-| MV147 | (3, 3) → (2, 4) | Black bishop, clear | Distance 1, row −, column + | `true` | No | `acceptsAdjacentBishopMoves` |
-| MV148 | (3, 3) → (2, 2) | Black bishop, clear | Distance 1, row −, column − | `true` | No | `acceptsAdjacentBishopMoves` |
+| MV145 | (3, 3) → (4, 4) | White bishop, clear | Distance 1, row +, column + | `true` | Yes | `acceptsAdjacentBishopMoves` |
+| MV146 | (3, 3) → (4, 2) | White bishop, clear | Distance 1, row +, column − | `true` | Yes | `acceptsAdjacentBishopMoves` |
+| MV147 | (3, 3) → (2, 4) | Black bishop, clear | Distance 1, row −, column + | `true` | Yes | `acceptsAdjacentBishopMoves` |
+| MV148 | (3, 3) → (2, 2) | Black bishop, clear | Distance 1, row −, column − | `true` | Yes | `acceptsAdjacentBishopMoves` |
 | MV149 | (1, 1) → (3, 3) | White bishop, clear | Distance 2, exactly one empty intervening square | `true` | No | `acceptsIntermediateBishopMoves` |
 | MV150 | (1, 6) → (4, 3) | Black bishop, clear | Distance 3, two empty intervening squares | `true` | No | `acceptsIntermediateBishopMoves` |
 | MV151 | (6, 1) → (2, 5) | White bishop, clear | Distance 4, row −, column + | `true` | No | `acceptsIntermediateBishopMoves` |
