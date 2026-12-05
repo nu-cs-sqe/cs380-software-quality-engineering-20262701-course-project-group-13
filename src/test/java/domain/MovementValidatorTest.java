@@ -70,6 +70,14 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
     }
 
+    @Test
+    void rejectsFriendlyDestination() {
+        BoardStub board = boardWithWhiteKnight(3, 3);
+        board.place(5, 4, new Piece(PieceType.PAWN, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 5, 4));
+    }
+
     @ParameterizedTest
     @CsvSource({
         "WHITE, BLACK",
