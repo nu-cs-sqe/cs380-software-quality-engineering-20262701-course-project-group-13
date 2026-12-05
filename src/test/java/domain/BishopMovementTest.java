@@ -140,6 +140,67 @@ class BishopMovementTest {
         assertBoardUnchanged(board, before);
     }
 
+    @Test
+    void acceptsBishopWithPiecesOutsidePath() {
+        BoardStub board = boardWithBishop(Color.WHITE, 1, 1);
+        placePawn(board, Color.WHITE, 0, 0);
+        placePawn(board, Color.BLACK, 5, 5);
+        placePawn(board, Color.BLACK, 2, 3);
+
+        assertTrue(validator.isValidMovement(board, 1, 1, 4, 4));
+    }
+
+    @Test
+    void acceptsBishopWithPiecesBesideBothAxes() {
+        BoardStub board = boardWithBishop(Color.BLACK, 5, 2);
+        placePawn(board, Color.WHITE, 4, 2);
+        placePawn(board, Color.WHITE, 5, 3);
+
+        assertTrue(validator.isValidMovement(board, 5, 2, 2, 5));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 1, 1, 4, 4",
+        "BLACK, 5, 5, 2, 2"
+    })
+    void acceptsBishopMoveWithoutChangingBoard(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithBishop(color, fromRow, fromCol);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 3, 4, 4",
+        "BLACK, 5, 5, 2, 2"
+    })
+    void rejectsBishopFriendlyDestination(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithBishop(color, fromRow, fromCol);
+        placePawn(board, color, toRow, toCol);
+        Piece[][] before = snapshot(board);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 3, 3, 4, 2",
+        "BLACK, WHITE, 7, 0, 0, 7"
+    })
+    void acceptsBishopOpposingDestination(Color bishopColor, Color targetColor,
+                                         int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithBishop(bishopColor, fromRow, fromCol);
+        placePawn(board, targetColor, toRow, toCol);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
     private void placePawn(BoardStub board, Color color, int row, int col) {
         board.place(row, col, new Piece(PieceType.PAWN, color));
     }

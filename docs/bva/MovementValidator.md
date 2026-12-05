@@ -380,8 +380,8 @@ destination leave a valid diagonal clear.
 | MV178 | (0, 7) → (7, 0) | White blocker at (3, 4), empty destination | Maximum distance, middle blocker | `false` | Yes | `rejectsBishopWithSingleBlocker` |
 | MV179 | (7, 0) → (0, 7) | Black blocker at (1, 6), empty destination | Maximum distance, last blocker before the corner | `false` | Yes | `rejectsBishopWithSingleBlocker` |
 | MV180 | (7, 7) → (0, 0) | White blocker at (5, 5), black blocker at (2, 2), empty destination | Multiple blockers on a maximum reverse diagonal | `false` | Yes | `rejectsBishopWithMultipleBlockers` |
-| MV181 | (1, 1) → (4, 4) | White pawn at (0, 0), black pawn at (5, 5), black pawn at (2, 3), empty destination | Behind source, beyond destination, and off diagonal | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
-| MV182 | (5, 2) → (2, 5) | Black bishop, white pawns at (4, 2) and (5, 3), empty destination | Probes incorrect row-only and column-only steps | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
+| MV181 | (1, 1) → (4, 4) | White pawn at (0, 0), black pawn at (5, 5), black pawn at (2, 3), empty destination | Behind source, beyond destination, and off diagonal | `true` | Yes | `acceptsBishopWithPiecesOutsidePath` |
+| MV182 | (5, 2) → (2, 5) | Black bishop, white pawns at (4, 2) and (5, 3), empty destination | Probes incorrect row-only and column-only steps | `true` | Yes | `acceptsBishopWithPiecesBesideBothAxes` |
 
 ### Bishop destinations and board preservation
 
@@ -393,17 +393,17 @@ real Board scenarios.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV183 | (1, 1) → (4, 4) | White bishop, clear path and empty destination | Accepted non-adjacent move | `true`, all references unchanged | No | `acceptsBishopMoveWithoutChangingBoard` |
-| MV184 | (3, 3) → (4, 4) | White bishop, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | No | `rejectsBishopFriendlyDestination` |
-| MV185 | (5, 5) → (2, 2) | Black bishop, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | No | `rejectsBishopFriendlyDestination` |
-| MV186 | (3, 3) → (4, 2) | White bishop, black pawn at destination | Adjacent opposing destination, no intervening squares | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
-| MV187 | (7, 0) → (0, 7) | Black bishop, white pawn at destination, clear path | Opposing destination at maximum distance | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
+| MV183 | (1, 1) → (4, 4) | White bishop, clear path and empty destination | Accepted non-adjacent move | `true`, all references unchanged | Yes | `acceptsBishopMoveWithoutChangingBoard` |
+| MV184 | (3, 3) → (4, 4) | White bishop, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | Yes | `rejectsBishopFriendlyDestination` |
+| MV185 | (5, 5) → (2, 2) | Black bishop, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | Yes | `rejectsBishopFriendlyDestination` |
+| MV186 | (3, 3) → (4, 2) | White bishop, black pawn at destination | Adjacent opposing destination, no intervening squares | `true`, all references unchanged | Yes | `acceptsBishopOpposingDestination` |
+| MV187 | (7, 0) → (0, 7) | Black bishop, white pawn at destination, clear path | Opposing destination at maximum distance | `true`, all references unchanged | Yes | `acceptsBishopOpposingDestination` |
 | MV188 | (1, 1) → (4, 4) | White blocker at (2, 2), black pawn at destination | Opposing destination behind a friendly blocker | `false`, all references unchanged | Yes | `rejectsBishopBlockedOpposingDestination` |
 | MV189 | (6, 6) → (3, 3) | Black bishop, white blocker at (4, 4), white pawn at destination | Opposing destination behind an opposing blocker | `false`, all references unchanged | Yes | `rejectsBishopBlockedOpposingDestination` |
-| MV190 | (5, 5) → (2, 2) | Black bishop, clear path and empty destination | Accepted non-adjacent move, black bishop | `true`, all references unchanged | No | `acceptsBishopMoveWithoutChangingBoard` |
-| MV191 | (0, 2) → (2, 4) | Real starting board, black pawn blocks (1, 3) | Starting black bishop, one intervening blocker | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
-| MV192 | (0, 2) → (1, 3) | Real starting board, black pawn at destination | Starting black bishop, adjacent friendly destination | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyBishopMoveWithoutChangingBoard` |
-| MV193 | (7, 2) → (5, 4) | Real starting board, white pawn blocks (6, 3) | Starting white bishop, reverse diagonal blocked | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
+| MV190 | (5, 5) → (2, 2) | Black bishop, clear path and empty destination | Accepted non-adjacent move, black bishop | `true`, all references unchanged | Yes | `acceptsBishopMoveWithoutChangingBoard` |
+| MV191 | (0, 2) → (2, 4) | Real starting board, black pawn blocks (1, 3) | Starting black bishop, one intervening blocker | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
+| MV192 | (0, 2) → (1, 3) | Real starting board, black pawn at destination | Starting black bishop, adjacent friendly destination | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsFriendlyBishopMoveWithoutChangingBoard` |
+| MV193 | (7, 2) → (5, 4) | Real starting board, white pawn blocks (6, 3) | Starting white bishop, reverse diagonal blocked | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
 
 The standard setup leaves bishops blocked or facing friendly pieces, and the
 current Board API supplies only standard setup and lookup. Successful
