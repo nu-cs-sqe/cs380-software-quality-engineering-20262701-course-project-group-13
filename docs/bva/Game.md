@@ -34,7 +34,7 @@ rook `(7, 7)`.
 
 ## Basic piece turns
 
-`canSelectPiece(row, col)` accepts an in-bounds knight, rook, or bishop of the active color.
+`canSelectPiece(row, col)` accepts an in-bounds knight, rook, bishop, or queen of the active color.
 `tryMove(fromRow, fromCol, toRow, toCol)` returns false without changing any
 square or the turn when selection or MovementValidator rejects the move.
 Otherwise it transfers the same piece, clears the source, replaces an opposing
@@ -70,6 +70,6 @@ These cases exercise game state and turn order through the public move API.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| G21 | `canSelectPiece` | Queens on d1 and d8 at startup and after White plays b1-a3 | Only the active player's queen can be selected | No | `selectsOnlyActiveQueen` |
-| G22 | `tryMove` | White attempts d1-d3 from the starting board with d2 occupied | False; board and active player unchanged | No | `rejectsBlockedQueenMove` |
-| G23 | `tryMove` | Black knight captures on e2 after alternating turns; White queen captures it from d1, then advances e2-e3 after Black moves | Same queen transfers each time; source clears, capture removes the opponent, other squares stay unchanged, and each success switches turns | No | `queenCapturesAndMovesOnClearPaths` |
+| G21 | `canSelectPiece` | Queens on d1 and d8 at startup and after White plays b1-a3 | Only the active player's queen can be selected | Yes | `selectsOnlyActiveQueen` |
+| G22 | `tryMove` | White attempts d1-d3 from the starting board with d2 occupied | False; board and active player unchanged | Yes | `rejectsBlockedQueenMove` |
+| G23 | `tryMove` | Black knight captures on e2 after alternating turns; White queen captures it from d1, then advances e2-e3 after Black moves | Same queen transfers each time; source clears, capture removes the opponent, other squares stay unchanged, and each success switches turns | Yes | `queenCapturesAndMovesOnClearPaths` |

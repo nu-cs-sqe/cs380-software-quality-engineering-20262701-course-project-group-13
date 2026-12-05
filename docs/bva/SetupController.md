@@ -73,4 +73,4 @@ exercise the Play a Turn feature in addition to the existing New Game feature.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| C21 | `handleSquareClick` | English and Spanish boards; select the queen, attempt d1-d3 while blocked, then play a diagonal capture and straight move through square buttons | Invalid move preserves selection, board and turn; each accepted move redraws the board, clears selection and updates the localized turn label | No | `KnightTurnViewTest.playsQueenThroughSquareButtons` |
+| C21 | `handleSquareClick` | English and Spanish boards; select the queen, attempt d1-d3 while blocked, then play a diagonal capture and straight move through square buttons | Invalid move preserves selection, board and turn; each accepted move redraws the board, clears selection and updates the localized turn label | Yes | `KnightTurnViewTest.playsQueenThroughSquareButtons` |
