@@ -21,9 +21,9 @@ class BoardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "8, 3",
-            "3, -1",
-            "3, 8"
+        "8, 3",
+        "3, -1",
+        "3, 8"
     })
     void rejectsOutOfBoundsCoordinates(int row, int col) {
         Board board = new Board();
@@ -34,15 +34,15 @@ class BoardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "0, 3",
-            "1, 3",
-            "6, 3",
-            "7, 3",
-            "3, 0",
-            "3, 1",
-            "3, 6",
-            "3, 7",
-            "3, 3"
+        "0, 3",
+        "1, 3",
+        "6, 3",
+        "7, 3",
+        "3, 0",
+        "3, 1",
+        "3, 6",
+        "3, 7",
+        "3, 3"
     })
     void returnsNullForEmptySquares(int row, int col) {
         Board board = new Board();
@@ -80,15 +80,15 @@ class BoardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "0, BLACK",
-            "7, WHITE"
+        "0, BLACK",
+        "7, WHITE"
     })
     void placesBackRankPieces(int row, Color color) {
         Board board = new Board();
         board.setupStartingPosition();
         PieceType[] expectedTypes = {
-                PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
-                PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
+            PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
+            PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
         };
 
         for (int col = 0; col < expectedTypes.length; col++) {
