@@ -5,6 +5,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MovementValidatorTest {
@@ -67,6 +68,31 @@ class MovementValidatorTest {
     })
     void rejectsInvalidDisplacement(int toRow, int toCol) {
         assertFalse(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK",
+        "BLACK, WHITE"
+    })
+    void acceptsOpposingDestination(Color knightColor, Color targetColor) {
+        BoardStub board = new BoardStub();
+        Piece knight = new Piece(PieceType.KNIGHT, knightColor);
+        Piece target = new Piece(PieceType.PAWN, targetColor);
+        board.place(3, 3, knight);
+        board.place(5, 4, target);
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
+        assertSame(knight, board.getPieceAt(3, 3));
+        assertSame(target, board.getPieceAt(5, 4));
+    }
+
+    @Test
+    void acceptsBlackKnightOnEmptyDestination() {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(PieceType.KNIGHT, Color.BLACK));
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
     }
 
     private BoardStub boardWithWhiteKnight(int row, int col) {

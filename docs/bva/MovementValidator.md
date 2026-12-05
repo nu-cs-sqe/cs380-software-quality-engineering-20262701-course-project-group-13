@@ -97,12 +97,12 @@ minus source.
 | --- | --- | --- | --- | --- | --- |
 | MV32 | `(3, 3) → (5, 4)` | Empty source and destination | `false` | Yes | `rejectsEmptySource` |
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | No | `rejectsFriendlyDestination` |
-| MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | No | `acceptsOpposingDestination` |
+| MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | No | `acceptsJumpWithoutChangingBoard` |
 | MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, rook, bishop, queen, or king, tested once per type | `false` for each type | No | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | No | `rejectsFriendlyMoveWithoutChangingBoard` |
-| MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | No | `acceptsOpposingDestination` |
-| MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | No | `acceptsBlackKnightOnEmptyDestination` |
+| MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
+| MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
 
 MV17–MV24 also cover an empty destination. MV35 uses an occupied intervening
 rank on the normal starting board to verify that validation allows the jump.
