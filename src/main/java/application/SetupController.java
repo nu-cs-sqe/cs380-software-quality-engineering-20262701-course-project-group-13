@@ -1,17 +1,30 @@
 package application;
 
+import domain.Game;
+
 import java.util.Locale;
+import java.util.Objects;
 
 public class SetupController {
+    private final SetupView view;
+    private final Game game;
+    private Messages messages;
+
     public SetupController(SetupView view) {
-        // Minimal stub for the test-first setup workflow.
+        this.view = Objects.requireNonNull(view, "view");
+        game = new Game();
     }
 
     public void startGame(Locale locale) {
-        // Implement after the start/reset tests fail.
+        messages = new Messages(locale);
+        newGame();
     }
 
     public void newGame() {
-        // Implement after the start/reset tests fail.
+        if (messages == null) {
+            throw new IllegalStateException("Select a language before starting a game");
+        }
+        game.startNewGame();
+        view.showGame(game.getBoard(), game.getActiveColor(), messages);
     }
 }
