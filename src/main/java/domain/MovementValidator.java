@@ -19,6 +19,10 @@ public class MovementValidator {
             return false;
         }
 
+        if (source.getType() == PieceType.ROOK && !isHorizontalPathClear(board, fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+
         Piece destination = board.getPieceAt(toRow, toCol);
         return destination == null || destination.getColor() != source.getColor();
     }
@@ -40,6 +44,19 @@ public class MovementValidator {
 
     private boolean isRookDisplacement(int rowDistance, int colDistance) {
         return (rowDistance == 0) != (colDistance == 0);
+    }
+
+    private boolean isHorizontalPathClear(Board board, int row, int fromCol, int toRow, int toCol) {
+        if (row != toRow) {
+            return true;
+        }
+        int step = Integer.signum(toCol - fromCol);
+        for (int col = fromCol + step; col != toCol; col += step) {
+            if (board.getPieceAt(row, col) != null) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private boolean isInBounds(int row, int col) {

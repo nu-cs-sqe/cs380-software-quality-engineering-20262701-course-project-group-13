@@ -195,12 +195,12 @@ Zero intervening squares are covered by the distance 1 cases above. A blocker on
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV88 | (3, 3) → (3, 5) | White pawn at (3, 4) is the only intervening square | One intervening square, increasing column | `false` | No | `rejectsRookWithSingleInterveningBlocker` |
-| MV89 | (3, 3) → (3, 1) | Black pawn at (3, 2) is the only intervening square | One intervening square, decreasing column | `false` | No | `rejectsRookWithSingleInterveningBlocker` |
+| MV88 | (3, 3) → (3, 5) | White pawn at (3, 4) is the only intervening square | One intervening square, increasing column | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
+| MV89 | (3, 3) → (3, 1) | Black pawn at (3, 2) is the only intervening square | One intervening square, decreasing column | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
 | MV90 | (3, 3) → (5, 3) | White pawn at (4, 3) is the only intervening square | One intervening square, increasing row | `false` | No | `rejectsRookWithSingleInterveningBlocker` |
 | MV91 | (3, 3) → (1, 3) | Black pawn at (2, 3) is the only intervening square | One intervening square, decreasing row | `false` | No | `rejectsRookWithSingleInterveningBlocker` |
-| MV92 | (3, 3) → (3, 6) | Black pawn at (3, 5), one square before the destination | Blocker immediately before the destination, increasing column | `false` | No | `rejectsRookBlockedBeforeDestination` |
-| MV93 | (3, 3) → (3, 0) | White pawn at (3, 1), one square before the destination | Blocker immediately before the destination, decreasing column | `false` | No | `rejectsRookBlockedBeforeDestination` |
+| MV92 | (3, 3) → (3, 6) | Black pawn at (3, 5), one square before the destination | Blocker immediately before the destination, increasing column | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
+| MV93 | (3, 3) → (3, 0) | White pawn at (3, 1), one square before the destination | Blocker immediately before the destination, decreasing column | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
 | MV94 | (3, 3) → (6, 3) | White pawn at (5, 3), one square before the destination | Blocker immediately before the destination, increasing row | `false` | No | `rejectsRookBlockedBeforeDestination` |
 | MV95 | (3, 3) → (0, 3) | Black pawn at (1, 3), one square before the destination | Blocker immediately before the destination, decreasing row | `false` | No | `rejectsRookBlockedBeforeDestination` |
 
@@ -210,24 +210,24 @@ Each rook starts on a corner and travels the full 7 squares, so there are 6 inte
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV96 | (0, 0) → (0, 7) | White pawn at (0, 1), destination empty | Friendly piece on the first intervening square, increasing column | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
-| MV97 | (0, 7) → (0, 0) | White pawn at (0, 6), destination empty | Friendly piece on the first intervening square, decreasing column | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV96 | (0, 0) → (0, 7) | White pawn at (0, 1), destination empty | Friendly piece on the first intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV97 | (0, 7) → (0, 0) | White pawn at (0, 6), destination empty | Friendly piece on the first intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
 | MV98 | (0, 0) → (7, 0) | White pawn at (1, 0), destination empty | Friendly piece on the first intervening square, increasing row | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
 | MV99 | (7, 0) → (0, 0) | White pawn at (6, 0), destination empty | Friendly piece on the first intervening square, decreasing row | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
-| MV100 | (0, 0) → (0, 7) | Black pawn at (0, 1), destination empty | Opposing piece on the first intervening square, increasing column | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
-| MV101 | (0, 7) → (0, 0) | Black pawn at (0, 6), destination empty | Opposing piece on the first intervening square, decreasing column | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV100 | (0, 0) → (0, 7) | Black pawn at (0, 1), destination empty | Opposing piece on the first intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV101 | (0, 7) → (0, 0) | Black pawn at (0, 6), destination empty | Opposing piece on the first intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
 | MV102 | (0, 0) → (7, 0) | Black pawn at (1, 0), destination empty | Opposing piece on the first intervening square, increasing row | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
 | MV103 | (7, 0) → (0, 0) | Black pawn at (6, 0), destination empty | Opposing piece on the first intervening square, decreasing row | `false` | No | `rejectsRookBlockedAtFirstInterveningSquare` |
-| MV104 | (0, 0) → (0, 7) | White pawn at (0, 3), destination empty | Blocker in the middle of the path, increasing column | `false` | No | `rejectsRookBlockedAtMiddleSquare` |
-| MV105 | (0, 7) → (0, 0) | Black pawn at (0, 4), destination empty | Blocker in the middle of the path, decreasing column | `false` | No | `rejectsRookBlockedAtMiddleSquare` |
+| MV104 | (0, 0) → (0, 7) | White pawn at (0, 3), destination empty | Blocker in the middle of the path, increasing column | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
+| MV105 | (0, 7) → (0, 0) | Black pawn at (0, 4), destination empty | Blocker in the middle of the path, decreasing column | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
 | MV106 | (0, 0) → (7, 0) | White pawn at (3, 0), destination empty | Blocker in the middle of the path, increasing row | `false` | No | `rejectsRookBlockedAtMiddleSquare` |
 | MV107 | (7, 0) → (0, 0) | Black pawn at (4, 0), destination empty | Blocker in the middle of the path, decreasing row | `false` | No | `rejectsRookBlockedAtMiddleSquare` |
-| MV108 | (0, 0) → (0, 7) | Black pawn at (0, 6), destination empty | Blocker on the last intervening square, increasing column | `false` | No | `rejectsRookBlockedAtLastInterveningSquare` |
-| MV109 | (0, 7) → (0, 0) | White pawn at (0, 1), destination empty | Blocker on the last intervening square, decreasing column | `false` | No | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV108 | (0, 0) → (0, 7) | Black pawn at (0, 6), destination empty | Blocker on the last intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV109 | (0, 7) → (0, 0) | White pawn at (0, 1), destination empty | Blocker on the last intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
 | MV110 | (0, 0) → (7, 0) | Black pawn at (6, 0), destination empty | Blocker on the last intervening square, increasing row | `false` | No | `rejectsRookBlockedAtLastInterveningSquare` |
 | MV111 | (7, 0) → (0, 0) | White pawn at (1, 0), destination empty | Blocker on the last intervening square, decreasing row | `false` | No | `rejectsRookBlockedAtLastInterveningSquare` |
-| MV112 | (0, 0) → (0, 7) | White pawn at (0, 2) and Black pawn at (0, 5), destination empty | Multiple blockers, increasing column | `false` | No | `rejectsRookWithMultipleBlockers` |
-| MV113 | (0, 7) → (0, 0) | White pawn at (0, 5) and Black pawn at (0, 2), destination empty | Multiple blockers, decreasing column | `false` | No | `rejectsRookWithMultipleBlockers` |
+| MV112 | (0, 0) → (0, 7) | White pawn at (0, 2) and Black pawn at (0, 5), destination empty | Multiple blockers, increasing column | `false` | Yes | `rejectsRookWithMultipleBlockers` |
+| MV113 | (0, 7) → (0, 0) | White pawn at (0, 5) and Black pawn at (0, 2), destination empty | Multiple blockers, decreasing column | `false` | Yes | `rejectsRookWithMultipleBlockers` |
 | MV114 | (0, 0) → (7, 0) | White pawn at (2, 0) and Black pawn at (5, 0), destination empty | Multiple blockers, increasing row | `false` | No | `rejectsRookWithMultipleBlockers` |
 | MV115 | (7, 0) → (0, 0) | White pawn at (5, 0) and Black pawn at (2, 0), destination empty | Multiple blockers, decreasing row | `false` | No | `rejectsRookWithMultipleBlockers` |
 
