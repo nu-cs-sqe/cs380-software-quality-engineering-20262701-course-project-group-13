@@ -9,20 +9,56 @@ public class MovementValidator {
         }
 
         Piece source = board.getPieceAt(fromRow, fromCol);
-        if (source == null || source.getType() != PieceType.KNIGHT) {
+        if (source == null) {
             return false;
         }
 
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        boolean knightDisplacement = (rowDistance == 2 && colDistance == 1)
-                || (rowDistance == 1 && colDistance == 2);
-        if (!knightDisplacement) {
+        if (!hasValidDisplacement(source.getType(), rowDistance, colDistance)) {
+            return false;
+        }
+
+        if (source.getType() == PieceType.ROOK && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
 
         Piece destination = board.getPieceAt(toRow, toCol);
         return destination == null || destination.getColor() != source.getColor();
+    }
+
+    private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {
+        switch (type) {
+            case KNIGHT:
+                return isKnightDisplacement(rowDistance, colDistance);
+            case ROOK:
+                return isRookDisplacement(rowDistance, colDistance);
+            default:
+                return false;
+        }
+    }
+
+    private boolean isKnightDisplacement(int rowDistance, int colDistance) {
+        return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
+    }
+
+    private boolean isRookDisplacement(int rowDistance, int colDistance) {
+        return (rowDistance == 0) != (colDistance == 0);
+    }
+
+    private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+        int rowStep = Integer.signum(toRow - fromRow);
+        int colStep = Integer.signum(toCol - fromCol);
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+        while (row != toRow || col != toCol) {
+            if (board.getPieceAt(row, col) != null) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
+        }
+        return true;
     }
 
     private boolean isInBounds(int row, int col) {

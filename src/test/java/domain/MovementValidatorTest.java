@@ -105,12 +105,44 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = "KNIGHT", mode = EnumSource.Mode.EXCLUDE)
+    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
     void rejectsUnsupportedPieceTypes(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
 
         assertFalse(validator.isValidMovement(board, 3, 3, 5, 4));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
+    void rejectsUnsupportedPiecesOnRookGeometry(PieceType type) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(type, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 3, 6));
+    }
+
+    @Test
+    void acceptsKnightSurroundedByPieces() {
+        BoardStub board = boardWithWhiteKnight(3, 3);
+        for (int row = 2; row <= 4; row++) {
+            for (int col = 2; col <= 4; col++) {
+                if (row != 3 || col != 3) {
+                    board.place(row, col, new Piece(PieceType.PAWN, Color.BLACK));
+                }
+            }
+        }
+
+        assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3, 6",
+        "6, 3"
+    })
+    void rejectsKnightStraightLineMoves(int toRow, int toCol) {
+        assertFalse(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
     }
 
     private BoardStub boardWithWhiteKnight(int row, int col) {
@@ -136,23 +168,5 @@ class MovementValidatorTest {
     @Test
     void rejectsEmptySource() {
         assertFalse(validator.isValidMovement(new BoardStub(), 3, 3, 5, 4));
-    }
-
-    private static final class BoardStub extends Board {
-        private final Piece[][] pieces = new Piece[8][8];
-
-        private void place(int row, int col, Piece piece) {
-            pieces[row][col] = piece;
-        }
-
-        @Override
-        public Piece getPieceAt(int row, int col) {
-            return pieces[row][col];
-        }
-
-        @Override
-        public void setupStartingPosition() {
-            throw new AssertionError("Validation must not set up the board");
-        }
     }
 }
