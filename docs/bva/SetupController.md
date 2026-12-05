@@ -32,9 +32,9 @@ Tests are in `src/test/java/application/SetupControllerTest.java`. C04-C06
 exercise real model collaboration for the New Game feature, not a second
 gameplay feature.
 
-## Square selection and knight turns
+## Square selection and turns
 
-`handleSquareClick(row, col)` requires a started game. An active knight can be
+`handleSquareClick(row, col)` requires a started game. A supported piece of the active color can be
 selected, reselected, or deselected by clicking it again. With a selection,
 another destination is passed to Game.tryMove. Success clears selection and
 renders the updated board/turn. Rejection preserves both game state and the
@@ -62,3 +62,9 @@ These cases are implemented in `KnightTurnControllerTest`.
 selection highlight and localized turn/error labels, executes a capture through
 legal knight displacements, and checks reset in English and Spanish. These
 exercise the Play a Turn feature in addition to the existing New Game feature.
+
+## Rook and bishop integration
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C20 | `handleSquareClick` | English and Spanish boards, select a rook and attempt a blocked move, move that rook once its path clears, then capture with a bishop | Highlights and prompts match the active locale, the blocked move preserves the turn and selection, successful moves update pieces and turn | No | `KnightTurnViewTest.playsRookAndBishopThroughSquareButtons` |
