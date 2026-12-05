@@ -629,22 +629,22 @@ White pawns move toward decreasing rows and black pawns toward increasing rows. 
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV248 | White | (6, 3) → (5, 3) | Pawn only, otherwise empty | One square forward from the starting row | Boundary | `true` | No | `acceptsSingleSquareForwardMoves` |
-| MV249 | White | (4, 3) → (3, 3) | Pawn only, otherwise empty | One square forward from the middle of the board | Boundary | `true` | No | `acceptsSingleSquareForwardMoves` |
-| MV250 | Black | (1, 3) → (2, 3) | Pawn only, otherwise empty | One square forward from the starting row | Boundary | `true` | No | `acceptsSingleSquareForwardMoves` |
-| MV251 | Black | (4, 3) → (5, 3) | Pawn only, otherwise empty | One square forward from the middle of the board | Boundary | `true` | No | `acceptsSingleSquareForwardMoves` |
-| MV252 | White | (4, 3) → (5, 3) | Pawn only, otherwise empty | Backward one square | Boundary | `false` | No | `rejectsBackwardPawnMoves` |
-| MV253 | Black | (4, 3) → (3, 3) | Pawn only, otherwise empty | Backward one square | Boundary | `false` | No | `rejectsBackwardPawnMoves` |
-| MV254 | White | (4, 3) → (6, 3) | Pawn only, otherwise empty | Backward two squares | Boundary | `false` | No | `rejectsBackwardPawnMoves` |
-| MV255 | Black | (4, 3) → (2, 3) | Pawn only, otherwise empty | Backward two squares | Boundary | `false` | No | `rejectsBackwardPawnMoves` |
-| MV256 | White | (4, 3) → (4, 3) | Pawn only, otherwise empty | Zero displacement | Boundary | `false` | No | `rejectsPawnSameSquare` |
-| MV257 | Black | (4, 3) → (4, 3) | Pawn only, otherwise empty | Zero displacement | Boundary | `false` | No | `rejectsPawnSameSquare` |
-| MV258 | White | (4, 3) → (4, 4) | Pawn only, otherwise empty | Horizontal, increasing column | Partition | `false` | No | `rejectsHorizontalPawnMoves` |
-| MV259 | Black | (4, 3) → (4, 2) | Pawn only, otherwise empty | Horizontal, decreasing column | Partition | `false` | No | `rejectsHorizontalPawnMoves` |
-| MV260 | White | (6, 3) → (3, 3) | Pawn only, otherwise empty, clear path | Three squares forward from the starting row, one past the maximum | Boundary | `false` | No | `rejectsPawnThreeSquareAdvance` |
-| MV261 | Black | (1, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Three squares forward from the starting row, one past the maximum | Boundary | `false` | No | `rejectsPawnThreeSquareAdvance` |
-| MV262 | White | (4, 3) → (2, 4) | Pawn only, otherwise empty | Knight-shaped displacement to an empty square | Partition | `false` | No | `rejectsPawnKnightDisplacements` |
-| MV263 | Black | (4, 3) → (6, 2) | Pawn only, otherwise empty | Knight-shaped displacement to an empty square | Partition | `false` | No | `rejectsPawnKnightDisplacements` |
+| MV248 | White | (6, 3) → (5, 3) | Pawn only, otherwise empty | One square forward from the starting row | Boundary | `true` | Yes | `acceptsSingleSquareForwardMoves` |
+| MV249 | White | (4, 3) → (3, 3) | Pawn only, otherwise empty | One square forward from the middle of the board | Boundary | `true` | Yes | `acceptsSingleSquareForwardMoves` |
+| MV250 | Black | (1, 3) → (2, 3) | Pawn only, otherwise empty | One square forward from the starting row | Boundary | `true` | Yes | `acceptsSingleSquareForwardMoves` |
+| MV251 | Black | (4, 3) → (5, 3) | Pawn only, otherwise empty | One square forward from the middle of the board | Boundary | `true` | Yes | `acceptsSingleSquareForwardMoves` |
+| MV252 | White | (4, 3) → (5, 3) | Pawn only, otherwise empty | Backward one square | Boundary | `false` | Yes | `rejectsBackwardPawnMoves` |
+| MV253 | Black | (4, 3) → (3, 3) | Pawn only, otherwise empty | Backward one square | Boundary | `false` | Yes | `rejectsBackwardPawnMoves` |
+| MV254 | White | (4, 3) → (6, 3) | Pawn only, otherwise empty | Backward two squares | Boundary | `false` | Yes | `rejectsBackwardPawnMoves` |
+| MV255 | Black | (4, 3) → (2, 3) | Pawn only, otherwise empty | Backward two squares | Boundary | `false` | Yes | `rejectsBackwardPawnMoves` |
+| MV256 | White | (4, 3) → (4, 3) | Pawn only, otherwise empty | Zero displacement | Boundary | `false` | Yes | `rejectsPawnSameSquare` |
+| MV257 | Black | (4, 3) → (4, 3) | Pawn only, otherwise empty | Zero displacement | Boundary | `false` | Yes | `rejectsPawnSameSquare` |
+| MV258 | White | (4, 3) → (4, 4) | Pawn only, otherwise empty | Horizontal, increasing column | Partition | `false` | Yes | `rejectsHorizontalPawnMoves` |
+| MV259 | Black | (4, 3) → (4, 2) | Pawn only, otherwise empty | Horizontal, decreasing column | Partition | `false` | Yes | `rejectsHorizontalPawnMoves` |
+| MV260 | White | (6, 3) → (3, 3) | Pawn only, otherwise empty, clear path | Three squares forward from the starting row, one past the maximum | Boundary | `false` | Yes | `rejectsPawnThreeSquareAdvance` |
+| MV261 | Black | (1, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Three squares forward from the starting row, one past the maximum | Boundary | `false` | Yes | `rejectsPawnThreeSquareAdvance` |
+| MV262 | White | (4, 3) → (2, 4) | Pawn only, otherwise empty | Knight-shaped displacement to an empty square | Partition | `false` | Yes | `rejectsPawnKnightDisplacements` |
+| MV263 | Black | (4, 3) → (6, 2) | Pawn only, otherwise empty | Knight-shaped displacement to an empty square | Partition | `false` | Yes | `rejectsPawnKnightDisplacements` |
 
 ### Pawn: forward destination occupancy
 
@@ -810,9 +810,9 @@ Retain MV36, MV141, MV142, MV194, MV246, and MV247 and their historical purpose.
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV373 | White | (3, 3) → (5, 4) | White king at the source | Revised MV36: PAWN is now supported, so the unsupported partition keeps only KING | Partition | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
-| MV374 | White | (3, 3) → (3, 6) | White king at the source, clear path and empty destination | Revised MV246: unsupported king on rook geometry | Partition | `false` | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
-| MV375 | White | (3, 3) → (5, 5) | White king at the source, clear path and empty destination | Revised MV247: unsupported king on bishop geometry | Partition | `false` | No | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV373 | White | (3, 3) → (5, 4) | White king at the source | Revised MV36: PAWN is now supported, so the unsupported partition keeps only KING | Partition | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
+| MV374 | White | (3, 3) → (3, 6) | White king at the source, clear path and empty destination | Revised MV246: unsupported king on rook geometry | Partition | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
+| MV375 | White | (3, 3) → (5, 5) | White king at the source, clear path and empty destination | Revised MV247: unsupported king on bishop geometry | Partition | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
 
 ### Notes for king safety, promotion, and en passant
 
