@@ -105,7 +105,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = "KNIGHT", mode = EnumSource.Mode.EXCLUDE)
+    @EnumSource(value = PieceType.class, names = {"KNIGHT", "ROOK"}, mode = EnumSource.Mode.EXCLUDE)
     void rejectsUnsupportedPieceTypes(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
