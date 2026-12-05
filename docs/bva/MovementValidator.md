@@ -540,8 +540,8 @@ pieces check that only the traversed squares influence obstruction.
 | MV232 | (0, 7) → (7, 0) | White blocker at (1, 6) and black blocker at (4, 3), empty destination | Row +, column −, multiple blockers on maximum diagonal | `false` | Yes | `rejectsQueenWithMultipleBlockers` |
 | MV233 | (6, 1) → (3, 4) | Black queen, white blocker at (4, 3), white pawn at destination | Row −, column +, last blocker and destination both opposing | `false` | Yes | `rejectsQueenBlockedOpposingDestination` |
 | MV234 | (7, 7) → (0, 0) | White blocker at (4, 4), empty destination | Row −, column −, middle blocker on maximum diagonal | `false` | Yes | `rejectsQueenWithSingleBlocker` |
-| MV235 | (3, 2) → (3, 5) | White pawn at (3, 1), black pawn at (3, 6), white pawn at (2, 4), empty destination | Occupied squares behind, beyond, and beside a straight path | `true` | No | `acceptsQueenWithPiecesOutsideStraightPath` |
-| MV236 | (5, 2) → (2, 5) | Black queen, white pawns at (4, 2) and (5, 3), empty destination | Occupancy along either single axis beside the diagonal | `true` | No | `acceptsQueenWithPiecesOutsideDiagonalPath` |
+| MV235 | (3, 2) → (3, 5) | White pawn at (3, 1), black pawn at (3, 6), white pawn at (2, 4), empty destination | Occupied squares behind, beyond, and beside a straight path | `true` | Yes | `acceptsQueenWithPiecesOutsideStraightPath` |
+| MV236 | (5, 2) → (2, 5) | Black queen, white pawns at (4, 2) and (5, 3), empty destination | Occupancy along either single axis beside the diagonal | `true` | Yes | `acceptsQueenWithPiecesOutsideDiagonalPath` |
 
 ### Queen destinations and board preservation
 
@@ -553,15 +553,15 @@ successful custom positions and the real standard board for rejected moves.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV237 | (3, 2) → (3, 5) | White queen, clear, empty destination | White queen to empty square on straight path | `true`, all references unchanged | No | `acceptsQueenMoveWithoutChangingBoard` |
-| MV238 | (5, 2) → (2, 5) | Black queen, clear, empty destination | Black queen to empty square on diagonal path | `true`, all references unchanged | No | `acceptsQueenMoveWithoutChangingBoard` |
-| MV239 | (3, 3) → (3, 4) | White queen, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | No | `rejectsQueenFriendlyDestination` |
-| MV240 | (5, 5) → (2, 2) | Black queen, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | No | `rejectsQueenFriendlyDestination` |
-| MV241 | (3, 3) → (4, 4) | White queen, black pawn at destination | Adjacent opposing destination with no intervening squares | `true`, all references unchanged | No | `acceptsQueenOpposingDestination` |
-| MV242 | (7, 0) → (0, 0) | Black queen, white pawn at destination, clear path | Opposing destination on a maximum straight path | `true`, all references unchanged | No | `acceptsQueenOpposingDestination` |
-| MV243 | (0, 3) → (2, 3) | Standard board, black queen, black pawn at (1, 3) | Starting queen blocked on a straight path | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
-| MV244 | (7, 3) → (5, 5) | Standard board, white queen, white pawn at (6, 4) | Starting queen blocked on a diagonal path | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
-| MV245 | (0, 3) → (0, 4) | Standard board, black queen and friendly king at destination | Adjacent friendly destination on standard board | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyQueenMoveWithoutChangingBoard` |
+| MV237 | (3, 2) → (3, 5) | White queen, clear, empty destination | White queen to empty square on straight path | `true`, all references unchanged | Yes | `acceptsQueenMoveWithoutChangingBoard` |
+| MV238 | (5, 2) → (2, 5) | Black queen, clear, empty destination | Black queen to empty square on diagonal path | `true`, all references unchanged | Yes | `acceptsQueenMoveWithoutChangingBoard` |
+| MV239 | (3, 3) → (3, 4) | White queen, white pawn at destination | Adjacent friendly destination | `false`, all references unchanged | Yes | `rejectsQueenFriendlyDestination` |
+| MV240 | (5, 5) → (2, 2) | Black queen, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | Yes | `rejectsQueenFriendlyDestination` |
+| MV241 | (3, 3) → (4, 4) | White queen, black pawn at destination | Adjacent opposing destination with no intervening squares | `true`, all references unchanged | Yes | `acceptsQueenOpposingDestination` |
+| MV242 | (7, 0) → (0, 0) | Black queen, white pawn at destination, clear path | Opposing destination on a maximum straight path | `true`, all references unchanged | Yes | `acceptsQueenOpposingDestination` |
+| MV243 | (0, 3) → (2, 3) | Standard board, black queen, black pawn at (1, 3) | Starting queen blocked on a straight path | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
+| MV244 | (7, 3) → (5, 5) | Standard board, white queen, white pawn at (6, 4) | Starting queen blocked on a diagonal path | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsBlockedQueenMoveWithoutChangingBoard` |
+| MV245 | (0, 3) → (0, 4) | Standard board, black queen and friendly king at destination | Adjacent friendly destination on standard board | `false`, all references unchanged | Yes | `MovementValidatorIntegrationTest.rejectsFriendlyQueenMoveWithoutChangingBoard` |
 
 ### Queen dispatch and regression
 

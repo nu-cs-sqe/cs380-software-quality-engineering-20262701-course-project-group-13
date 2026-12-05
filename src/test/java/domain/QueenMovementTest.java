@@ -5,9 +5,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QueenMovementTest {
+    private static final int BOARD_SIZE = 8;
+
     private final MovementValidator validator = new MovementValidator();
 
     @ParameterizedTest
@@ -135,6 +138,85 @@ class QueenMovementTest {
         placePawn(board, Color.BLACK, 4, 3);
 
         assertFalse(validator.isValidMovement(board, 0, 7, 7, 0));
+    }
+
+    @Test
+    void acceptsQueenWithPiecesOutsideStraightPath() {
+        BoardStub board = boardWithQueen(Color.WHITE, 3, 2);
+        placePawn(board, Color.WHITE, 3, 1);
+        placePawn(board, Color.BLACK, 3, 6);
+        placePawn(board, Color.WHITE, 2, 4);
+
+        assertTrue(validator.isValidMovement(board, 3, 2, 3, 5));
+    }
+
+    @Test
+    void acceptsQueenWithPiecesOutsideDiagonalPath() {
+        BoardStub board = boardWithQueen(Color.BLACK, 5, 2);
+        placePawn(board, Color.WHITE, 4, 2);
+        placePawn(board, Color.WHITE, 5, 3);
+
+        assertTrue(validator.isValidMovement(board, 5, 2, 2, 5));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 2, 3, 5",
+        "BLACK, 5, 2, 2, 5"
+    })
+    void acceptsQueenMoveWithoutChangingBoard(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithQueen(color, fromRow, fromCol);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 3, 3, 3, 4",
+        "BLACK, 5, 5, 2, 2"
+    })
+    void rejectsQueenFriendlyDestination(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithQueen(color, fromRow, fromCol);
+        placePawn(board, color, toRow, toCol);
+        Piece[][] before = snapshot(board);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 3, 3, 4, 4",
+        "BLACK, WHITE, 7, 0, 0, 0"
+    })
+    void acceptsQueenOpposingDestination(Color queenColor, Color targetColor,
+                                        int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithQueen(queenColor, fromRow, fromCol);
+        placePawn(board, targetColor, toRow, toCol);
+        Piece[][] before = snapshot(board);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(board, before);
+    }
+
+    private Piece[][] snapshot(BoardStub board) {
+        Piece[][] pieces = new Piece[BOARD_SIZE][BOARD_SIZE];
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                pieces[row][col] = board.getPieceAt(row, col);
+            }
+        }
+        return pieces;
+    }
+
+    private void assertBoardUnchanged(BoardStub board, Piece[][] before) {
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                assertSame(before[row][col], board.getPieceAt(row, col), "Changed square (" + row + ", " + col + ")");
+            }
+        }
     }
 
     private void placePawn(BoardStub board, Color color, int row, int col) {
