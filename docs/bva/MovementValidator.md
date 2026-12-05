@@ -684,19 +684,19 @@ The all-empty combination is MV274 and MV275. The four cases with exactly one oc
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV282 | White | (6, 3) → (4, 3) | White pawn at (5, 3) | Intermediate square friendly, destination square empty | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV283 | White | (6, 3) → (4, 3) | Black pawn at (5, 3) | Intermediate square opposing, destination square empty | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV284 | White | (6, 3) → (4, 3) | White pawn at (4, 3) | Intermediate square empty, destination square friendly | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV285 | White | (6, 3) → (4, 3) | Black pawn at (4, 3) | Intermediate square empty, destination square opposing | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV286 | White | (6, 3) → (4, 3) | White pawn at (5, 3), white pawn at (4, 3) | Intermediate square friendly, destination square friendly | Interaction | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV287 | White | (6, 3) → (4, 3) | White pawn at (5, 3), black pawn at (4, 3) | Intermediate square friendly, destination square opposing | Interaction | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV288 | White | (6, 3) → (4, 3) | Black pawn at (5, 3), white pawn at (4, 3) | Intermediate square opposing, destination square friendly | Interaction | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV289 | White | (6, 3) → (4, 3) | Black pawn at (5, 3), black pawn at (4, 3) | Intermediate square opposing, destination square opposing | Interaction | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV290 | Black | (1, 3) → (3, 3) | Black pawn at (2, 3) | Intermediate square friendly, destination square empty | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV291 | Black | (1, 3) → (3, 3) | White pawn at (2, 3) | Intermediate square opposing, destination square empty | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV292 | Black | (1, 3) → (3, 3) | Black pawn at (3, 3) | Intermediate square empty, destination square friendly | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV293 | Black | (1, 3) → (3, 3) | White pawn at (3, 3) | Intermediate square empty, destination square opposing | Partition | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
-| MV294 | Black | (1, 3) → (3, 3) | Black pawn at (2, 3), black pawn at (3, 3) | Intermediate square friendly, destination square friendly | Interaction | `false` | No | `rejectsBlockedPawnDoubleAdvance` |
+| MV282 | White | (6, 3) → (4, 3) | White pawn at (5, 3) | Intermediate square friendly, destination square empty | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV283 | White | (6, 3) → (4, 3) | Black pawn at (5, 3) | Intermediate square opposing, destination square empty | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV284 | White | (6, 3) → (4, 3) | White pawn at (4, 3) | Intermediate square empty, destination square friendly | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV285 | White | (6, 3) → (4, 3) | Black pawn at (4, 3) | Intermediate square empty, destination square opposing | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV286 | White | (6, 3) → (4, 3) | White pawn at (5, 3), white pawn at (4, 3) | Intermediate square friendly, destination square friendly | Interaction | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV287 | White | (6, 3) → (4, 3) | White pawn at (5, 3), black pawn at (4, 3) | Intermediate square friendly, destination square opposing | Interaction | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV288 | White | (6, 3) → (4, 3) | Black pawn at (5, 3), white pawn at (4, 3) | Intermediate square opposing, destination square friendly | Interaction | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV289 | White | (6, 3) → (4, 3) | Black pawn at (5, 3), black pawn at (4, 3) | Intermediate square opposing, destination square opposing | Interaction | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV290 | Black | (1, 3) → (3, 3) | Black pawn at (2, 3) | Intermediate square friendly, destination square empty | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV291 | Black | (1, 3) → (3, 3) | White pawn at (2, 3) | Intermediate square opposing, destination square empty | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV292 | Black | (1, 3) → (3, 3) | Black pawn at (3, 3) | Intermediate square empty, destination square friendly | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV293 | Black | (1, 3) → (3, 3) | White pawn at (3, 3) | Intermediate square empty, destination square opposing | Partition | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
+| MV294 | Black | (1, 3) → (3, 3) | Black pawn at (2, 3), black pawn at (3, 3) | Intermediate square friendly, destination square friendly | Interaction | `false` | Yes | `rejectsBlockedPawnDoubleAdvance` |
 
 ### Pawn: diagonal captures
 

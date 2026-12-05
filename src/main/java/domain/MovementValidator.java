@@ -42,7 +42,8 @@ public class MovementValidator {
         if (toCol != fromCol || board.getPieceAt(toRow, toCol) != null) {
             return false;
         }
-        return rowChange == forward || (rowChange == 2 * forward && fromRow == startRow);
+        return rowChange == forward
+                || (rowChange == 2 * forward && fromRow == startRow && board.getPieceAt(fromRow + forward, fromCol) == null);
     }
 
     private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {
