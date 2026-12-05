@@ -21,4 +21,12 @@ public class Game {
     public Color getActiveColor() {
         return activeColor;
     }
+
+    public boolean canSelectPiece(int row, int col) {
+        return false;
+    }
+
+    public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
+        return false;
+    }
 }

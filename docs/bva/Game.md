@@ -56,3 +56,4 @@ The following cases are planned in `GameMovementTest`.
 | G12 | `tryMove` | Inactive knight, empty source, non-knight, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | No | `rejectsMovesWithoutChangingState` |
 | G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | No | `capturesOpposingPieceForBothColors` |
 | G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | No | `resetAfterPlayRestoresStartingPosition` |
+| G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | No | `selectsKnightOnFileBoundary` |
