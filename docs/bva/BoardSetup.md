@@ -74,5 +74,5 @@ is introduced. Invalid internal calls are outside this helper's contract.
 
 | ID | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- |
-| B21 | Validated move onto an empty square | Same piece at destination; source null; other 62 references unchanged | No | `GameMovementTest.movesBothColorsAndAlternatesTurns` |
-| B22 | Validated capture | Opposing piece replaced by the moving reference; source null; other 62 references unchanged | No | `GameMovementTest.capturesOpposingPieceForBothColors` |
+| B21 | Validated move onto an empty square | Same piece at destination; source null; other 62 references unchanged | Yes | `GameMovementTest.movesBothColorsAndAlternatesTurns` |
+| B22 | Validated capture | Opposing piece replaced by the moving reference; source null; other 62 references unchanged | Yes | `GameMovementTest.capturesOpposingPieceForBothColors` |

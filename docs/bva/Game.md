@@ -48,12 +48,12 @@ The following cases are planned in `GameMovementTest`.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| G07 | `canSelectPiece` | Active White or Black knight, including columns 1 and 6 and rows 0 and 7 | true | No | `selectsOnlyActiveKnights` |
-| G08 | `canSelectPiece` | Empty square, inactive piece, or active non-knight | false | No | `rejectsUnselectableSquares` |
-| G09 | `canSelectPiece` | Row or column -1 or 8 | false without throwing | No | `rejectsOutOfBoundsSelection` |
-| G10 | `tryMove` | White b1-c3, then Black b8-c6 | true; each transfer changes exactly source/destination, keeps board identity, and alternates turns | No | `movesBothColorsAndAlternatesTurns` |
-| G11 | `tryMove` | Any endpoint outside the board | false; all squares and active player unchanged | No | `rejectsOutOfBoundsMoves` |
-| G12 | `tryMove` | Inactive knight, empty source, non-knight, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | No | `rejectsMovesWithoutChangingState` |
-| G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | No | `capturesOpposingPieceForBothColors` |
-| G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | No | `resetAfterPlayRestoresStartingPosition` |
-| G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | No | `selectsKnightOnFileBoundary` |
+| G07 | `canSelectPiece` | Active White or Black knight, including columns 1 and 6 and rows 0 and 7 | true | Yes | `selectsOnlyActiveKnights` |
+| G08 | `canSelectPiece` | Empty square, inactive piece, or active non-knight | false | Yes | `rejectsUnselectableSquares` |
+| G09 | `canSelectPiece` | Row or column -1 or 8 | false without throwing | Yes | `rejectsOutOfBoundsSelection` |
+| G10 | `tryMove` | White b1-c3, then Black b8-c6 | true; each transfer changes exactly source/destination, keeps board identity, and alternates turns | Yes | `movesBothColorsAndAlternatesTurns` |
+| G11 | `tryMove` | Any endpoint outside the board | false; all squares and active player unchanged | Yes | `rejectsOutOfBoundsMoves` |
+| G12 | `tryMove` | Inactive knight, empty source, non-knight, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | Yes | `rejectsMovesWithoutChangingState` |
+| G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | Yes | `capturesOpposingPieceForBothColors` |
+| G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | Yes | `resetAfterPlayRestoresStartingPosition` |
+| G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | Yes | `selectsKnightOnFileBoundary` |
