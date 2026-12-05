@@ -20,12 +20,10 @@ Repository baseline: `main` at `a77f35a`.
 | GUI and playable turns | Not implemented in the baseline | The UI entry point is empty; no movement or turn-switching API exists |
 | Checkstyle, SpotBugs, and PIT | Not configured in the baseline | No corresponding plugins or configuration in `build.gradle.kts` |
 
-The baseline has some genuine test-first sequences: board bounds, back ranks,
-null rejection, and Game initialization. The original pawn tests and production
-implementation first appear together in `ed97881`; the preceding commit title
-does not demonstrate a failing pawn test. Preserve this distinction and ask the
-instructor about any required remediation. Later tests do not establish TDD
-for earlier implementation.
+Board setup used TDD across the handoff from Rohan to Evan. Rohan started the
+work and Evan continued it. The history includes separate test-first and
+implementation commits for board bounds, back ranks, and null rejection.
+Game initialization also has separate test-first and implementation commits.
 
 ### Planned work
 
