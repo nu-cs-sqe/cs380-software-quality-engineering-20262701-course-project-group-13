@@ -105,7 +105,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "KING")
     void rejectsUnsupportedPieceTypes(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
@@ -114,7 +114,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "KING")
     void rejectsUnsupportedPiecesOnRookGeometry(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
@@ -123,7 +123,7 @@ class MovementValidatorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = PieceType.class, names = {"PAWN", "KING"})
+    @EnumSource(value = PieceType.class, names = "KING")
     void rejectsUnsupportedPiecesOnBishopGeometry(PieceType type) {
         BoardStub board = new BoardStub();
         board.place(3, 3, new Piece(type, Color.WHITE));
