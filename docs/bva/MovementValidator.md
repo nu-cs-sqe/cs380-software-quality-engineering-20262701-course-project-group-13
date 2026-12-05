@@ -26,7 +26,11 @@ supply a board. Null-board behavior is unspecified.
   A valid knight displacement partitions destination occupancy into empty,
   friendly, and opposing. Blocking pieces between the endpoints have no effect.
 - Use an isolated Board stub for selected positions and a real initialized
-  Board for the jump and board-preservation integration cases.
+  Board for the jump and board-preservation integration cases. The stub's
+  superclass construction still allocates the real Board's empty backing array.
+  The stub overrides lookup to use its own fixture squares and overrides setup
+  to fail if called. Validation therefore does not use the real Board's lookup,
+  starting-position logic, or backing array in these unit cases.
 
 ## Cases and planned automated test mapping
 
@@ -91,7 +95,7 @@ minus source.
 
 | ID | Source → destination | Board state | Expected output | Implemented? | Planned test |
 | --- | --- | --- | --- | --- | --- |
-| MV32 | `(3, 3) → (5, 4)` | Empty source and destination | `false` | No | `rejectsEmptySource` |
+| MV32 | `(3, 3) → (5, 4)` | Empty source and destination | `false` | Yes | `rejectsEmptySource` |
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | No | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | No | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | No | `acceptsJumpWithoutChangingBoard` |

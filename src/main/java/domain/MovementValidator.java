@@ -4,7 +4,11 @@ public class MovementValidator {
     private static final int BOARD_SIZE = 8;
 
     public boolean isValidMovement(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        return isInBounds(fromRow, fromCol) && isInBounds(toRow, toCol);
+        if (!isInBounds(fromRow, fromCol) || !isInBounds(toRow, toCol)) {
+            return false;
+        }
+
+        return board.getPieceAt(fromRow, fromCol) != null;
     }
 
     private boolean isInBounds(int row, int col) {
