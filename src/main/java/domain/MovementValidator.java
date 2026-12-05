@@ -1,7 +1,13 @@
 package domain;
 
 public class MovementValidator {
+    private static final int BOARD_SIZE = 8;
+
     public boolean isValidMovement(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        return true;
+        return isInBounds(fromRow, fromCol);
+    }
+
+    private boolean isInBounds(int row, int col) {
+        return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
     }
 }

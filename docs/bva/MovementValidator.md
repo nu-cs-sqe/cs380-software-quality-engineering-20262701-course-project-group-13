@@ -43,17 +43,17 @@ cases preserve a valid L-shaped displacement.
 
 | ID | Source → destination | State or boundary | Expected output | Implemented? | Planned test |
 | --- | --- | --- | --- | --- | --- |
-| MV01 | `(-1, 3) → (1, 4)` | Source row below range | `false` | No | `rejectsOutOfBoundsSource` |
-| MV02 | `(8, 3) → (6, 4)` | Source row above range | `false` | No | `rejectsOutOfBoundsSource` |
-| MV03 | `(3, -1) → (4, 1)` | Source column below range | `false` | No | `rejectsOutOfBoundsSource` |
-| MV04 | `(3, 8) → (4, 6)` | Source column above range | `false` | No | `rejectsOutOfBoundsSource` |
+| MV01 | `(-1, 3) → (1, 4)` | Source row below range | `false` | Yes | `rejectsOutOfBoundsSource` |
+| MV02 | `(8, 3) → (6, 4)` | Source row above range | `false` | Yes | `rejectsOutOfBoundsSource` |
+| MV03 | `(3, -1) → (4, 1)` | Source column below range | `false` | Yes | `rejectsOutOfBoundsSource` |
+| MV04 | `(3, 8) → (4, 6)` | Source column above range | `false` | Yes | `rejectsOutOfBoundsSource` |
 | MV05 | `(1, 3) → (-1, 4)` | Destination row below range | `false` | No | `rejectsOutOfBoundsDestination` |
 | MV06 | `(6, 3) → (8, 4)` | Destination row above range | `false` | No | `rejectsOutOfBoundsDestination` |
 | MV07 | `(3, 1) → (4, -1)` | Destination column below range | `false` | No | `rejectsOutOfBoundsDestination` |
 | MV08 | `(3, 6) → (4, 8)` | Destination column above range | `false` | No | `rejectsOutOfBoundsDestination` |
-| MV09 | `(0, 0) → (1, 2)` | Inward from the first corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV09 | `(0, 0) → (1, 2)` | Inward from the first corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV10 | `(1, 2) → (0, 0)` | Onto the first corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
-| MV11 | `(7, 7) → (6, 5)` | Inward from the opposite corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
+| MV11 | `(7, 7) → (6, 5)` | Inward from the opposite corner | `true` | Yes | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV12 | `(6, 5) → (7, 7)` | Onto the opposite corner | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV13 | `(2, 0) → (0, 1)` | Between adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
 | MV14 | `(0, 1) → (2, 0)` | Reverse move between adjacent edges | `true` | No | `acceptsInBoundsEdgeAndCornerMoves` |
@@ -69,7 +69,7 @@ minus source.
 
 | ID | Destination | Displacement (row, col) | Expected output | Implemented? | Planned test |
 | --- | --- | --- | --- | --- | --- |
-| MV17 | `(5, 4)` | `(+2, +1)` | `true` | No | `acceptsKnightDirections` |
+| MV17 | `(5, 4)` | `(+2, +1)` | `true` | Yes | `acceptsKnightDirections` |
 | MV18 | `(5, 2)` | `(+2, -1)` | `true` | No | `acceptsKnightDirections` |
 | MV19 | `(1, 4)` | `(-2, +1)` | `true` | No | `acceptsKnightDirections` |
 | MV20 | `(1, 2)` | `(-2, -1)` | `true` | No | `acceptsKnightDirections` |
