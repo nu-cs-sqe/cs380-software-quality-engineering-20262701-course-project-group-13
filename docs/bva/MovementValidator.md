@@ -336,15 +336,15 @@ that destination.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV158 | (3, 3) → (3, 3) | White bishop on both endpoints, which are the same square | (0, 0), zero distance | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV159 | (3, 3) → (3, 4) | Empty destination | (0, 1), one square horizontally | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV160 | (3, 3) → (4, 3) | Empty destination | (1, 0), one square vertically | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV161 | (3, 3) → (3, 6) | Empty destination | (0, 3), horizontal at distance 3 | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV162 | (3, 3) → (6, 3) | Empty destination | (3, 0), vertical at distance 3 | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV163 | (3, 3) → (4, 5) | Empty destination | (1, 2), knight shape, row one below column | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV164 | (3, 3) → (5, 4) | Empty destination | (2, 1), knight shape, column one below row | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV165 | (3, 3) → (5, 6) | Empty destination | (2, 3), column one above row | `false` | No | `rejectsInvalidBishopDisplacement` |
-| MV166 | (3, 3) → (6, 5) | Empty destination | (3, 2), row one above column | `false` | No | `rejectsInvalidBishopDisplacement` |
+| MV158 | (3, 3) → (3, 3) | White bishop on both endpoints, which are the same square | (0, 0), zero distance | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV159 | (3, 3) → (3, 4) | Empty destination | (0, 1), one square horizontally | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV160 | (3, 3) → (4, 3) | Empty destination | (1, 0), one square vertically | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV161 | (3, 3) → (3, 6) | Empty destination | (0, 3), horizontal at distance 3 | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV162 | (3, 3) → (6, 3) | Empty destination | (3, 0), vertical at distance 3 | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV163 | (3, 3) → (4, 5) | Empty destination | (1, 2), knight shape, row one below column | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV164 | (3, 3) → (5, 4) | Empty destination | (2, 1), knight shape, column one below row | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV165 | (3, 3) → (5, 6) | Empty destination | (2, 3), column one above row | `false` | Yes | `rejectsInvalidBishopDisplacement` |
+| MV166 | (3, 3) → (6, 5) | Empty destination | (3, 2), row one above column | `false` | Yes | `rejectsInvalidBishopDisplacement` |
 
 ### Bishop endpoints and shared guards
 
