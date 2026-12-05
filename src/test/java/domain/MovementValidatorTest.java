@@ -131,6 +131,18 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(board, 3, 3, 5, 5));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "4, 3",
+        "4, 4"
+    })
+    void rejectsUnsupportedPieceOnKingGeometry(int toRow, int toCol) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(PieceType.PAWN, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, toRow, toCol));
+    }
+
     @Test
     void acceptsKnightSurroundedByPieces() {
         BoardStub board = boardWithWhiteKnight(3, 3);

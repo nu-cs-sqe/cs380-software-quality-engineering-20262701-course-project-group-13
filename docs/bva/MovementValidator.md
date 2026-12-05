@@ -654,17 +654,17 @@ geometry with invalid endpoints. The stub throws on out-of-range lookup.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV266 | (0, 0) → (0, 1) | White king, empty destination | Corner along the top edge | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV267 | (0, 7) → (1, 6) | Black king, empty destination | Inward diagonal from upper-right corner | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV268 | (7, 0) → (6, 0) | White king, empty destination | Corner along the left edge | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV269 | (7, 7) → (6, 6) | Black king, empty destination | Inward diagonal from lower-right corner | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV270 | (0, 3) → (1, 3) | Black king, empty destination | Inward from a non-corner top-edge square | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV271 | (6, 4) → (7, 4) | White king, empty destination | Onto a non-corner bottom-edge square | `true` | No | `acceptsKingEdgeAndCornerMoves` |
-| MV272 | (-1, 3) → (0, 3) | Empty stub, invalid source cannot hold a king | Source row −1 on an adjacent straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingSource` |
-| MV273 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a king | Source column 8 on an adjacent diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingSource` |
-| MV274 | (0, 3) → (-1, 3) | Black king on the top edge | Destination row −1 on an adjacent straight move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingDestination` |
-| MV275 | (6, 7) → (7, 8) | White king on the right edge | Destination column 8 on an adjacent diagonal move | `false` without invalid lookup | No | `rejectsOutOfBoundsKingDestination` |
-| MV276 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | No | `rejectsEmptyKingSource` |
+| MV266 | (0, 0) → (0, 1) | White king, empty destination | Corner along the top edge | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV267 | (0, 7) → (1, 6) | Black king, empty destination | Inward diagonal from upper-right corner | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV268 | (7, 0) → (6, 0) | White king, empty destination | Corner along the left edge | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV269 | (7, 7) → (6, 6) | Black king, empty destination | Inward diagonal from lower-right corner | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV270 | (0, 3) → (1, 3) | Black king, empty destination | Inward from a non-corner top-edge square | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV271 | (6, 4) → (7, 4) | White king, empty destination | Onto a non-corner bottom-edge square | `true` | Yes | `acceptsKingEdgeAndCornerMoves` |
+| MV272 | (-1, 3) → (0, 3) | Empty stub, invalid source cannot hold a king | Source row −1 on an adjacent straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsKingSource` |
+| MV273 | (6, 8) → (5, 7) | Empty stub, invalid source cannot hold a king | Source column 8 on an adjacent diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsKingSource` |
+| MV274 | (0, 3) → (-1, 3) | Black king on the top edge | Destination row −1 on an adjacent straight move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsKingDestination` |
+| MV275 | (6, 7) → (7, 8) | White king on the right edge | Destination column 8 on an adjacent diagonal move | `false` without invalid lookup | Yes | `rejectsOutOfBoundsKingDestination` |
+| MV276 | (3, 3) → (4, 4) | Empty source and destination | Empty source on otherwise valid geometry | `false` | Yes | `rejectsEmptyKingSource` |
 
 ### King destinations and board preservation
 
@@ -677,12 +677,12 @@ snapshot and before invoking the validator.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV277 | (3, 3) → (4, 3) | White king, empty destination | White king to empty straight destination | `true`, all references unchanged | No | `acceptsKingMoveWithoutChangingBoard` |
-| MV278 | (3, 3) → (2, 2) | Black king, empty destination | Black king to empty diagonal destination | `true`, all references unchanged | No | `acceptsKingMoveWithoutChangingBoard` |
-| MV279 | (3, 3) → (3, 4) | White king, white pawn at destination | Friendly destination, white king | `false`, all references unchanged | No | `rejectsKingFriendlyDestination` |
-| MV280 | (3, 3) → (4, 2) | Black king, black pawn at destination | Friendly destination, black king | `false`, all references unchanged | No | `rejectsKingFriendlyDestination` |
-| MV281 | (3, 3) → (4, 4) | White king, black pawn at destination | Opposing destination, white king | `true`, all references unchanged | No | `acceptsKingOpposingDestination` |
-| MV282 | (3, 3) → (2, 3) | Black king, white pawn at destination | Opposing destination, black king | `true`, all references unchanged | No | `acceptsKingOpposingDestination` |
+| MV277 | (3, 3) → (4, 3) | White king, empty destination | White king to empty straight destination | `true`, all references unchanged | Yes | `acceptsKingMoveWithoutChangingBoard` |
+| MV278 | (3, 3) → (2, 2) | Black king, empty destination | Black king to empty diagonal destination | `true`, all references unchanged | Yes | `acceptsKingMoveWithoutChangingBoard` |
+| MV279 | (3, 3) → (3, 4) | White king, white pawn at destination | Friendly destination, white king | `false`, all references unchanged | Yes | `rejectsKingFriendlyDestination` |
+| MV280 | (3, 3) → (4, 2) | Black king, black pawn at destination | Friendly destination, black king | `false`, all references unchanged | Yes | `rejectsKingFriendlyDestination` |
+| MV281 | (3, 3) → (4, 4) | White king, black pawn at destination | Opposing destination, white king | `true`, all references unchanged | Yes | `acceptsKingOpposingDestination` |
+| MV282 | (3, 3) → (2, 3) | Black king, white pawn at destination | Opposing destination, black king | `true`, all references unchanged | Yes | `acceptsKingOpposingDestination` |
 | MV283 | (0, 4) → (1, 4) | Standard board, black king and black pawn | Starting black king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
 | MV284 | (7, 4) → (6, 4) | Standard board, white king and white pawn | Starting white king faces a friendly pawn | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyKingMoveWithoutChangingBoard` |
 | MV285 | (0, 4) → (1, 4) | Standard board after moving black pawn (1, 4) → (2, 4) | Real board with an empty adjacent destination | `true`, all references unchanged | No | `MovementValidatorIntegrationTest.acceptsKingMoveWithoutChangingBoard` |
@@ -700,9 +700,9 @@ increment.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV287 | (3, 3) → (4, 3) | White pawn at source, empty destination | Unsupported piece with adjacent straight king geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
-| MV288 | (3, 3) → (4, 4) | White pawn at source, empty destination | Unsupported piece with adjacent diagonal king geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
-| MV289 | (3, 3) → (5, 4) | White pawn at source, empty destination | Unsupported piece with knight geometry | `false` | No | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
+| MV287 | (3, 3) → (4, 3) | White pawn at source, empty destination | Unsupported piece with adjacent straight king geometry | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
+| MV288 | (3, 3) → (4, 4) | White pawn at source, empty destination | Unsupported piece with adjacent diagonal king geometry | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
+| MV289 | (3, 3) → (5, 4) | White pawn at source, empty destination | Unsupported piece with knight geometry | `false` | Yes | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
 
 ### Proposed king TDD increments
 
