@@ -100,6 +100,17 @@ class PawnMovementTest {
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 6, 3, 4, 3",
+        "BLACK, 1, 3, 3, 3"
+    })
+    void acceptsPawnDoubleAdvanceFromStartingRow(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
     private BoardStub boardWithPawn(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.PAWN, color));
