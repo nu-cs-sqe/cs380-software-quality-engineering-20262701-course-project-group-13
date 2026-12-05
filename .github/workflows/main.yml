@@ -76,3 +76,10 @@ jobs:
         with:
           name: spotbugs-report
           path: build/reports/spotbugs/
+
+      - name: Upload setup GUI previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: setup-gui-previews
+          path: build/reports/gui/
