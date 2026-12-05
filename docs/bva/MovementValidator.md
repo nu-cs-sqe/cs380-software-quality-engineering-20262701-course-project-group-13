@@ -372,14 +372,14 @@ destination leave a valid diagonal clear.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV173 | (1, 1) → (3, 3) | White blocker at (2, 2), empty destination | Only intervening square, row +, column + | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV174 | (1, 6) → (4, 3) | Black blocker at (2, 5), empty destination | Opposing blocker first, row +, column − | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV175 | (6, 1) → (3, 4) | White blocker at (5, 2), empty destination | Friendly blocker first, row −, column + | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV176 | (6, 6) → (3, 3) | Black blocker at (4, 4), empty destination | Opposing blocker last, row −, column − | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV177 | (0, 0) → (7, 7) | Black blocker at (1, 1), empty destination | Maximum distance, first of six intervening squares | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV178 | (0, 7) → (7, 0) | White blocker at (3, 4), empty destination | Maximum distance, middle blocker | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV179 | (7, 0) → (0, 7) | Black blocker at (1, 6), empty destination | Maximum distance, last blocker before the corner | `false` | No | `rejectsBishopWithSingleBlocker` |
-| MV180 | (7, 7) → (0, 0) | White blocker at (5, 5), black blocker at (2, 2), empty destination | Multiple blockers on a maximum reverse diagonal | `false` | No | `rejectsBishopWithMultipleBlockers` |
+| MV173 | (1, 1) → (3, 3) | White blocker at (2, 2), empty destination | Only intervening square, row +, column + | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV174 | (1, 6) → (4, 3) | Black blocker at (2, 5), empty destination | Opposing blocker first, row +, column − | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV175 | (6, 1) → (3, 4) | White blocker at (5, 2), empty destination | Friendly blocker first, row −, column + | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV176 | (6, 6) → (3, 3) | Black blocker at (4, 4), empty destination | Opposing blocker last, row −, column − | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV177 | (0, 0) → (7, 7) | Black blocker at (1, 1), empty destination | Maximum distance, first of six intervening squares | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV178 | (0, 7) → (7, 0) | White blocker at (3, 4), empty destination | Maximum distance, middle blocker | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV179 | (7, 0) → (0, 7) | Black blocker at (1, 6), empty destination | Maximum distance, last blocker before the corner | `false` | Yes | `rejectsBishopWithSingleBlocker` |
+| MV180 | (7, 7) → (0, 0) | White blocker at (5, 5), black blocker at (2, 2), empty destination | Multiple blockers on a maximum reverse diagonal | `false` | Yes | `rejectsBishopWithMultipleBlockers` |
 | MV181 | (1, 1) → (4, 4) | White pawn at (0, 0), black pawn at (5, 5), black pawn at (2, 3), empty destination | Behind source, beyond destination, and off diagonal | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
 | MV182 | (5, 2) → (2, 5) | Black bishop, white pawns at (4, 2) and (5, 3), empty destination | Probes incorrect row-only and column-only steps | `true` | No | `acceptsBishopWithPiecesOutsidePath` |
 
@@ -398,8 +398,8 @@ real Board scenarios.
 | MV185 | (5, 5) → (2, 2) | Black bishop, black pawn at destination, clear path | Distant friendly destination | `false`, all references unchanged | No | `rejectsBishopFriendlyDestination` |
 | MV186 | (3, 3) → (4, 2) | White bishop, black pawn at destination | Adjacent opposing destination, no intervening squares | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
 | MV187 | (7, 0) → (0, 7) | Black bishop, white pawn at destination, clear path | Opposing destination at maximum distance | `true`, all references unchanged | No | `acceptsBishopOpposingDestination` |
-| MV188 | (1, 1) → (4, 4) | White blocker at (2, 2), black pawn at destination | Opposing destination behind a friendly blocker | `false`, all references unchanged | No | `rejectsBishopBlockedOpposingDestination` |
-| MV189 | (6, 6) → (3, 3) | Black bishop, white blocker at (4, 4), white pawn at destination | Opposing destination behind an opposing blocker | `false`, all references unchanged | No | `rejectsBishopBlockedOpposingDestination` |
+| MV188 | (1, 1) → (4, 4) | White blocker at (2, 2), black pawn at destination | Opposing destination behind a friendly blocker | `false`, all references unchanged | Yes | `rejectsBishopBlockedOpposingDestination` |
+| MV189 | (6, 6) → (3, 3) | Black bishop, white blocker at (4, 4), white pawn at destination | Opposing destination behind an opposing blocker | `false`, all references unchanged | Yes | `rejectsBishopBlockedOpposingDestination` |
 | MV190 | (5, 5) → (2, 2) | Black bishop, clear path and empty destination | Accepted non-adjacent move, black bishop | `true`, all references unchanged | No | `acceptsBishopMoveWithoutChangingBoard` |
 | MV191 | (0, 2) → (2, 4) | Real starting board, black pawn blocks (1, 3) | Starting black bishop, one intervening blocker | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsBlockedBishopMoveWithoutChangingBoard` |
 | MV192 | (0, 2) → (1, 3) | Real starting board, black pawn at destination | Starting black bishop, adjacent friendly destination | `false`, all references unchanged | No | `MovementValidatorIntegrationTest.rejectsFriendlyBishopMoveWithoutChangingBoard` |

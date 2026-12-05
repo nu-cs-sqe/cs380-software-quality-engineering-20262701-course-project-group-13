@@ -13,13 +13,15 @@ public class MovementValidator {
             return false;
         }
 
+        PieceType type = source.getType();
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        if (!hasValidDisplacement(source.getType(), rowDistance, colDistance)) {
+        if (!hasValidDisplacement(type, rowDistance, colDistance)) {
             return false;
         }
 
-        if (source.getType() == PieceType.ROOK && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
+        if ((type == PieceType.ROOK || type == PieceType.BISHOP)
+                && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
 
