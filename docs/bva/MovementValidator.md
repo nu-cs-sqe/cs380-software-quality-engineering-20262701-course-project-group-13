@@ -101,10 +101,190 @@ minus source.
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | Yes | `acceptsJumpWithoutChangingBoard` |
-| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, rook, bishop, queen, or king, tested once per type | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, bishop, queen, or king, tested once per type. Revised for rook support: ROOK was removed here and is covered by MV42–MV140 | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyMoveWithoutChangingBoard` |
 | MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
 
 MV17–MV24 also cover an empty destination. MV35 uses an occupied intervening
 rank on the normal starting board to verify that validation allows the jump.
+
+## Rook movement and path obstruction
+
+Extends `isValidMovement` with rook support. The signature, the shared coordinate, empty-source and
+destination checks, and the knight cases MV01–MV41 are unchanged.
+
+A rook moves any distance from 1 to 7 along one row or one column. It cannot jump, so every square
+between the source and destination must be empty, whatever its color. The destination is judged
+separately: empty or opposing is accepted, friendly is rejected. Validation never changes the board.
+
+Fixtures: coordinates are `(row, col)`. Unless stated, tests use an isolated Board stub with a white rook
+at the source and all other squares empty. Blockers are pawns, because the blocker type does not matter.
+Cases are planned and marked not implemented until their tests pass.
+
+### Rook: valid straight-line movement
+
+Covers all four directions at distances 1, 2, 3, 6, and 7, including board edges and corners. Empty boards isolate geometry from occupancy.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV42 | (3, 3) → (4, 3) | White rook at source, otherwise empty | Minimum distance 1, increasing row | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV43 | (3, 3) → (2, 3) | White rook at source, otherwise empty | Minimum distance 1, decreasing row | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV44 | (3, 3) → (3, 4) | White rook at source, otherwise empty | Minimum distance 1, increasing column | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV45 | (3, 3) → (3, 2) | White rook at source, otherwise empty | Minimum distance 1, decreasing column | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV46 | (0, 0) → (0, 1) | White rook at source, otherwise empty | Distance 1 from a corner along an edge | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV47 | (7, 7) → (6, 7) | White rook at source, otherwise empty | Distance 1 from the opposite corner along an edge | `true` | Yes | `acceptsAdjacentRookMoves` |
+| MV48 | (3, 3) → (5, 3) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV49 | (3, 3) → (3, 5) | White rook at source, otherwise empty | Distance 2 (minimum + 1), increasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV50 | (3, 3) → (6, 3) | White rook at source, otherwise empty | Distance 3, increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV51 | (3, 3) → (0, 3) | White rook at source, otherwise empty | Distance 3, decreasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV52 | (3, 3) → (3, 6) | White rook at source, otherwise empty | Distance 3, increasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV53 | (3, 3) → (3, 0) | White rook at source, otherwise empty | Distance 3, decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV54 | (0, 0) → (6, 0) | White rook at source, otherwise empty | Distance 6 (maximum - 1), increasing row | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV55 | (7, 7) → (7, 1) | White rook at source, otherwise empty | Distance 6 (maximum - 1), decreasing column | `true` | Yes | `acceptsIntermediateDistanceRookMoves` |
+| MV56 | (0, 0) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV57 | (7, 0) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV58 | (0, 0) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, increasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV59 | (0, 7) → (0, 0) | White rook at source, otherwise empty | Maximum distance 7. Corner to corner, decreasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV60 | (7, 7) → (0, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV61 | (0, 7) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV62 | (7, 7) → (7, 0) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, decreasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV63 | (7, 0) → (7, 7) | White rook at source, otherwise empty | Maximum distance 7. Opposite corner, increasing column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV64 | (3, 0) → (3, 7) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior row | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV65 | (3, 7) → (3, 0) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV66 | (0, 3) → (7, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge along an interior column | `true` | Yes | `acceptsFullBoardRookMoves` |
+| MV67 | (7, 3) → (0, 3) | White rook at source, otherwise empty | Maximum distance 7. Edge to edge, reverse | `true` | Yes | `acceptsFullBoardRookMoves` |
+
+### Rook: invalid displacement
+
+Every destination is in bounds and empty, so only the displacement can cause rejection.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV68 | (3, 3) → (3, 3) | White rook at source, otherwise empty | Zero displacement | `false` | Yes | `rejectsRookSameSquare` |
+| MV69 | (3, 3) → (4, 4) | White rook at source, otherwise empty | Adjacent diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV70 | (3, 3) → (2, 2) | White rook at source, otherwise empty | Adjacent diagonal, opposite direction | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV71 | (3, 3) → (5, 5) | White rook at source, otherwise empty | Wider diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV72 | (3, 3) → (6, 0) | White rook at source, otherwise empty | Wider anti-diagonal | `false` | Yes | `rejectsRookDiagonalMoves` |
+| MV73 | (3, 3) → (5, 4) | White rook at source, otherwise empty | Knight displacement (+2, +1) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV74 | (3, 3) → (4, 5) | White rook at source, otherwise empty | Knight displacement (+1, +2) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV75 | (3, 3) → (1, 2) | White rook at source, otherwise empty | Knight displacement (-2, -1) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV76 | (3, 3) → (2, 1) | White rook at source, otherwise empty | Knight displacement (-1, -2) | `false` | Yes | `rejectsRookKnightDisplacements` |
+| MV77 | (3, 3) → (6, 4) | White rook at source, otherwise empty | Both axes change, (+3, +1) | `false` | Yes | `rejectsRookOtherNonStraightMoves` |
+| MV78 | (3, 3) → (7, 0) | White rook at source, otherwise empty | Both axes change, (+4, -3) | `false` | Yes | `rejectsRookOtherNonStraightMoves` |
+| MV79 | (0, 0) → (7, 7) | White rook at source, otherwise empty | Longest diagonal, distance 7 on both axes | `false` | Yes | `rejectsRookDiagonalMoves` |
+
+### Rook: coordinate boundaries
+
+MV01–MV08 already cover the shared coordinate check before piece lookup. These cases only show that rook movement reaches the same check, using straight-line displacements so the geometry cannot mask the rejection. The strict stub throws if the validator looks up an out-of-range square.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV80 | (-1, 3) → (3, 3) | Strict Board stub | Source row below range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV81 | (8, 3) → (3, 3) | Strict Board stub | Source row above range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV82 | (3, -1) → (3, 3) | Strict Board stub | Source column below range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV83 | (3, 8) → (3, 3) | Strict Board stub | Source column above range, straight line to an in-range square | `false` | Yes | `rejectsRookOutOfBoundsSource` |
+| MV84 | (0, 3) → (-1, 3) | White rook at source on the edge, otherwise empty | Rook on the top edge, row 0 → -1, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV85 | (7, 3) → (8, 3) | White rook at source on the edge, otherwise empty | Rook on the bottom edge, row 7 → 8, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV86 | (3, 0) → (3, -1) | White rook at source on the edge, otherwise empty | Rook on the left edge, column 0 → -1, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+| MV87 | (3, 7) → (3, 8) | White rook at source on the edge, otherwise empty | Rook on the right edge, column 7 → 8, one square past the boundary | `false` | Yes | `rejectsRookOutOfBoundsDestination` |
+
+### Rook: short paths
+
+Zero intervening squares are covered by the distance 1 cases above. A blocker on the only intervening square and one next to the destination catch off-by-one errors.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV88 | (3, 3) → (3, 5) | White pawn at (3, 4) is the only intervening square | One intervening square, increasing column | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
+| MV89 | (3, 3) → (3, 1) | Black pawn at (3, 2) is the only intervening square | One intervening square, decreasing column | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
+| MV90 | (3, 3) → (5, 3) | White pawn at (4, 3) is the only intervening square | One intervening square, increasing row | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
+| MV91 | (3, 3) → (1, 3) | Black pawn at (2, 3) is the only intervening square | One intervening square, decreasing row | `false` | Yes | `rejectsRookWithSingleInterveningBlocker` |
+| MV92 | (3, 3) → (3, 6) | Black pawn at (3, 5), one square before the destination | Blocker immediately before the destination, increasing column | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
+| MV93 | (3, 3) → (3, 0) | White pawn at (3, 1), one square before the destination | Blocker immediately before the destination, decreasing column | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
+| MV94 | (3, 3) → (6, 3) | White pawn at (5, 3), one square before the destination | Blocker immediately before the destination, increasing row | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
+| MV95 | (3, 3) → (0, 3) | Black pawn at (1, 3), one square before the destination | Blocker immediately before the destination, decreasing row | `false` | Yes | `rejectsRookBlockedBeforeDestination` |
+
+### Rook: blocker position along the longest path
+
+Each rook starts on a corner and travels the full 7 squares, so there are 6 intervening squares. Blocker positions are the first, third (middle), last, and a pair on the second and fifth squares. Both traversal directions are covered on both axes. A path loop that skips a square, reverses direction, or tests the source or destination fails here.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV96 | (0, 0) → (0, 7) | White pawn at (0, 1), destination empty | Friendly piece on the first intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV97 | (0, 7) → (0, 0) | White pawn at (0, 6), destination empty | Friendly piece on the first intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV98 | (0, 0) → (7, 0) | White pawn at (1, 0), destination empty | Friendly piece on the first intervening square, increasing row | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV99 | (7, 0) → (0, 0) | White pawn at (6, 0), destination empty | Friendly piece on the first intervening square, decreasing row | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV100 | (0, 0) → (0, 7) | Black pawn at (0, 1), destination empty | Opposing piece on the first intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV101 | (0, 7) → (0, 0) | Black pawn at (0, 6), destination empty | Opposing piece on the first intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV102 | (0, 0) → (7, 0) | Black pawn at (1, 0), destination empty | Opposing piece on the first intervening square, increasing row | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV103 | (7, 0) → (0, 0) | Black pawn at (6, 0), destination empty | Opposing piece on the first intervening square, decreasing row | `false` | Yes | `rejectsRookBlockedAtFirstInterveningSquare` |
+| MV104 | (0, 0) → (0, 7) | White pawn at (0, 3), destination empty | Blocker in the middle of the path, increasing column | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
+| MV105 | (0, 7) → (0, 0) | Black pawn at (0, 4), destination empty | Blocker in the middle of the path, decreasing column | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
+| MV106 | (0, 0) → (7, 0) | White pawn at (3, 0), destination empty | Blocker in the middle of the path, increasing row | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
+| MV107 | (7, 0) → (0, 0) | Black pawn at (4, 0), destination empty | Blocker in the middle of the path, decreasing row | `false` | Yes | `rejectsRookBlockedAtMiddleSquare` |
+| MV108 | (0, 0) → (0, 7) | Black pawn at (0, 6), destination empty | Blocker on the last intervening square, increasing column | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV109 | (0, 7) → (0, 0) | White pawn at (0, 1), destination empty | Blocker on the last intervening square, decreasing column | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV110 | (0, 0) → (7, 0) | Black pawn at (6, 0), destination empty | Blocker on the last intervening square, increasing row | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV111 | (7, 0) → (0, 0) | White pawn at (1, 0), destination empty | Blocker on the last intervening square, decreasing row | `false` | Yes | `rejectsRookBlockedAtLastInterveningSquare` |
+| MV112 | (0, 0) → (0, 7) | White pawn at (0, 2) and Black pawn at (0, 5), destination empty | Multiple blockers, increasing column | `false` | Yes | `rejectsRookWithMultipleBlockers` |
+| MV113 | (0, 7) → (0, 0) | White pawn at (0, 5) and Black pawn at (0, 2), destination empty | Multiple blockers, decreasing column | `false` | Yes | `rejectsRookWithMultipleBlockers` |
+| MV114 | (0, 0) → (7, 0) | White pawn at (2, 0) and Black pawn at (5, 0), destination empty | Multiple blockers, increasing row | `false` | Yes | `rejectsRookWithMultipleBlockers` |
+| MV115 | (7, 0) → (0, 0) | White pawn at (5, 0) and Black pawn at (2, 0), destination empty | Multiple blockers, decreasing row | `false` | Yes | `rejectsRookWithMultipleBlockers` |
+
+### Rook: occupied squares outside the path
+
+Pieces behind the source, beyond the destination, and beside the path must not affect the result.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV116 | (3, 3) → (3, 6) | White pawn at (3, 2) behind the source, black pawn at (3, 7) beyond the destination, white pawn at (4, 4) and black pawn at (2, 5) beside the path | Occupied squares outside the path, increasing column | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideIncreasingColumnPath` |
+| MV117 | (3, 3) → (3, 1) | White pawn at (3, 4) behind the source, black pawn at (3, 0) beyond the destination, white pawn at (4, 2) and black pawn at (2, 2) beside the path | Occupied squares outside the path, decreasing column | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideDecreasingColumnPath` |
+| MV118 | (3, 3) → (6, 3) | White pawn at (2, 3) behind the source, black pawn at (7, 3) beyond the destination, white pawn at (4, 4) and black pawn at (5, 2) beside the path | Occupied squares outside the path, increasing row | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideIncreasingRowPath` |
+| MV119 | (3, 3) → (1, 3) | White pawn at (4, 3) behind the source, black pawn at (0, 3) beyond the destination, white pawn at (2, 2) and black pawn at (2, 4) beside the path | Occupied squares outside the path, decreasing row | `true` | Yes | `acceptsRookWithOccupiedSquaresOutsideDecreasingRowPath` |
+
+### Rook: destination occupancy
+
+An opposing piece at the destination can be captured but never counts as a path obstruction. A blocker rejects the move regardless of its color.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV120 | (3, 3) → (3, 6) | White rook, destination empty | Empty destination, white rook | `true` | Yes | `acceptsRookToEmptyDestinationForBothColors` |
+| MV121 | (3, 3) → (3, 6) | Black rook, destination empty | Empty destination, black rook | `true` | Yes | `acceptsRookToEmptyDestinationForBothColors` |
+| MV122 | (3, 3) → (3, 6) | White rook, white pawn at the destination | Friendly destination several squares away | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV123 | (3, 3) → (3, 6) | Black rook, black pawn at the destination | Friendly destination several squares away | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV124 | (3, 3) → (3, 6) | White rook, black pawn at the destination, clear path | Opposing destination several squares away | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV125 | (3, 3) → (3, 6) | Black rook, white pawn at the destination, clear path | Opposing destination several squares away | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV126 | (3, 3) → (3, 4) | White rook, white pawn at the destination | Adjacent friendly destination | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV127 | (3, 3) → (4, 3) | Black rook, black pawn at the destination | Adjacent friendly destination | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV128 | (3, 3) → (2, 3) | White rook, black pawn at the destination | Adjacent opposing destination | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV129 | (3, 3) → (3, 2) | Black rook, white pawn at the destination | Adjacent opposing destination | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV130 | (3, 3) → (6, 3) | White rook, black rook at the destination | Opposing destination of a different piece type, increasing row | `true` | Yes | `acceptsRookCapturableDestination` |
+| MV131 | (3, 3) → (0, 3) | Black rook, black rook at the destination | Friendly destination of the same piece type, decreasing row | `false` | Yes | `rejectsRookFriendlyDestination` |
+| MV132 | (3, 3) → (3, 6) | White rook, black pawn at the destination, white pawn at (3, 4) | Opposing destination, friendly blocker in the path | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV133 | (3, 3) → (3, 6) | White rook, black pawn at the destination, black pawn at (3, 5) | Opposing destination, opposing blocker in the path | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV134 | (3, 3) → (0, 3) | White rook, black pawn at the destination, white pawn at (2, 3) | Opposing destination, friendly blocker, decreasing row | `false` | Yes | `rejectsRookBlockedOpposingDestination` |
+| MV135 | (0, 0) → (0, 7) | White rook, black pawn at the destination, squares between empty | Opposing destination at maximum distance is not an obstruction | `true` | Yes | `acceptsRookCapturableDestination` |
+
+### Rook: board preservation
+
+The starting position leaves every rook blocked or facing a friendly piece, and `Board` has no placement method. Accepted moves therefore use the Board stub, and the real board covers the rejected moves. Each test compares all 64 squares with `assertSame`.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV136 | (0, 0) → (3, 0) | Real starting board, black rook at the source, black pawn at (1, 0) | Invalid blocked move on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsBlockedRookMoveWithoutChangingBoard` |
+| MV137 | (7, 7) → (6, 7) | Real starting board, white rook at the source, white pawn at the destination | Invalid friendly destination on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyRookMoveWithoutChangingBoard` |
+| MV138 | (7, 0) → (0, 0) | Real starting board, white rook at the source, black rook at the destination, white pawn at (6, 0) | Blocked move toward an opposing destination on a real board | `false`, all 64 squares retain their original piece references | Yes | `rejectsBlockedRookMoveWithoutChangingBoard` |
+| MV139 | (3, 3) → (3, 6) | White rook, otherwise empty, Board stub | Valid move leaves the board unchanged | `true`, all 64 squares retain their original piece references | Yes | `acceptsRookMoveWithoutChangingBoard` |
+| MV140 | (3, 3) → (3, 6) | White rook, black pawn at the destination, Board stub | Accepted capture destination leaves the board unchanged | `true`, all 64 squares retain their original piece references | Yes | `acceptsRookCaptureWithoutChangingBoard` |
+
+### Regression
+
+MV01–MV41 and their tests stay unchanged. The knight cases above them keep running against the new dispatch. The first case below revises MV36 for the new specification. Its current row stays as written until the RED commit that changes the test, and its rook coverage moves to the rook sections above.
+
+| ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
+| --- | --- | --- | --- | --- | --- | --- |
+| MV141 | (3, 3) → (5, 4) | Pawn, bishop, queen, or king at the source, once per type | Revised MV36: ROOK is now supported, so it leaves the unsupported partition | `false` for each type | Yes | `rejectsUnsupportedPieceTypes` |
+| MV142 | (3, 3) → (3, 6) | Pawn, bishop, queen, or king at the source, clear path, destination empty | Unsupported pieces must not inherit rook geometry | `false` for each type | Yes | `rejectsUnsupportedPiecesOnRookGeometry` |
+| MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
+| MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
+

@@ -2,6 +2,8 @@ package domain;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -31,6 +33,26 @@ class MovementValidatorIntegrationTest {
         Piece[][] before = snapshot();
 
         assertFalse(validator.isValidMovement(board, 0, 1, 1, 3));
+        assertBoardUnchanged(before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "0, 0, 3, 0",
+        "7, 0, 0, 0"
+    })
+    void rejectsBlockedRookMoveWithoutChangingBoard(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void rejectsFriendlyRookMoveWithoutChangingBoard() {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, 7, 7, 6, 7));
         assertBoardUnchanged(before);
     }
 
