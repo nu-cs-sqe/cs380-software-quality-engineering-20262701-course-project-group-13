@@ -1,11 +1,12 @@
+
 name: Gradle Build
+
 on:
   pull_request:
     branches: [ "main" ]
   push:
     branches: [ "main" ]
 
-# Grant GitHub Actions only READ access to the repo
 permissions:
   contents: read
 
@@ -14,17 +15,22 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
+
     runs-on: ${{ matrix.os }}
+
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
       - name: Set up JDK 11
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 11
+
       - name: Run chmod to make gradlew executable
         run: chmod +x ./gradlew
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
         with:
@@ -32,3 +38,27 @@ jobs:
 
       - name: Execute Gradle build
         run: ./gradlew build
+
+      - name: Execute mutation testing
+        run: ./gradlew pitest
+
+      - name: Upload JaCoCo report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: build/reports/jacoco/
+
+      - name: Upload PIT report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitest-report
+          path: build/reports/pitest/
+
+      - name: Upload JUnit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: build/reports/tests/
