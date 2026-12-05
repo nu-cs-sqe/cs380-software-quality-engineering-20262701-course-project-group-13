@@ -3,6 +3,7 @@ package domain;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -101,6 +102,15 @@ class MovementValidatorTest {
         board.place(3, 3, new Piece(PieceType.KNIGHT, Color.BLACK));
 
         assertTrue(validator.isValidMovement(board, 3, 3, 5, 4));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = "KNIGHT", mode = EnumSource.Mode.EXCLUDE)
+    void rejectsUnsupportedPieceTypes(PieceType type) {
+        BoardStub board = new BoardStub();
+        board.place(3, 3, new Piece(type, Color.WHITE));
+
+        assertFalse(validator.isValidMovement(board, 3, 3, 5, 4));
     }
 
     private BoardStub boardWithWhiteKnight(int row, int col) {
