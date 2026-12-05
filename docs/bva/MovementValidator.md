@@ -704,15 +704,15 @@ Column displacement 1 with one row forward is the only capture geometry. Rejecte
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV295 | White | (4, 3) → (3, 2) | Black pawn at the destination | Forward-left diagonal capture of an opposing piece | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV296 | White | (4, 3) → (3, 4) | Black pawn at the destination | Forward-right diagonal capture of an opposing piece | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV297 | Black | (4, 3) → (5, 2) | White pawn at the destination | Forward-left, increasing row diagonal capture of an opposing piece | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV298 | Black | (4, 3) → (5, 4) | White pawn at the destination | Forward-right, increasing row diagonal capture of an opposing piece | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV299 | White | (6, 3) → (5, 2) | Black pawn at the destination | Diagonal capture from the starting row | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV300 | Black | (1, 3) → (2, 4) | White pawn at the destination | Diagonal capture from the starting row | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV301 | White | (4, 3) → (3, 4) | Black queen at the destination | Opposing piece of another type | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV302 | Black | (4, 3) → (5, 2) | White knight at the destination | Opposing piece of another type | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
-| MV303 | White | (4, 3) → (3, 2) | Black king at the destination | Opposing king at the geometry layer. Check handling is outside this contract | Partition | `true` | No | `acceptsPawnDiagonalCapture` |
+| MV295 | White | (4, 3) → (3, 2) | Black pawn at the destination | Forward-left diagonal capture of an opposing piece | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV296 | White | (4, 3) → (3, 4) | Black pawn at the destination | Forward-right diagonal capture of an opposing piece | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV297 | Black | (4, 3) → (5, 2) | White pawn at the destination | Forward-left, increasing row diagonal capture of an opposing piece | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV298 | Black | (4, 3) → (5, 4) | White pawn at the destination | Forward-right, increasing row diagonal capture of an opposing piece | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV299 | White | (6, 3) → (5, 2) | Black pawn at the destination | Diagonal capture from the starting row | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV300 | Black | (1, 3) → (2, 4) | White pawn at the destination | Diagonal capture from the starting row | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV301 | White | (4, 3) → (3, 4) | Black queen at the destination | Opposing piece of another type | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV302 | Black | (4, 3) → (5, 2) | White knight at the destination | Opposing piece of another type | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
+| MV303 | White | (4, 3) → (3, 2) | Black king at the destination | Opposing king at the geometry layer. Check handling is outside this contract | Partition | `true` | Yes | `acceptsPawnDiagonalCapture` |
 | MV304 | White | (4, 3) → (3, 2) | Destination empty | Forward-left diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
 | MV305 | White | (4, 3) → (3, 4) | Destination empty | Forward-right diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |
 | MV306 | Black | (4, 3) → (5, 2) | Destination empty | Forward-left, increasing row diagonal onto an empty square. En passant is excluded | Partition | `false` | No | `rejectsPawnDiagonalOntoEmptySquare` |

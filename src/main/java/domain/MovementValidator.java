@@ -39,7 +39,11 @@ public class MovementValidator {
         int forward = white ? -1 : 1;
         int startRow = white ? WHITE_PAWN_START_ROW : BLACK_PAWN_START_ROW;
         int rowChange = toRow - fromRow;
-        if (toCol != fromCol || board.getPieceAt(toRow, toCol) != null) {
+        int colDistance = Math.abs(toCol - fromCol);
+        if (rowChange == forward && colDistance == 1) {
+            return true;
+        }
+        if (colDistance != 0 || board.getPieceAt(toRow, toCol) != null) {
             return false;
         }
         return rowChange == forward
