@@ -137,22 +137,4 @@ class MovementValidatorTest {
     void rejectsEmptySource() {
         assertFalse(validator.isValidMovement(new BoardStub(), 3, 3, 5, 4));
     }
-
-    private static final class BoardStub extends Board {
-        private final Piece[][] pieces = new Piece[8][8];
-
-        private void place(int row, int col, Piece piece) {
-            pieces[row][col] = piece;
-        }
-
-        @Override
-        public Piece getPieceAt(int row, int col) {
-            return pieces[row][col];
-        }
-
-        @Override
-        public void setupStartingPosition() {
-            throw new AssertionError("Validation must not set up the board");
-        }
-    }
 }
