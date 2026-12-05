@@ -156,7 +156,7 @@ class AttackDetectorTest {
     @ParameterizedTest
     @CsvSource({
         "WHITE, 7, 4, BLACK, 2, 4, ROOK", "BLACK, 0, 4, WHITE, 1, 3, PAWN",
-        "WHITE, 7, 4, BLACK, 5, 5, KNIGHT", "BLACK, 0, 4, WHITE, 5, 1, BISHOP"
+        "WHITE, 7, 4, BLACK, 5, 5, KNIGHT", "BLACK, 0, 4, WHITE, 3, 1, BISHOP"
     })
     void detectsCheckAgainstEitherKing(Color kingColor, int row, int col,
                                       Color attacker, int attackerRow, int attackerCol, PieceType type) {
