@@ -135,7 +135,9 @@ class RookMovementTest {
     @ParameterizedTest
     @CsvSource({
         "3, 3, 3, 5, 3, 4, WHITE",
-        "3, 3, 3, 1, 3, 2, BLACK"
+        "3, 3, 3, 1, 3, 2, BLACK",
+        "3, 3, 5, 3, 4, 3, WHITE",
+        "3, 3, 1, 3, 2, 3, BLACK"
     })
     void rejectsRookWithSingleInterveningBlocker(int fromRow, int fromCol, int toRow, int toCol,
                                                  int blockerRow, int blockerCol, Color blockerColor) {
@@ -145,7 +147,9 @@ class RookMovementTest {
     @ParameterizedTest
     @CsvSource({
         "3, 3, 3, 6, 3, 5, BLACK",
-        "3, 3, 3, 0, 3, 1, WHITE"
+        "3, 3, 3, 0, 3, 1, WHITE",
+        "3, 3, 6, 3, 5, 3, WHITE",
+        "3, 3, 0, 3, 1, 3, BLACK"
     })
     void rejectsRookBlockedBeforeDestination(int fromRow, int fromCol, int toRow, int toCol,
                                              int blockerRow, int blockerCol, Color blockerColor) {
@@ -157,7 +161,11 @@ class RookMovementTest {
         "0, 0, 0, 7, 0, 1, WHITE",
         "0, 7, 0, 0, 0, 6, WHITE",
         "0, 0, 0, 7, 0, 1, BLACK",
-        "0, 7, 0, 0, 0, 6, BLACK"
+        "0, 7, 0, 0, 0, 6, BLACK",
+        "0, 0, 7, 0, 1, 0, WHITE",
+        "7, 0, 0, 0, 6, 0, WHITE",
+        "0, 0, 7, 0, 1, 0, BLACK",
+        "7, 0, 0, 0, 6, 0, BLACK"
     })
     void rejectsRookBlockedAtFirstInterveningSquare(int fromRow, int fromCol, int toRow, int toCol,
                                                     int blockerRow, int blockerCol, Color blockerColor) {
@@ -167,7 +175,9 @@ class RookMovementTest {
     @ParameterizedTest
     @CsvSource({
         "0, 0, 0, 7, 0, 3, WHITE",
-        "0, 7, 0, 0, 0, 4, BLACK"
+        "0, 7, 0, 0, 0, 4, BLACK",
+        "0, 0, 7, 0, 3, 0, WHITE",
+        "7, 0, 0, 0, 4, 0, BLACK"
     })
     void rejectsRookBlockedAtMiddleSquare(int fromRow, int fromCol, int toRow, int toCol,
                                           int blockerRow, int blockerCol, Color blockerColor) {
@@ -177,7 +187,9 @@ class RookMovementTest {
     @ParameterizedTest
     @CsvSource({
         "0, 0, 0, 7, 0, 6, BLACK",
-        "0, 7, 0, 0, 0, 1, WHITE"
+        "0, 7, 0, 0, 0, 1, WHITE",
+        "0, 0, 7, 0, 6, 0, BLACK",
+        "7, 0, 0, 0, 1, 0, WHITE"
     })
     void rejectsRookBlockedAtLastInterveningSquare(int fromRow, int fromCol, int toRow, int toCol,
                                                    int blockerRow, int blockerCol, Color blockerColor) {
@@ -187,7 +199,9 @@ class RookMovementTest {
     @ParameterizedTest
     @CsvSource({
         "0, 0, 0, 7, 0, 2, 0, 5",
-        "0, 7, 0, 0, 0, 5, 0, 2"
+        "0, 7, 0, 0, 0, 5, 0, 2",
+        "0, 0, 7, 0, 2, 0, 5, 0",
+        "7, 0, 0, 0, 5, 0, 2, 0"
     })
     void rejectsRookWithMultipleBlockers(int fromRow, int fromCol, int toRow, int toCol,
                                          int whiteRow, int whiteCol, int blackRow, int blackCol) {
