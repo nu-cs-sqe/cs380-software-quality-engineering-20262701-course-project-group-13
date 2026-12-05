@@ -626,14 +626,14 @@ the destination color check would also reject it.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV248 | (3, 3) → (4, 3) | White king, empty destination | Row +, absolute displacement (1, 0) | `true` | No | `acceptsAdjacentKingMoves` |
-| MV249 | (3, 3) → (2, 3) | Black king, empty destination | Row −, absolute displacement (1, 0) | `true` | No | `acceptsAdjacentKingMoves` |
-| MV250 | (3, 3) → (3, 4) | White king, empty destination | Column +, absolute displacement (0, 1) | `true` | No | `acceptsAdjacentKingMoves` |
-| MV251 | (3, 3) → (3, 2) | Black king, empty destination | Column −, absolute displacement (0, 1) | `true` | No | `acceptsAdjacentKingMoves` |
-| MV252 | (3, 3) → (4, 4) | White king, empty destination | Row +, column + | `true` | No | `acceptsAdjacentKingMoves` |
-| MV253 | (3, 3) → (4, 2) | Black king, empty destination | Row +, column − | `true` | No | `acceptsAdjacentKingMoves` |
-| MV254 | (3, 3) → (2, 4) | White king, empty destination | Row −, column + | `true` | No | `acceptsAdjacentKingMoves` |
-| MV255 | (3, 3) → (2, 2) | Black king, empty destination | Row −, column − | `true` | No | `acceptsAdjacentKingMoves` |
+| MV248 | (3, 3) → (4, 3) | White king, empty destination | Row +, absolute displacement (1, 0) | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV249 | (3, 3) → (2, 3) | Black king, empty destination | Row −, absolute displacement (1, 0) | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV250 | (3, 3) → (3, 4) | White king, empty destination | Column +, absolute displacement (0, 1) | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV251 | (3, 3) → (3, 2) | Black king, empty destination | Column −, absolute displacement (0, 1) | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV252 | (3, 3) → (4, 4) | White king, empty destination | Row +, column + | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV253 | (3, 3) → (4, 2) | Black king, empty destination | Row +, column − | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV254 | (3, 3) → (2, 4) | White king, empty destination | Row −, column + | `true` | Yes | `acceptsAdjacentKingMoves` |
+| MV255 | (3, 3) → (2, 2) | Black king, empty destination | Row −, column − | `true` | Yes | `acceptsAdjacentKingMoves` |
 | MV256 | (3, 3) → (3, 3) | White king occupies the single endpoint square | (0, 0), zero displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
 | MV257 | (3, 3) → (3, 5) | White king, empty destination | (0, 2), just above the horizontal limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
 | MV258 | (3, 3) → (5, 3) | White king, empty destination | (2, 0), just above the vertical limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
