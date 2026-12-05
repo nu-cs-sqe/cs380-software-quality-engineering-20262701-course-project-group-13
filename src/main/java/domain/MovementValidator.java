@@ -19,7 +19,7 @@ public class MovementValidator {
             return false;
         }
 
-        if (source.getType() == PieceType.ROOK && !isHorizontalPathClear(board, fromRow, fromCol, toRow, toCol)) {
+        if (source.getType() == PieceType.ROOK && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
 
@@ -46,15 +46,17 @@ public class MovementValidator {
         return (rowDistance == 0) != (colDistance == 0);
     }
 
-    private boolean isHorizontalPathClear(Board board, int row, int fromCol, int toRow, int toCol) {
-        if (row != toRow) {
-            return true;
-        }
-        int step = Integer.signum(toCol - fromCol);
-        for (int col = fromCol + step; col != toCol; col += step) {
+    private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+        int rowStep = Integer.signum(toRow - fromRow);
+        int colStep = Integer.signum(toCol - fromCol);
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+        while (row != toRow || col != toCol) {
             if (board.getPieceAt(row, col) != null) {
                 return false;
             }
+            row += rowStep;
+            col += colStep;
         }
         return true;
     }
