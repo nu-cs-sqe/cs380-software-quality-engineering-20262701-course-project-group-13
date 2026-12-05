@@ -39,6 +39,7 @@ public class SetupWindow extends JFrame implements SetupView {
     private final JLabel description = new JLabel();
     private final JLabel languageLabel = new JLabel();
     private final JButton start = BoardView.actionButton("");
+    private BoardView boardView;
 
     public SetupWindow() {
         controller = new SetupController(this);
@@ -58,10 +59,30 @@ public class SetupWindow extends JFrame implements SetupView {
 
     @Override
     public void showGame(Board board, Color activeColor, Messages messages) {
+        boolean firstBoard = boardView == null;
         setTitle(messages.text("app.title"));
-        setContentPane(new BoardView(board, activeColor, messages, controller::newGame));
+        boardView = new BoardView(board, activeColor, messages, controller);
+        setContentPane(boardView);
         pack();
-        setLocationRelativeTo(null);
+        if (firstBoard) {
+            setLocationRelativeTo(null);
+        }
+        revalidate();
+        repaint();
+    }
+
+    @Override
+    public void showSelection(int row, int col) {
+        if (boardView != null) {
+            boardView.showSelection(row, col);
+        }
+    }
+
+    @Override
+    public void showInvalidMove(String message) {
+        if (boardView != null) {
+            boardView.showInvalidMove(message);
+        }
     }
 
     private JPanel createWelcome() {

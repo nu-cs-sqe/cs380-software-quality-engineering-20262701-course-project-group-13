@@ -6,9 +6,12 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class SetupController {
+    private static final int NO_SELECTION = -1;
     private final SetupView view;
     private final Game game;
     private Messages messages;
+    private int selectedRow = NO_SELECTION;
+    private int selectedCol = NO_SELECTION;
 
     public SetupController(SetupView view) {
         this.view = Objects.requireNonNull(view, "view");
@@ -21,10 +24,53 @@ public class SetupController {
     }
 
     public void newGame() {
+        requireStartedGame();
+        game.startNewGame();
+        clearSelection();
+        presentGame();
+    }
+
+    public void handleSquareClick(int row, int col) {
+        requireStartedGame();
+        if (game.canSelectPiece(row, col)) {
+            selectKnight(row, col);
+        } else if (selectedRow != NO_SELECTION) {
+            attemptMove(row, col);
+        }
+    }
+
+    private void selectKnight(int row, int col) {
+        if (row == selectedRow && col == selectedCol) {
+            clearSelection();
+        } else {
+            selectedRow = row;
+            selectedCol = col;
+        }
+        view.showSelection(selectedRow, selectedCol);
+    }
+
+    private void attemptMove(int row, int col) {
+        if (game.tryMove(selectedRow, selectedCol, row, col)) {
+            clearSelection();
+            presentGame();
+        } else {
+            view.showInvalidMove(messages.text("move.invalid"));
+        }
+    }
+
+    private void clearSelection() {
+        selectedRow = NO_SELECTION;
+        selectedCol = NO_SELECTION;
+    }
+
+    private void presentGame() {
+        view.showGame(game.getBoard(), game.getActiveColor(), messages);
+        view.showSelection(selectedRow, selectedCol);
+    }
+
+    private void requireStartedGame() {
         if (messages == null) {
             throw new IllegalStateException("Select a language before starting a game");
         }
-        game.startNewGame();
-        view.showGame(game.getBoard(), game.getActiveColor(), messages);
     }
 }

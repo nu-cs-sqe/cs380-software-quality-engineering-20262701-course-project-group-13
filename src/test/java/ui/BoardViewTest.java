@@ -41,7 +41,7 @@ class BoardViewTest {
             AtomicInteger presentations = new AtomicInteger();
             controller.set(new SetupController((board, color, messages) -> {
                 currentBoard.set(board);
-                currentView.set(new BoardView(board, color, messages, () -> controller.get().newGame()));
+                currentView.set(new BoardView(board, color, messages, controller.get()));
                 presentations.incrementAndGet();
             }));
             controller.get().startGame(Locale.forLanguageTag(language));
@@ -57,11 +57,11 @@ class BoardViewTest {
         });
     }
 
-    private static void assertBoard(BoardView view, String turn, String button, String rook) {
+    static void assertBoard(BoardView view, String turn, String button, String rook) {
         int icons = 0;
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
-                JLabel square = find(view, "square." + row + "." + col, JLabel.class);
+                JButton square = find(view, "square." + row + "." + col, JButton.class);
                 assertNotNull(square);
                 assertNotNull(square.getAccessibleContext().getAccessibleName());
                 if (row >= 2 && row <= 5) {
@@ -75,10 +75,10 @@ class BoardViewTest {
         assertEquals(32, icons);
         assertEquals(turn, find(view, "turnLabel", JLabel.class).getText());
         assertEquals(button, find(view, "newGameButton", JButton.class).getText());
-        assertEquals(rook, find(view, "square.0.0", JLabel.class).getToolTipText());
+        assertEquals(rook, find(view, "square.0.0", JButton.class).getToolTipText());
     }
 
-    private static <T extends Component> T find(Container parent, String name, Class<T> type) {
+    static <T extends Component> T find(Container parent, String name, Class<T> type) {
         for (Component component : parent.getComponents()) {
             if (name.equals(component.getName())) {
                 return type.cast(component);
@@ -93,7 +93,7 @@ class BoardViewTest {
         return null;
     }
 
-    private static void writePreview(BoardView view, String language) {
+    static void writePreview(BoardView view, String language) {
         Dimension size = view.getPreferredSize();
         view.setSize(size);
         layout(view);
