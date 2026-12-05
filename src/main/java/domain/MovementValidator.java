@@ -15,7 +15,7 @@ public class MovementValidator {
 
         PieceType type = source.getType();
         if (type == PieceType.PAWN) {
-            return isValidPawnMove(source, fromRow, fromCol, toRow, toCol);
+            return isValidPawnMove(board, source, fromRow, fromCol, toRow, toCol);
         }
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
@@ -32,9 +32,9 @@ public class MovementValidator {
         return destination == null || destination.getColor() != source.getColor();
     }
 
-    private boolean isValidPawnMove(Piece pawn, int fromRow, int fromCol, int toRow, int toCol) {
+    private boolean isValidPawnMove(Board board, Piece pawn, int fromRow, int fromCol, int toRow, int toCol) {
         int forward = pawn.getColor() == Color.WHITE ? -1 : 1;
-        return toRow - fromRow == forward && toCol == fromCol;
+        return toRow - fromRow == forward && toCol == fromCol && board.getPieceAt(toRow, toCol) == null;
     }
 
     private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {

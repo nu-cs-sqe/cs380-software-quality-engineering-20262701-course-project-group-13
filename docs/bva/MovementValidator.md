@@ -652,16 +652,16 @@ Unlike the other pieces, a pawn cannot move onto an occupied square straight ahe
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV264 | White | (6, 3) → (5, 3) | White pawn at the destination | Friendly piece straight ahead, from the starting row | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV265 | White | (6, 3) → (5, 3) | Black pawn at the destination | Opposing piece straight ahead, from the starting row. Pawns cannot capture forward | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV266 | Black | (1, 3) → (2, 3) | Black pawn at the destination | Friendly piece straight ahead, from the starting row | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV267 | Black | (1, 3) → (2, 3) | White pawn at the destination | Opposing piece straight ahead, from the starting row. Pawns cannot capture forward | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV268 | White | (4, 3) → (3, 3) | White pawn at the destination | Friendly piece straight ahead, from a nonstarting row | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV269 | White | (4, 3) → (3, 3) | Black pawn at the destination | Opposing piece straight ahead, from a nonstarting row. Pawns cannot capture forward | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV270 | Black | (4, 3) → (5, 3) | Black pawn at the destination | Friendly piece straight ahead, from a nonstarting row | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV271 | Black | (4, 3) → (5, 3) | White pawn at the destination | Opposing piece straight ahead, from a nonstarting row. Pawns cannot capture forward | Partition | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV272 | White | (4, 3) → (3, 3) | Black king at the destination | Opposing king straight ahead is not capturable by a pawn | Interaction | `false` | No | `rejectsPawnForwardOntoPiece` |
-| MV273 | Black | (4, 3) → (5, 3) | White rook at the destination | Opposing rook straight ahead is not capturable by a pawn | Interaction | `false` | No | `rejectsPawnForwardOntoPiece` |
+| MV264 | White | (6, 3) → (5, 3) | White pawn at the destination | Friendly piece straight ahead, from the starting row | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV265 | White | (6, 3) → (5, 3) | Black pawn at the destination | Opposing piece straight ahead, from the starting row. Pawns cannot capture forward | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV266 | Black | (1, 3) → (2, 3) | Black pawn at the destination | Friendly piece straight ahead, from the starting row | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV267 | Black | (1, 3) → (2, 3) | White pawn at the destination | Opposing piece straight ahead, from the starting row. Pawns cannot capture forward | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV268 | White | (4, 3) → (3, 3) | White pawn at the destination | Friendly piece straight ahead, from a nonstarting row | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV269 | White | (4, 3) → (3, 3) | Black pawn at the destination | Opposing piece straight ahead, from a nonstarting row. Pawns cannot capture forward | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV270 | Black | (4, 3) → (5, 3) | Black pawn at the destination | Friendly piece straight ahead, from a nonstarting row | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV271 | Black | (4, 3) → (5, 3) | White pawn at the destination | Opposing piece straight ahead, from a nonstarting row. Pawns cannot capture forward | Partition | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV272 | White | (4, 3) → (3, 3) | Black king at the destination | Opposing king straight ahead is not capturable by a pawn | Interaction | `false` | Yes | `rejectsPawnForwardOntoPiece` |
+| MV273 | Black | (4, 3) → (5, 3) | White rook at the destination | Opposing rook straight ahead is not capturable by a pawn | Interaction | `false` | Yes | `rejectsPawnForwardOntoPiece` |
 
 ### Pawn: two-square advance and starting row
 
