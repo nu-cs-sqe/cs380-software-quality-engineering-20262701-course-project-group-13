@@ -742,24 +742,24 @@ MV01–MV08 already cover the shared coordinate check before piece lookup. These
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV326 | White | (4, 0) → (3, 0) | Pawn only, otherwise empty | Forward move on column 0 | Boundary | `true` | No | `acceptsPawnForwardMovesOnEdgeColumns` |
-| MV327 | White | (4, 7) → (3, 7) | Pawn only, otherwise empty | Forward move on column 7 | Boundary | `true` | No | `acceptsPawnForwardMovesOnEdgeColumns` |
-| MV328 | Black | (4, 0) → (5, 0) | Pawn only, otherwise empty | Forward move on column 0 | Boundary | `true` | No | `acceptsPawnForwardMovesOnEdgeColumns` |
-| MV329 | Black | (4, 7) → (5, 7) | Pawn only, otherwise empty | Forward move on column 7 | Boundary | `true` | No | `acceptsPawnForwardMovesOnEdgeColumns` |
-| MV330 | White | (6, 0) → (4, 0) | Pawn only, otherwise empty | Double advance on column 0 | Boundary | `true` | No | `acceptsPawnDoubleAdvanceOnEdgeColumns` |
-| MV331 | Black | (1, 7) → (3, 7) | Pawn only, otherwise empty | Double advance on column 7 | Boundary | `true` | No | `acceptsPawnDoubleAdvanceOnEdgeColumns` |
-| MV332 | White | (4, 0) → (3, 1) | Black pawn at the destination | Inward capture from column 0 | Boundary | `true` | No | `acceptsPawnInwardEdgeCaptures` |
-| MV333 | White | (4, 7) → (3, 6) | Black pawn at the destination | Inward capture from column 7 | Boundary | `true` | No | `acceptsPawnInwardEdgeCaptures` |
-| MV334 | Black | (4, 0) → (5, 1) | White pawn at the destination | Inward capture from column 0 | Boundary | `true` | No | `acceptsPawnInwardEdgeCaptures` |
-| MV335 | Black | (4, 7) → (5, 6) | White pawn at the destination | Inward capture from column 7 | Boundary | `true` | No | `acceptsPawnInwardEdgeCaptures` |
-| MV336 | White | (4, 0) → (3, -1) | Pawn only, otherwise empty | Outward capture attempt from column 0, destination column -1 | Boundary | `false` | No | `rejectsPawnOutwardEdgeCaptures` |
-| MV337 | White | (4, 7) → (3, 8) | Pawn only, otherwise empty | Outward capture attempt from column 7, destination column 8 | Boundary | `false` | No | `rejectsPawnOutwardEdgeCaptures` |
-| MV338 | Black | (4, 0) → (5, -1) | Pawn only, otherwise empty | Outward capture attempt from column 0, destination column -1 | Boundary | `false` | No | `rejectsPawnOutwardEdgeCaptures` |
-| MV339 | Black | (4, 7) → (5, 8) | Pawn only, otherwise empty | Outward capture attempt from column 7, destination column 8 | Boundary | `false` | No | `rejectsPawnOutwardEdgeCaptures` |
-| MV340 | White | (8, 3) → (7, 3) | No piece at any in-range square | Source row 8, one forward for white. The source is outside the board | Boundary | `false` | No | `rejectsPawnOutOfBoundsSource` |
-| MV341 | Black | (-1, 3) → (0, 3) | No piece at any in-range square | Source row -1, one forward for black. The source is outside the board | Boundary | `false` | No | `rejectsPawnOutOfBoundsSource` |
-| MV342 | White | (3, -1) → (2, 0) | No piece at any in-range square | Source column -1, forward-right for white. The source is outside the board | Boundary | `false` | No | `rejectsPawnOutOfBoundsSource` |
-| MV343 | Black | (3, 8) → (4, 7) | No piece at any in-range square | Source column 8, forward-left for black. The source is outside the board | Boundary | `false` | No | `rejectsPawnOutOfBoundsSource` |
+| MV326 | White | (4, 0) → (3, 0) | Pawn only, otherwise empty | Forward move on column 0 | Boundary | `true` | Yes | `acceptsPawnForwardMovesOnEdgeColumns` |
+| MV327 | White | (4, 7) → (3, 7) | Pawn only, otherwise empty | Forward move on column 7 | Boundary | `true` | Yes | `acceptsPawnForwardMovesOnEdgeColumns` |
+| MV328 | Black | (4, 0) → (5, 0) | Pawn only, otherwise empty | Forward move on column 0 | Boundary | `true` | Yes | `acceptsPawnForwardMovesOnEdgeColumns` |
+| MV329 | Black | (4, 7) → (5, 7) | Pawn only, otherwise empty | Forward move on column 7 | Boundary | `true` | Yes | `acceptsPawnForwardMovesOnEdgeColumns` |
+| MV330 | White | (6, 0) → (4, 0) | Pawn only, otherwise empty | Double advance on column 0 | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceOnEdgeColumns` |
+| MV331 | Black | (1, 7) → (3, 7) | Pawn only, otherwise empty | Double advance on column 7 | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceOnEdgeColumns` |
+| MV332 | White | (4, 0) → (3, 1) | Black pawn at the destination | Inward capture from column 0 | Boundary | `true` | Yes | `acceptsPawnInwardEdgeCaptures` |
+| MV333 | White | (4, 7) → (3, 6) | Black pawn at the destination | Inward capture from column 7 | Boundary | `true` | Yes | `acceptsPawnInwardEdgeCaptures` |
+| MV334 | Black | (4, 0) → (5, 1) | White pawn at the destination | Inward capture from column 0 | Boundary | `true` | Yes | `acceptsPawnInwardEdgeCaptures` |
+| MV335 | Black | (4, 7) → (5, 6) | White pawn at the destination | Inward capture from column 7 | Boundary | `true` | Yes | `acceptsPawnInwardEdgeCaptures` |
+| MV336 | White | (4, 0) → (3, -1) | Pawn only, otherwise empty | Outward capture attempt from column 0, destination column -1 | Boundary | `false` | Yes | `rejectsPawnOutwardEdgeCaptures` |
+| MV337 | White | (4, 7) → (3, 8) | Pawn only, otherwise empty | Outward capture attempt from column 7, destination column 8 | Boundary | `false` | Yes | `rejectsPawnOutwardEdgeCaptures` |
+| MV338 | Black | (4, 0) → (5, -1) | Pawn only, otherwise empty | Outward capture attempt from column 0, destination column -1 | Boundary | `false` | Yes | `rejectsPawnOutwardEdgeCaptures` |
+| MV339 | Black | (4, 7) → (5, 8) | Pawn only, otherwise empty | Outward capture attempt from column 7, destination column 8 | Boundary | `false` | Yes | `rejectsPawnOutwardEdgeCaptures` |
+| MV340 | White | (8, 3) → (7, 3) | No piece at any in-range square | Source row 8, one forward for white. The source is outside the board | Boundary | `false` | Yes | `rejectsPawnOutOfBoundsSource` |
+| MV341 | Black | (-1, 3) → (0, 3) | No piece at any in-range square | Source row -1, one forward for black. The source is outside the board | Boundary | `false` | Yes | `rejectsPawnOutOfBoundsSource` |
+| MV342 | White | (3, -1) → (2, 0) | No piece at any in-range square | Source column -1, forward-right for white. The source is outside the board | Boundary | `false` | Yes | `rejectsPawnOutOfBoundsSource` |
+| MV343 | Black | (3, 8) → (4, 7) | No piece at any in-range square | Source column 8, forward-left for black. The source is outside the board | Boundary | `false` | Yes | `rejectsPawnOutOfBoundsSource` |
 
 ### Pawn: promotion rank
 
@@ -767,22 +767,22 @@ Validation only reports whether the move is geometrically valid. Nothing is prom
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV344 | White | (1, 3) → (0, 3) | Pawn only, otherwise empty | Forward onto row 0, no promotion executed | Boundary | `true` | No | `acceptsPawnMovesOntoPromotionRank` |
-| MV345 | Black | (6, 3) → (7, 3) | Pawn only, otherwise empty | Forward onto row 7, no promotion executed | Boundary | `true` | No | `acceptsPawnMovesOntoPromotionRank` |
-| MV346 | White | (1, 3) → (0, 4) | Black pawn at the destination | Capture onto the final rank | Boundary | `true` | No | `acceptsPawnCapturesOntoPromotionRank` |
-| MV347 | White | (1, 3) → (0, 2) | Black pawn at the destination | Capture onto the final rank | Boundary | `true` | No | `acceptsPawnCapturesOntoPromotionRank` |
-| MV348 | Black | (6, 3) → (7, 2) | White pawn at the destination | Capture onto the final rank | Boundary | `true` | No | `acceptsPawnCapturesOntoPromotionRank` |
-| MV349 | Black | (6, 3) → (7, 4) | White pawn at the destination | Capture onto the final rank | Boundary | `true` | No | `acceptsPawnCapturesOntoPromotionRank` |
-| MV350 | White | (1, 3) → (0, 3) | Black pawn at the destination | Opposing piece on the final rank, straight ahead | Partition | `false` | No | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
-| MV351 | White | (1, 3) → (0, 3) | White pawn at the destination | Friendly piece on the final rank, straight ahead | Partition | `false` | No | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
-| MV352 | Black | (6, 3) → (7, 3) | White pawn at the destination | Opposing piece on the final rank, straight ahead | Partition | `false` | No | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
-| MV353 | Black | (6, 3) → (7, 3) | Black pawn at the destination | Friendly piece on the final rank, straight ahead | Partition | `false` | No | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
-| MV354 | White | (1, 3) → (0, 4) | Destination empty | Empty diagonal on the final rank | Partition | `false` | No | `rejectsPawnEmptyDiagonalOntoPromotionRank` |
-| MV355 | Black | (6, 3) → (7, 2) | Destination empty | Empty diagonal on the final rank | Partition | `false` | No | `rejectsPawnEmptyDiagonalOntoPromotionRank` |
-| MV356 | White | (0, 3) → (-1, 3) | Pawn only, otherwise empty | Pawn on its final rank moving forward off the board | Boundary | `false` | No | `rejectsPawnMovesBeyondFinalRank` |
-| MV357 | Black | (7, 3) → (8, 3) | Pawn only, otherwise empty | Pawn on its final rank moving forward off the board | Boundary | `false` | No | `rejectsPawnMovesBeyondFinalRank` |
-| MV358 | White | (1, 3) → (-1, 3) | Pawn only, otherwise empty | Two squares forward off the board from row 1 | Boundary | `false` | No | `rejectsPawnMovesBeyondFinalRank` |
-| MV359 | Black | (6, 3) → (8, 3) | Pawn only, otherwise empty | Two squares forward off the board from row 6 | Boundary | `false` | No | `rejectsPawnMovesBeyondFinalRank` |
+| MV344 | White | (1, 3) → (0, 3) | Pawn only, otherwise empty | Forward onto row 0, no promotion executed | Boundary | `true` | Yes | `acceptsPawnMovesOntoPromotionRank` |
+| MV345 | Black | (6, 3) → (7, 3) | Pawn only, otherwise empty | Forward onto row 7, no promotion executed | Boundary | `true` | Yes | `acceptsPawnMovesOntoPromotionRank` |
+| MV346 | White | (1, 3) → (0, 4) | Black pawn at the destination | Capture onto the final rank | Boundary | `true` | Yes | `acceptsPawnCapturesOntoPromotionRank` |
+| MV347 | White | (1, 3) → (0, 2) | Black pawn at the destination | Capture onto the final rank | Boundary | `true` | Yes | `acceptsPawnCapturesOntoPromotionRank` |
+| MV348 | Black | (6, 3) → (7, 2) | White pawn at the destination | Capture onto the final rank | Boundary | `true` | Yes | `acceptsPawnCapturesOntoPromotionRank` |
+| MV349 | Black | (6, 3) → (7, 4) | White pawn at the destination | Capture onto the final rank | Boundary | `true` | Yes | `acceptsPawnCapturesOntoPromotionRank` |
+| MV350 | White | (1, 3) → (0, 3) | Black pawn at the destination | Opposing piece on the final rank, straight ahead | Partition | `false` | Yes | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
+| MV351 | White | (1, 3) → (0, 3) | White pawn at the destination | Friendly piece on the final rank, straight ahead | Partition | `false` | Yes | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
+| MV352 | Black | (6, 3) → (7, 3) | White pawn at the destination | Opposing piece on the final rank, straight ahead | Partition | `false` | Yes | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
+| MV353 | Black | (6, 3) → (7, 3) | Black pawn at the destination | Friendly piece on the final rank, straight ahead | Partition | `false` | Yes | `rejectsPawnForwardOntoOccupiedPromotionSquare` |
+| MV354 | White | (1, 3) → (0, 4) | Destination empty | Empty diagonal on the final rank | Partition | `false` | Yes | `rejectsPawnEmptyDiagonalOntoPromotionRank` |
+| MV355 | Black | (6, 3) → (7, 2) | Destination empty | Empty diagonal on the final rank | Partition | `false` | Yes | `rejectsPawnEmptyDiagonalOntoPromotionRank` |
+| MV356 | White | (0, 3) → (-1, 3) | Pawn only, otherwise empty | Pawn on its final rank moving forward off the board | Boundary | `false` | Yes | `rejectsPawnMovesBeyondFinalRank` |
+| MV357 | Black | (7, 3) → (8, 3) | Pawn only, otherwise empty | Pawn on its final rank moving forward off the board | Boundary | `false` | Yes | `rejectsPawnMovesBeyondFinalRank` |
+| MV358 | White | (1, 3) → (-1, 3) | Pawn only, otherwise empty | Two squares forward off the board from row 1 | Boundary | `false` | Yes | `rejectsPawnMovesBeyondFinalRank` |
+| MV359 | Black | (6, 3) → (8, 3) | Pawn only, otherwise empty | Two squares forward off the board from row 6 | Boundary | `false` | Yes | `rejectsPawnMovesBeyondFinalRank` |
 
 ### Pawn: real board and board preservation
 

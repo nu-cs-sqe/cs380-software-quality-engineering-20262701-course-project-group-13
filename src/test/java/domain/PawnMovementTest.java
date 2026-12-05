@@ -247,6 +247,134 @@ class PawnMovementTest {
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 4, 0, 3, 0",
+        "WHITE, 4, 7, 3, 7",
+        "BLACK, 4, 0, 5, 0",
+        "BLACK, 4, 7, 5, 7"
+    })
+    void acceptsPawnForwardMovesOnEdgeColumns(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 6, 0, 4, 0",
+        "BLACK, 1, 7, 3, 7"
+    })
+    void acceptsPawnDoubleAdvanceOnEdgeColumns(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 4, 0, 3, 1",
+        "WHITE, BLACK, 4, 7, 3, 6",
+        "BLACK, WHITE, 4, 0, 5, 1",
+        "BLACK, WHITE, 4, 7, 5, 6"
+    })
+    void acceptsPawnInwardEdgeCaptures(Color pawnColor, Color targetColor,
+                                       int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, fromRow, fromCol);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 4, 0, 3, -1",
+        "WHITE, 4, 7, 3, 8",
+        "BLACK, 4, 0, 5, -1",
+        "BLACK, 4, 7, 5, 8"
+    })
+    void rejectsPawnOutwardEdgeCaptures(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "8, 3, 7, 3",
+        "-1, 3, 0, 3",
+        "3, -1, 2, 0",
+        "3, 8, 4, 7"
+    })
+    void rejectsPawnOutOfBoundsSource(int fromRow, int fromCol, int toRow, int toCol) {
+        assertFalse(validator.isValidMovement(new BoardStub(), fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 1, 3, 0, 3",
+        "BLACK, 6, 3, 7, 3"
+    })
+    void acceptsPawnMovesOntoPromotionRank(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 1, 3, 0, 4",
+        "WHITE, BLACK, 1, 3, 0, 2",
+        "BLACK, WHITE, 6, 3, 7, 2",
+        "BLACK, WHITE, 6, 3, 7, 4"
+    })
+    void acceptsPawnCapturesOntoPromotionRank(Color pawnColor, Color targetColor,
+                                              int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, fromRow, fromCol);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, BLACK, 1, 3, 0, 3",
+        "WHITE, WHITE, 1, 3, 0, 3",
+        "BLACK, WHITE, 6, 3, 7, 3",
+        "BLACK, BLACK, 6, 3, 7, 3"
+    })
+    void rejectsPawnForwardOntoOccupiedPromotionSquare(Color pawnColor, Color targetColor,
+                                                       int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(pawnColor, fromRow, fromCol);
+        board.place(toRow, toCol, new Piece(PieceType.PAWN, targetColor));
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 1, 3, 0, 4",
+        "BLACK, 6, 3, 7, 2"
+    })
+    void rejectsPawnEmptyDiagonalOntoPromotionRank(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 0, 3, -1, 3",
+        "BLACK, 7, 3, 8, 3",
+        "WHITE, 1, 3, -1, 3",
+        "BLACK, 6, 3, 8, 3"
+    })
+    void rejectsPawnMovesBeyondFinalRank(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = boardWithPawn(color, fromRow, fromCol);
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+    }
+
     private BoardStub boardWithPawn(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.PAWN, color));
