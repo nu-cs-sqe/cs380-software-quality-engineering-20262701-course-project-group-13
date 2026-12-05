@@ -669,8 +669,8 @@ Rows 5 and 7 for white and rows 0 and 2 for black are the starting-row boundarie
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV274 | White | (6, 3) → (4, 3) | Pawn only, otherwise empty | Starting row 6, two squares forward, clear path | Boundary | `true` | No | `acceptsPawnDoubleAdvanceFromStartingRow` |
-| MV275 | Black | (1, 3) → (3, 3) | Pawn only, otherwise empty | Starting row 1, two squares forward, clear path | Boundary | `true` | No | `acceptsPawnDoubleAdvanceFromStartingRow` |
+| MV274 | White | (6, 3) → (4, 3) | Pawn only, otherwise empty | Starting row 6, two squares forward, clear path | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceFromStartingRow` |
+| MV275 | Black | (1, 3) → (3, 3) | Pawn only, otherwise empty | Starting row 1, two squares forward, clear path | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceFromStartingRow` |
 | MV276 | White | (5, 3) → (3, 3) | Pawn only, otherwise empty, clear path | Row 5, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
 | MV277 | White | (7, 3) → (5, 3) | Pawn only, otherwise empty, clear path | Row 7, the nonstarting row after the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
 | MV278 | Black | (0, 3) → (2, 3) | Pawn only, otherwise empty, clear path | Row 0, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
