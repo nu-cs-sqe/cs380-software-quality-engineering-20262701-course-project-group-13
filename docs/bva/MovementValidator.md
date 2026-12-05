@@ -634,16 +634,16 @@ the destination color check would also reject it.
 | MV253 | (3, 3) → (4, 2) | Black king, empty destination | Row +, column − | `true` | No | `acceptsAdjacentKingMoves` |
 | MV254 | (3, 3) → (2, 4) | White king, empty destination | Row −, column + | `true` | No | `acceptsAdjacentKingMoves` |
 | MV255 | (3, 3) → (2, 2) | Black king, empty destination | Row −, column − | `true` | No | `acceptsAdjacentKingMoves` |
-| MV256 | (3, 3) → (3, 3) | White king occupies the single endpoint square | (0, 0), zero displacement | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV257 | (3, 3) → (3, 5) | White king, empty destination | (0, 2), just above the horizontal limit | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV258 | (3, 3) → (5, 3) | White king, empty destination | (2, 0), just above the vertical limit | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV259 | (3, 3) → (5, 5) | White king, empty destination | (2, 2), just above the diagonal limit | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV260 | (3, 3) → (4, 5) | White king, empty destination | (1, 2), knight-shaped, column outside limit | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV261 | (3, 3) → (5, 4) | White king, empty destination | (2, 1), knight-shaped, row outside limit | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV262 | (3, 3) → (3, 6) | White king, empty destination | (0, 3), longer horizontal displacement | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV263 | (3, 3) → (6, 3) | White king, empty destination | (3, 0), longer vertical displacement | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV264 | (3, 3) → (6, 6) | White king, empty destination | (3, 3), longer diagonal displacement | `false` | No | `rejectsInvalidKingDisplacement` |
-| MV265 | (3, 3) → (5, 6) | White king, empty destination | (2, 3), unequal long displacement | `false` | No | `rejectsInvalidKingDisplacement` |
+| MV256 | (3, 3) → (3, 3) | White king occupies the single endpoint square | (0, 0), zero displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV257 | (3, 3) → (3, 5) | White king, empty destination | (0, 2), just above the horizontal limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV258 | (3, 3) → (5, 3) | White king, empty destination | (2, 0), just above the vertical limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV259 | (3, 3) → (5, 5) | White king, empty destination | (2, 2), just above the diagonal limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV260 | (3, 3) → (4, 5) | White king, empty destination | (1, 2), knight-shaped, column outside limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV261 | (3, 3) → (5, 4) | White king, empty destination | (2, 1), knight-shaped, row outside limit | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV262 | (3, 3) → (3, 6) | White king, empty destination | (0, 3), longer horizontal displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV263 | (3, 3) → (6, 3) | White king, empty destination | (3, 0), longer vertical displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV264 | (3, 3) → (6, 6) | White king, empty destination | (3, 3), longer diagonal displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
+| MV265 | (3, 3) → (5, 6) | White king, empty destination | (2, 3), unequal long displacement | `false` | Yes | `rejectsInvalidKingDisplacement` |
 
 ### King endpoints and shared guards
 
