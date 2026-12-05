@@ -19,7 +19,7 @@ supply a board. Null-board behavior is unspecified.
   displacement check cannot mask a coordinate rejection.
 - The valid absolute displacement pairs are `(2, 1)` and `(1, 2)`.
   Test all four sign combinations for each pair. The invalid cases include
-  `(0, 0)`, both straight axes, the adjacent diagonal `(1, 1)`, the wider
+  `(0, 0)`, one- and two-square moves along either straight axis, the adjacent diagonal `(1, 1)`, the wider
   diagonal `(2, 2)`, and an adjacent value beyond the valid long leg, `3`,
   on either axis. Use an interior source to separate these cases from bounds.
 - An occupied source partitions into knight and unsupported piece type.
@@ -84,6 +84,8 @@ minus source.
 | MV29 | `(5, 5)` | `(2, 2)`, wider diagonal | `false` | No | `rejectsInvalidDisplacement` |
 | MV30 | `(6, 4)` | `(3, 1)`, row displacement too large | `false` | No | `rejectsInvalidDisplacement` |
 | MV31 | `(4, 6)` | `(1, 3)`, column displacement too large | `false` | No | `rejectsInvalidDisplacement` |
+| MV38 | `(4, 3)` | `(1, 0)`, one square along a column | `false` | No | `rejectsInvalidDisplacement` |
+| MV39 | `(3, 4)` | `(0, 1)`, one square along a row | `false` | No | `rejectsInvalidDisplacement` |
 
 ### Occupancy, piece type, and board preservation
 
@@ -95,6 +97,8 @@ minus source.
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | No | `acceptsJumpWithoutChangingBoard` |
 | MV36 | `(3, 3) → (5, 4)` | Source is a white pawn, rook, bishop, queen, or king, tested once per type | `false` for each type | No | `rejectsUnsupportedPieceTypes` |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | No | `rejectsFriendlyMoveWithoutChangingBoard` |
+| MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | No | `acceptsOpposingDestination` |
+| MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | No | `acceptsBlackKnightOnEmptyDestination` |
 
 MV17–MV24 also cover an empty destination. MV35 uses an occupied intervening
 rank on the normal starting board to verify that validation allows the jump.
