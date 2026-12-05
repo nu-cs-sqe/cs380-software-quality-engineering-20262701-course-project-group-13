@@ -2,6 +2,8 @@ package domain;
 
 public class MovementValidator {
     private static final int BOARD_SIZE = 8;
+    private static final int WHITE_PAWN_START_ROW = 6;
+    private static final int BLACK_PAWN_START_ROW = 1;
 
     public boolean isValidMovement(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         if (!isInBounds(fromRow, fromCol) || !isInBounds(toRow, toCol)) {
@@ -33,12 +35,14 @@ public class MovementValidator {
     }
 
     private boolean isValidPawnMove(Board board, Piece pawn, int fromRow, int fromCol, int toRow, int toCol) {
-        int forward = pawn.getColor() == Color.WHITE ? -1 : 1;
+        boolean white = pawn.getColor() == Color.WHITE;
+        int forward = white ? -1 : 1;
+        int startRow = white ? WHITE_PAWN_START_ROW : BLACK_PAWN_START_ROW;
         int rowChange = toRow - fromRow;
         if (toCol != fromCol || board.getPieceAt(toRow, toCol) != null) {
             return false;
         }
-        return rowChange == forward || rowChange == 2 * forward;
+        return rowChange == forward || (rowChange == 2 * forward && fromRow == startRow);
     }
 
     private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {

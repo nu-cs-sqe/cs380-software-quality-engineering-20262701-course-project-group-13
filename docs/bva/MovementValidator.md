@@ -671,12 +671,12 @@ Rows 5 and 7 for white and rows 0 and 2 for black are the starting-row boundarie
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MV274 | White | (6, 3) → (4, 3) | Pawn only, otherwise empty | Starting row 6, two squares forward, clear path | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceFromStartingRow` |
 | MV275 | Black | (1, 3) → (3, 3) | Pawn only, otherwise empty | Starting row 1, two squares forward, clear path | Boundary | `true` | Yes | `acceptsPawnDoubleAdvanceFromStartingRow` |
-| MV276 | White | (5, 3) → (3, 3) | Pawn only, otherwise empty, clear path | Row 5, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
-| MV277 | White | (7, 3) → (5, 3) | Pawn only, otherwise empty, clear path | Row 7, the nonstarting row after the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
-| MV278 | Black | (0, 3) → (2, 3) | Pawn only, otherwise empty, clear path | Row 0, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
-| MV279 | Black | (2, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Row 2, the nonstarting row after the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
-| MV280 | White | (1, 3) → (3, 3) | Pawn only, otherwise empty, clear path | White pawn on black's starting row moving backward two squares | Interaction | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
-| MV281 | Black | (6, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Black pawn on white's starting row moving backward two squares | Interaction | `false` | No | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV276 | White | (5, 3) → (3, 3) | Pawn only, otherwise empty, clear path | Row 5, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV277 | White | (7, 3) → (5, 3) | Pawn only, otherwise empty, clear path | Row 7, the nonstarting row after the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV278 | Black | (0, 3) → (2, 3) | Pawn only, otherwise empty, clear path | Row 0, the nonstarting row before the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV279 | Black | (2, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Row 2, the nonstarting row after the starting row. Synthetic fixture if not reachable in play | Boundary | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV280 | White | (1, 3) → (3, 3) | Pawn only, otherwise empty, clear path | White pawn on black's starting row moving backward two squares | Interaction | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
+| MV281 | Black | (6, 3) → (4, 3) | Pawn only, otherwise empty, clear path | Black pawn on white's starting row moving backward two squares | Interaction | `false` | Yes | `rejectsPawnDoubleAdvanceOutsideStartingRow` |
 
 ### Pawn: two-square advance occupancy
 
