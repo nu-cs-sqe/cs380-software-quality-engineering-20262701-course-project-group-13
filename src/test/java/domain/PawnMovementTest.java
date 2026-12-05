@@ -126,6 +126,35 @@ class PawnMovementTest {
         assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
     }
 
+    @ParameterizedTest
+    @CsvSource(nullValues = "NONE", value = {
+        "WHITE, 6, 4, WHITE, NONE",
+        "WHITE, 6, 4, BLACK, NONE",
+        "WHITE, 6, 4, NONE, WHITE",
+        "WHITE, 6, 4, NONE, BLACK",
+        "WHITE, 6, 4, WHITE, WHITE",
+        "WHITE, 6, 4, WHITE, BLACK",
+        "WHITE, 6, 4, BLACK, WHITE",
+        "WHITE, 6, 4, BLACK, BLACK",
+        "BLACK, 1, 3, BLACK, NONE",
+        "BLACK, 1, 3, WHITE, NONE",
+        "BLACK, 1, 3, NONE, BLACK",
+        "BLACK, 1, 3, NONE, WHITE",
+        "BLACK, 1, 3, BLACK, BLACK"
+    })
+    void rejectsBlockedPawnDoubleAdvance(Color pawnColor, int fromRow, int toRow,
+                                         Color intermediateColor, Color destinationColor) {
+        BoardStub board = boardWithPawn(pawnColor, fromRow, 3);
+        if (intermediateColor != null) {
+            board.place((fromRow + toRow) / 2, 3, new Piece(PieceType.PAWN, intermediateColor));
+        }
+        if (destinationColor != null) {
+            board.place(toRow, 3, new Piece(PieceType.PAWN, destinationColor));
+        }
+
+        assertFalse(validator.isValidMovement(board, fromRow, 3, toRow, 3));
+    }
+
     private BoardStub boardWithPawn(Color color, int row, int col) {
         BoardStub board = new BoardStub();
         board.place(row, col, new Piece(PieceType.PAWN, color));
