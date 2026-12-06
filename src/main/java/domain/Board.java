@@ -28,17 +28,28 @@ public class Board {
     }
 
     Board afterMove(int fromRow, int fromCol, int toRow, int toCol) {
+        return afterMove(fromRow, fromCol, toRow, toCol, false);
+    }
+
+    Board afterMove(int fromRow, int fromCol, int toRow, int toCol, boolean enPassant) {
         Board preview = new Board();
         for (int row = 0; row < BOARD_SIZE; row++) {
             System.arraycopy(squares[row], 0, preview.squares[row], 0, BOARD_SIZE);
         }
-        preview.movePiece(fromRow, fromCol, toRow, toCol);
+        preview.movePiece(fromRow, fromCol, toRow, toCol, enPassant);
         return preview;
     }
 
     void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        movePiece(fromRow, fromCol, toRow, toCol, false);
+    }
+
+    void movePiece(int fromRow, int fromCol, int toRow, int toCol, boolean enPassant) {
         squares[toRow][toCol] = squares[fromRow][fromCol];
         squares[fromRow][fromCol] = null;
+        if (enPassant) {
+            squares[fromRow][toCol] = null;
+        }
     }
 
     void promotePawn(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {

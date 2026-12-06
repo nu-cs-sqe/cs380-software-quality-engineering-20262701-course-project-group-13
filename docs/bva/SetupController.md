@@ -97,4 +97,4 @@ clearing check. Reset and a successful defense refresh the displayed turn.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| C26 | `handleSquareClick` | Following an opposing double advance, click a neighboring pawn and its empty diagonal destination on the English or Spanish board | Both old squares clear, the capturing pawn appears at its destination, selection clears, and the localized turn passes to the opponent | No | `KnightTurnViewTest.capturesEnPassantThroughSquareButtons` |
+| C26 | `handleSquareClick` | Following an opposing double advance, click a neighboring pawn and its empty diagonal destination on the English or Spanish board | Both old squares clear, the capturing pawn appears at its destination, selection clears, and the localized turn passes to the opponent | Yes | `KnightTurnViewTest.capturesEnPassantThroughSquareButtons` |
