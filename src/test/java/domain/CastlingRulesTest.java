@@ -45,7 +45,9 @@ class CastlingRulesTest {
         "7, 4, -1, 6",
         "7, 4, 8, 6",
         "7, 4, 7, -1",
-        "7, 4, 7, 8"
+        "7, 4, 7, 8",
+        "-1, 4, -1, 6",
+        "8, 4, 8, 6"
     })
     void rejectsOutOfBoundsCoordinates(int fromRow, int fromCol, int toRow, int toCol) {
         BoardStub board = whiteKingWithBothRooks();
@@ -272,6 +274,20 @@ class CastlingRulesTest {
         }
 
         return copy;
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "BLACK, 7",
+        "WHITE, 0"
+    })
+    void rejectsKingOnTheOtherColorsHomeRow(Color kingColor, int row) {
+        BoardStub board = boardWithKingAndRook(kingColor, 7);
+        Piece king = board.getPieceAt(homeRow(kingColor), 4);
+        board.place(homeRow(kingColor), 4, null);
+        board.place(row, 4, king);
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, 6));
     }
 
     private BoardStub whiteKingWithBothRooks() {

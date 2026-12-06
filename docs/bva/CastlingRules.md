@@ -31,7 +31,7 @@ not fully isolated unit tests. The unit cases set up only the pieces listed.
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
 | CL01 | `isLegalCastling` | Null board, then null rights | NullPointerException | Yes | `CastlingRulesTest.rejectsNullInputs` |
-| CL02 | `isLegalCastling` | Each of the four coordinates at -1 or 8 | False without looking up a square | Yes | `CastlingRulesTest.rejectsOutOfBoundsCoordinates` |
+| CL02 | `isLegalCastling` | Each of the four coordinates at -1 or 8, including a source and destination that share row -1 or 8 | False without looking up a square | Yes | `CastlingRulesTest.rejectsOutOfBoundsCoordinates` |
 | CL03 | `isLegalCastling` | King and own rook on their start squares, clear path, all rights, no attacks. White and Black, kingside and queenside | True for all four | Yes | `CastlingRulesTest.acceptsCastlingForBothColorsAndSides` |
 | CL04 | `isLegalCastling` | White king (7, 4) to columns 0, 1, 3, 5, and 7 on row 7, everything else legal | False. Columns 3 and 5 are ordinary king moves, 1 and 7 are one column too far, 0 is the rook square | Yes | `CastlingRulesTest.rejectsOtherDestinationColumns` |
 | CL05 | `isLegalCastling` | White king (7, 4) to (6, 6), (6, 2), and (5, 6); Black king (0, 4) to (1, 6) | False. Column and distance are right, the row is not | Yes | `CastlingRulesTest.rejectsOtherDestinationRows` |
@@ -47,3 +47,4 @@ not fully isolated unit tests. The unit cases set up only the pieces listed.
 | CL15 | `isLegalCastling` | Queenside with the b-file square attacked by a rook; kingside with the h1 rook attacked; queenside with the a1 rook attacked; Black queenside with b8 attacked | True. These squares do not matter | Yes | `CastlingRulesTest.allowsAttackedRookAndBFileSquares` |
 | CL16 | `isLegalCastling` | Opposing rook on the e-file with a friendly pawn between it and the king | True. A blocked line does not give check | Yes | `CastlingRulesTest.ignoresBlockedAttackers` |
 | CL17 | `isLegalCastling` | One accepted and one rejected attempt on a `BoardStub`, with a copy of all 64 references taken first | Result as expected; all 64 references and all four rights unchanged | Yes | `CastlingRulesTest.leavesBoardAndRightsUnchanged` |
+| CL18 | `isLegalCastling` | A Black king on (7, 4) with its rook on (0, 7), and a White king on (0, 4) with its rook on (7, 7), each moving two columns on that row | False. A king may castle only on its own color's home row | Yes | `CastlingRulesTest.rejectsKingOnTheOtherColorsHomeRow` |

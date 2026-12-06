@@ -16,12 +16,15 @@ final class CastlingRules {
     boolean isLegalCastling(Board board, CastlingRights rights, int fromRow, int fromCol, int toRow, int toCol) {
         Objects.requireNonNull(board, "board");
         Objects.requireNonNull(rights, "rights");
-        Color color = colorWithHomeRow(fromRow);
-        if (color == null || fromCol != KING_COLUMN || toRow != fromRow || !isLandingColumn(toCol)) {
+        if (!isHomeRow(fromRow) || fromCol != KING_COLUMN || toRow != fromRow || !isLandingColumn(toCol)) {
             return false;
         }
         Piece king = board.getPieceAt(fromRow, fromCol);
-        if (king == null || king.getType() != PieceType.KING || king.getColor() != color) {
+        if (king == null || king.getType() != PieceType.KING) {
+            return false;
+        }
+        Color color = king.getColor();
+        if (fromRow != homeRow(color)) {
             return false;
         }
         boolean kingside = toCol == KINGSIDE_LANDING_COLUMN;
@@ -57,11 +60,8 @@ final class CastlingRules {
         return rook != null && rook.getType() == PieceType.ROOK && rook.getColor() == color;
     }
 
-    private Color colorWithHomeRow(int row) {
-        if (row == WHITE_HOME_ROW) {
-            return Color.WHITE;
-        }
-        return row == BLACK_HOME_ROW ? Color.BLACK : null;
+    private boolean isHomeRow(int row) {
+        return row == WHITE_HOME_ROW || row == BLACK_HOME_ROW;
     }
 
     private int homeRow(Color color) {
