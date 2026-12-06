@@ -28,6 +28,10 @@ public class Game {
         return activeColor;
     }
 
+    public boolean isInCheck() {
+        return false;
+    }
+
     public boolean canSelectPiece(int row, int col) {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
             return false;

@@ -7,10 +7,35 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class BoardTest {
+    @Test
+    void previewsCaptureWithoutChangingOriginal() {
+        Board board = new Board();
+        board.setupStartingPosition();
+        Piece knight = board.getPieceAt(7, 1);
+        Piece pawn = board.getPieceAt(6, 3);
+
+        Board preview = board.afterMove(7, 1, 6, 3);
+
+        assertNotSame(board, preview);
+        assertSame(knight, board.getPieceAt(7, 1));
+        assertSame(pawn, board.getPieceAt(6, 3));
+        assertNull(preview.getPieceAt(7, 1));
+        assertSame(knight, preview.getPieceAt(6, 3));
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                if ((row != 7 || col != 1) && (row != 6 || col != 3)) {
+                    assertSame(board.getPieceAt(row, col), preview.getPieceAt(row, col));
+                }
+            }
+        }
+    }
+
     @Test
     void rejectsRowBelowZero() {
         Board board = new Board();

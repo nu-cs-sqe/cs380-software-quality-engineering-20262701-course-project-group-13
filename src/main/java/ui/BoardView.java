@@ -84,6 +84,10 @@ public class BoardView extends JPanel {
         status.setForeground(INK);
     }
 
+    public void showCheck(String message) {
+        // Turn label update will be implemented after the integration test.
+    }
+
     public void showInvalidMove(String message) {
         status.setText(message);
         status.setForeground(ERROR);

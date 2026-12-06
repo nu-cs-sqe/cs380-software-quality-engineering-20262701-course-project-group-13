@@ -22,6 +22,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * Every M case below is executable; valid locale domains and null/missing-key boundaries are covered.
  */
 class MessagesTest {
+    @ParameterizedTest
+    @CsvSource({
+        "en, white, White to move (in check)", "en, black, Black to move (in check)",
+        "es, white, Juegan las blancas (en jaque)", "es, black, Juegan las negras (en jaque)"
+    })
+    void formatsCheckText(String tag, String color, String expected) {
+        Messages messages = new Messages(Locale.forLanguageTag(tag));
+
+        assertEquals(expected, messages.text("turn.check", messages.text("color." + color)));
+    }
+
     @Test
     void readsEnglishText() {
         // M01: English + app.title -> Chess.

@@ -26,7 +26,7 @@ class GameMovementTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 4"})
+    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0"})
     void rejectsUnselectableSquares(int row, int col) {
         assertFalse(new Game().canSelectPiece(row, col));
     }

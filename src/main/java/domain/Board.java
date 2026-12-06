@@ -27,6 +27,10 @@ public class Board {
         return squares[row][col];
     }
 
+    Board afterMove(int fromRow, int fromCol, int toRow, int toCol) {
+        return this;
+    }
+
     void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         squares[toRow][toCol] = squares[fromRow][fromCol];
         squares[fromRow][fromCol] = null;
