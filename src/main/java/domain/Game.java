@@ -34,6 +34,10 @@ public class Game {
         return attackDetector.isInCheck(board, activeColor);
     }
 
+    GameOutcome evaluateOrdinaryOutcome() {
+        return GameOutcome.ONGOING;
+    }
+
     public boolean canSelectPiece(int row, int col) {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
             return false;
