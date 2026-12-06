@@ -120,3 +120,22 @@ or invalid choice leaves the position and active player unchanged.
 | G37 | `requiresPromotion`, `tryMove` | Ordinary pawn advance or knight move, including a knight landing on the last rank | No promotion prompt; an extraneous choice is refused; the knight can reach the last rank unchanged | Yes | `GamePromotionTest.rejectsChoicesForOrdinaryMoves`, `GamePromotionTest.movesNonPawnOntoLastRankWithoutChoice` |
 | G38 | `requiresPromotion`, `tryMove` | Last-rank attempt off the board, onto an occupied forward square, by the inactive side, or exposing the mover's king | No promotion prompt or legal move; all pieces and the active side are preserved | Yes | `GamePromotionTest.rejectsIllegalPromotionMoves`, `GamePromotionTest.rejectsPromotionThatExposesOwnKing` |
 | G39 | `isInCheck` | White promotes to a rook on a clear line to the Black king | Black becomes active and is in check from the new rook | Yes | `GamePromotionTest.promotedPieceCanGiveCheck` |
+
+## En passant
+
+Only a completed two-square pawn advance opens an en passant capture on its
+file. White captures from row 3 to row 2, and Black captures from row 4 to
+row 5. The capturer must be a neighboring pawn and its destination must be
+empty. Another legal move consumes the opportunity. A rejected move keeps it
+available, and New Game clears it. The king-safety preview removes the
+captured pawn before checking whether the mover's king is safe.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G40 | `tryMove` | Either color captures immediately after a two-square advance to either neighboring file | The same pawn moves diagonally, both original squares clear, the other 61 squares are unchanged, and the turn passes | No | `GameEnPassantTest.capturesAfterDoubleAdvance` |
+| G41 | `tryMove` | An adjacent pawn arrives by a single advance, or the capturer waits through one reply | False; board and turn are unchanged | No | `GameEnPassantTest.rejectsAfterSingleAdvance`, `GameEnPassantTest.expiresAfterAnotherTurn` |
+| G42 | `tryMove` | A later double advance is made on a different neighboring file | The earlier capture is refused; the new one is legal | No | `GameEnPassantTest.replacesOpportunityWithNewDoubleAdvance` |
+| G43 | `tryMove` | A diagonal attempt has the wrong rank or file distance, or the destination is outside the board | False; a subsequent legal attempt can still capture | No | `GameEnPassantTest.rejectsWrongGeometryWithoutConsumingOpportunity` |
+| G44 | `tryMove` | A bishop moves to the target, or a pawn captures an enemy already occupying the target in a fixture | Ordinary move or capture; the adjacent pawn remains on its square | No | `GameEnPassantTest.leavesAdjacentPawnDuringOrdinaryMoveOrCapture` |
+| G45 | `tryMove`, `isInCheck` | Removing both pawns would expose a rook attack, or the double-advance pawn itself checks the king | Reject the exposed king move; allow the capture that removes the check | No | `GameEnPassantTest.rejectsExposingOwnKing`, `GameEnPassantTest.removesPawnThatGivesCheck` |
+| G46 | `startNewGame`, `tryMove` | Reset with a capture available, then set up neighboring pawns without a previous double advance | No capture is available in the new game | No | `GameEnPassantTest.resetClearsOpportunity` |
