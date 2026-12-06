@@ -94,6 +94,13 @@ public class BoardView extends JPanel {
     }
 
     public void showOutcome(String message) {
+        turnLabel.setText(message);
+        status.setText("");
+        for (JButton[] rank : squares) {
+            for (JButton square : rank) {
+                square.setEnabled(false);
+            }
+        }
     }
 
     public void showInvalidMove(String message) {

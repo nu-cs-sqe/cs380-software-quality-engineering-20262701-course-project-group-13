@@ -2,6 +2,7 @@ package application;
 
 import domain.Board;
 import domain.Color;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class SetupControllerOutcomeTest {
@@ -18,15 +20,27 @@ class SetupControllerOutcomeTest {
         RecordingView view = new RecordingView();
         SetupController controller = new SetupController(view);
         controller.startGame(Locale.forLanguageTag(language));
-        for (String move : "f2f3 e7e5 g2g4 d8h4".split(" ")) {
-            controller.handleSquareClick('8' - move.charAt(1), move.charAt(0) - 'a');
-            controller.handleSquareClick('8' - move.charAt(3), move.charAt(2) - 'a');
-        }
+        playFoolsMate(controller);
 
         assertEquals(List.of("board", expected), view.feedback);
         controller.handleSquareClick(7, 1);
         controller.handleSquareClick(5, 2);
         assertEquals(List.of("board", expected), view.feedback);
+    }
+
+    @Test
+    void simpleViewCanStillPlayThroughMate() {
+        SetupController controller = new SetupController((board, color, messages) -> { });
+        controller.startGame(Locale.ENGLISH);
+
+        assertDoesNotThrow(() -> playFoolsMate(controller));
+    }
+
+    private void playFoolsMate(SetupController controller) {
+        for (String move : "f2f3 e7e5 g2g4 d8h4".split(" ")) {
+            controller.handleSquareClick('8' - move.charAt(1), move.charAt(0) - 'a');
+            controller.handleSquareClick('8' - move.charAt(3), move.charAt(2) - 'a');
+        }
     }
 
     private static final class RecordingView implements SetupView {

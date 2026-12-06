@@ -1,13 +1,12 @@
 # Game Endings Boundary Value Analysis
 
-## Proposed contract
+## Contract
 
 Evaluate the position for the active color after a completed move. A
-package-private `GameOutcomeEvaluator` will check whether that color is in
+package-private `GameOutcomeEvaluator` checks whether that color is in
 check and whether it has any legal move. `GameOutcome` has four values:
 `ONGOING`, `WHITE_WINS`, `BLACK_WINS`, and `STALEMATE`. Check remains a
-separate query. The public Game API proposal is `Game.getOutcome()` alongside
-the check query proposed in PR #24.
+separate query. The public Game API provides `Game.getOutcome()` alongside `Game.isInCheck()`.
 
 | In check | At least one legal move | Outcome |
 | --- | --- | --- |
@@ -26,30 +25,20 @@ king-safety rule as a played move on a preview. Keep terminal-state guards
 outside the candidate query so that outcome evaluation never depends on an
 outcome already being set.
 
-PR #24 is open at the checkpoint. It previews ordinary moves with
-`Board.afterMove()` and checks safety inside `Game.tryMove()`, so there is no
-reusable legality entry point yet. PR #25 depends on PR #24 and currently
-documents playable pawn turns. Coordinate extraction of a single shared
-check with those owners before wiring ordinary gameplay to this evaluator.
-The special-move owners must extend that check to use the same position
-metadata and final preview as actual execution. Promotion availability
-includes any legal choice of queen, rook, bishop, or knight.
-
-An ordinary-move-only result is provisional. Keep it out of live termination
-until playable pawn turns, promotion, en passant, and castling all participate
-in the shared check. Evaluate results after the full move and any required
-promotion choice have been committed and the active color has changed.
+The shared query includes pawn turns, promotion, en passant, and castling.
+A legal promotion candidate can use any permitted piece choice. Evaluate
+after the full move, including the actual promotion choice, has been
+committed and the active color has changed.
 For a terminal result, reject subsequent selections and move attempts before
 mutation. A rejected move preserves board identity, square references, active
-color, history, special-move rights, and outcome. New Game restores the
+color, special-move rights, and outcome. New Game restores the
 standard board, White to move, and `ONGOING`.
 
-Coordinate the outcome API, promotion completion signal, state metadata,
-and view callback with the owners before changing shared files. The view
-proposal is an optional `SetupView.showResult(String)` callback after the
-final board refresh. The controller supplies localized text from English and
-Spanish bundles for a White win, Black win, or stalemate. Restart clears the
-result presentation. Repetition, move-count and dead-position draws are
+The controller supplies localized text from the English and Spanish bundles
+using the optional `SetupView.showOutcome(String)` callback after the final
+board refresh. The Swing view displays the result instead of the check
+indicator and disables the squares. New Game keeps the selected language.
+Repetition, move-count and dead-position draws are
 pending team scope decisions. Schedule them separately if required, since
 they need additional state or outcome rules.
 
@@ -70,8 +59,7 @@ fixture storage. Use real Board and Game instances and complete move
 sequences to verify production preview and execution behavior. Do not add
 public Board setters for test setup. The plans below use `assertSame` for
 all 64 original piece references in preservation scenarios, and compare
-active color, history, and special-move rights where the pipeline exposes
-them. `No` means pending implementation and verification.
+active color and observable special-move rights. `No` means pending implementation and verification.
 
 ## Outcome and defensive move cases
 
@@ -109,7 +97,7 @@ candidate independently and exercise the scan with the proven fixture.
 | GE20 | `Ke1 Rh1 re8 ka8`, h1–h2 | White | Unrelated move leaves current check unresolved | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
 | GE21 | `Ke1 Ra2 nf3 ka8`, a2–e2 | White | An attempted interposition cannot block knight check | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
 | GE22 | `Ke1 Re2 ke8`, e2×e8 | White | Synthetic position offers an opposing-king capture | Candidate rejected. Other moves remain, so `ONGOING`. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
-| GE23 | GE13, evaluate twice without playing the defense | White | Search finds a capture on a preview; repeated read-only query | Same `ONGOING` with check twice. Queen remains on b2, knight remains on d1, and board, turn, history, and rights remain unchanged. | `GameOutcomePositionTest.repeatedEvaluationPreservesPosition` | Yes |
+| GE23 | GE13, evaluate twice without playing the defense | White | Search finds a capture on a preview; repeated read-only query | Same `ONGOING` with check twice. Queen remains on b2, knight remains on d1, and the board and turn remain unchanged. | `GameOutcomePositionTest.repeatedEvaluationPreservesPosition` | Yes |
 
 ## Special-move compatibility
 
@@ -139,11 +127,11 @@ Black able to defend by playing d8×c7.
 | --- | --- | --- | --- | --- | --- | --- |
 | GE28 | Standard board, complete Fool's Mate or White's mating sequence `e2e4 f7f6 d2d4 g7g5 d1h5` | Side to move after the final move | Successful move leaves the next player in check with zero legal moves | Game stores `BLACK_WINS` or `WHITE_WINS` for the player delivering mate. | `GameOutcomeIntegrationTest.evaluatesCompletedMoveSequences` | Yes |
 | GE29 | Standard board, complete the stalemate sequence | Black after White's final move | Successful move leaves the next player with no legal moves and no check | Game stores `STALEMATE`. | `GameOutcomeIntegrationTest.evaluatesCompletedMoveSequences` | Yes |
-| GE30 | Snapshot after Fool’s Mate in GE28, attempt b1–c3 | White | Move attempted in a checkmated game | Rejected at the terminal-state guard; all squares, turn, history, rights, and outcome stay unchanged. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
-| GE31 | Snapshot after GE29, attempt g8–f6 | Black | Move attempted in a stalemated game | Rejected at the terminal-state guard; all squares, turn, history, rights, and outcome stay unchanged. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
-| GE32 | Reset after each terminal outcome in GE28 and GE29 | White after reset | Restart from win or draw | Fresh starting board, White active, `ONGOING`, cleared history and restored starting rights. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
+| GE30 | Snapshot after Fool’s Mate in GE28, attempt b1–c3 | White | Move attempted in a checkmated game | Rejected at the terminal-state guard; all squares, turn, special-move state, and outcome stay unchanged. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
+| GE31 | Snapshot after GE29, attempt g8–f6 | Black | Move attempted in a stalemated game | Rejected at the terminal-state guard; all squares, turn, special-move state, and outcome stay unchanged. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
+| GE32 | Reset after each terminal outcome in GE28 and GE29 | White after reset | Restart from win or draw | Fresh starting board, White active, `ONGOING`, cleared en passant eligibility and restored castling rights. | `GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart` | Yes |
 | GE33 | Standard board, play the check-with-defense sequence, then Black plays d8×c7 | Black in check, then White after defense | Check with a legal defense | Game stays `ONGOING` during check, accepts the defense, and switches to White. | `GameOutcomeIntegrationTest.checkWithDefenseRemainsOngoingAndRejectionPreservesState` | Yes |
-| GE34 | Snapshot after the check-with-defense sequence, attempt b8–a6 | Black | Nonterminal rejection that would leave check | Rejected; board, turn, history, rights, and `ONGOING` stay unchanged. | `GameOutcomeIntegrationTest.checkWithDefenseRemainsOngoingAndRejectionPreservesState` | Yes |
+| GE34 | Snapshot after the check-with-defense sequence, attempt b8–a6 | Black | Nonterminal rejection that would leave check | Rejected; board, turn, special-move state, and `ONGOING` stay unchanged. | `GameOutcomeIntegrationTest.checkWithDefenseRemainsOngoingAndRejectionPreservesState` | Yes |
 | GE35 | `Ra7 Ke1 ke8`, recording probe accepts a7–a8 | White | First legal candidate in row-major order | True on the first candidate; the probe receives no later calls. | `GameOutcomeEvaluatorTest.stopsAfterFirstLegalMove` | Yes |
 | GE36 | `Ke8` and one eligible black piece at h2, once per type; include black king at a2 for non-king variants. Recording probe accepts h2–h1 in one run and rejects every candidate in another. | Black | Synthetic scanner fixture, last candidate or zero matches | True when the final pair succeeds and false only after exhaustion otherwise. Each type at h2 is scanned, and the opposing source at e8 is skipped. | `GameOutcomeEvaluatorTest.scansEveryPieceTypeThroughLastDestination` | Yes |
 

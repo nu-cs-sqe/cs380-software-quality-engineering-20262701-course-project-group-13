@@ -15,6 +15,7 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -57,7 +58,7 @@ class GameEndingViewTest {
             assertNotSame(finished, fixture.view);
             assertEquals(whiteTurn, fixture.turnLabel().getText());
             assertSquareAvailability(fixture, true);
-            assertTrue(fixture.square(7, 1).getIcon() != null);
+            assertNotNull(fixture.square(7, 1).getIcon());
             fixture.square(7, 1).doClick(0);
             assertTrue(fixture.square(7, 1).isSelected());
         });
