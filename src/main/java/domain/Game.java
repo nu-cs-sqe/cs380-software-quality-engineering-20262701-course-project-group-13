@@ -9,6 +9,7 @@ public class Game {
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
     private final AttackDetector attackDetector = new AttackDetector();
+    private final GameOutcomeEvaluator outcomeEvaluator = new GameOutcomeEvaluator();
     private Board board;
     private Color activeColor;
 
@@ -34,16 +35,21 @@ public class Game {
         return attackDetector.isInCheck(board, activeColor);
     }
 
+    // This provisional query does not govern the live game lifecycle.
     GameOutcome evaluateOrdinaryOutcome() {
-        return GameOutcome.ONGOING;
+        return outcomeEvaluator.evaluate(board, activeColor, this::isLegalMove);
     }
 
     public boolean canSelectPiece(int row, int col) {
+        return canSelectPiece(board, activeColor, row, col);
+    }
+
+    private boolean canSelectPiece(Board position, Color mover, int row, int col) {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
             return false;
         }
-        Piece piece = board.getPieceAt(row, col);
-        return piece != null && piece.getColor() == activeColor;
+        Piece piece = position.getPieceAt(row, col);
+        return piece != null && piece.getColor() == mover;
     }
 
     public boolean requiresPromotion(int fromRow, int fromCol, int toRow, int toCol) {
@@ -74,16 +80,20 @@ public class Game {
     }
 
     private boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
-        if (!canSelectPiece(fromRow, fromCol)
-                || !movementValidator.isValidMovement(board, fromRow, fromCol, toRow, toCol)) {
+        return isLegalMove(board, activeColor, fromRow, fromCol, toRow, toCol);
+    }
+
+    boolean isLegalMove(Board position, Color mover, int fromRow, int fromCol, int toRow, int toCol) {
+        if (!canSelectPiece(position, mover, fromRow, fromCol)
+                || !movementValidator.isValidMovement(position, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        Piece destination = board.getPieceAt(toRow, toCol);
+        Piece destination = position.getPieceAt(toRow, toCol);
         if (destination != null && destination.getType() == PieceType.KING) {
             return false;
         }
-        Board preview = board.afterMove(fromRow, fromCol, toRow, toCol);
-        return !attackDetector.isInCheck(preview, activeColor);
+        Board preview = position.afterMove(fromRow, fromCol, toRow, toCol);
+        return !attackDetector.isInCheck(preview, mover);
     }
 
     private boolean reachesPromotionRank(int fromRow, int fromCol, int toRow) {
