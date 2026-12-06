@@ -123,6 +123,10 @@ class GameOutcomeIntegrationTest {
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertTrue(game.isLegalMove(3, 4, 2, 3));
+        assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
+                !(fromRow == 3 && fromCol == 4 && toRow == 2 && toCol == 3)
+                        && game.isLegalMove(fromRow, fromCol, toRow, toCol)));
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
         assertEquals(Color.WHITE, game.getActiveColor());
         assertUnchanged(board, before);
 
@@ -154,12 +158,14 @@ class GameOutcomeIntegrationTest {
         assertNull(board.getPieceAt(7, 7));
         assertEquals(Color.BLACK, game.getActiveColor());
         assertFalse(game.isInCheck());
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
     }
 
     @ParameterizedTest
     @CsvSource(value = {
         FOOLS_MATE + " | WHITE | BLACK_WINS | b1c3",
+        "e2e4 f7f6 d2d4 g7g5 d1h5 | BLACK | WHITE_WINS | g8f6",
         STALEMATE + " | BLACK | STALEMATE | g8f6"
     }, delimiter = '|')
     void terminalGameRejectsSelectionAndMovesUntilRestart(String moves, Color active,
@@ -171,10 +177,20 @@ class GameOutcomeIntegrationTest {
 
         // Game's existing Board API exposes the board. A legal candidate on this changed fixture
         // makes the stored terminal guard observable separately from the ordinary legality rules.
-        GameOutcomeBoards.arrange(endedBoard, "Ke1 Nb1 ke8 ng8");
+        GameOutcomeBoards.arrange(endedBoard, "Ke1 Nb1 Rh1 ke8 ng8 ra8");
         assertTrue(game.isLegalMove(row(attemptedMove, 0), col(attemptedMove, 0),
                 row(attemptedMove, 2), col(attemptedMove, 2)));
         assertTerminalRejection(game, endedBoard, active, outcome, attemptedMove);
+        int kingRow = active == Color.WHITE ? 7 : 0;
+        int landingCol = active == Color.WHITE ? 6 : 2;
+        boolean castlingRightRetained = outcome != GameOutcome.STALEMATE;
+        assertEquals(castlingRightRetained, game.isLegalMove(kingRow, 4, kingRow, landingCol));
+        Piece[][] beforeCastleAttempt = snapshot(endedBoard);
+        assertFalse(game.tryMove(kingRow, 4, kingRow, landingCol));
+        assertEquals(castlingRightRetained, game.isLegalMove(kingRow, 4, kingRow, landingCol));
+        assertEquals(outcome, game.getOutcome());
+        assertEquals(active, game.getActiveColor());
+        assertUnchanged(endedBoard, beforeCastleAttempt);
 
         game.startNewGame();
         assertEquals(GameOutcome.ONGOING, game.getOutcome());

@@ -135,6 +135,13 @@ Black able to defend by playing d8×c7.
 | GE35 | `Ra7 Ke1 ke8`, recording probe accepts a7–a8 | White | First legal candidate in row-major order | True on the first candidate; the probe receives no later calls. | `GameOutcomeEvaluatorTest.stopsAfterFirstLegalMove` | Yes |
 | GE36 | `Ke8` and one eligible black piece at h2, once per type; include black king at a2 for non-king variants. Recording probe accepts h2–h1 in one run and rejects every candidate in another. | Black | Synthetic scanner fixture, last candidate or zero matches | True when the final pair succeeds and false only after exhaustion otherwise. Each type at h2 is scanned, and the opposing source at e8 is skipped. | `GameOutcomeEvaluatorTest.scansEveryPieceTypeThroughLastDestination` | Yes |
 
+## Localized game results
+
+| ID | Position and state | Queried color | Partition or boundary | Expected result | Automated test | Implemented? |
+| --- | --- | --- | --- | --- | --- | --- |
+| GE37 | Play Fool's Mate, White's mate, or the stalemate sequence from the starting board in each language | Side to move after the last move | Win for either color or draw | Localized terminal result takes precedence over check and all square buttons are disabled | `SetupControllerOutcomeTest.presentsTerminalResultInsteadOfCheck`, `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
+| GE38 | Click New Game after a terminal result | White | Restart with English or Spanish still selected | New Game is enabled. Restart restores all square buttons, the board, and localized White turn feedback | `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
+
 ## Component verification
 
 GE35 and GE36 use a recording probe to verify source filtering, destination
@@ -176,7 +183,9 @@ GE28–GE34 verify stored outcomes, guards, rejected-move preservation, and
 restart using real game sequences. The terminal guard test also arranges
 the existing exposed board to give the active side an otherwise legal move.
 This distinguishes the stored guard from ordinary rejection in a position
-with no legal moves. The current Game tracks special-move rights instead of
+with no legal moves. The same test verifies that a rejected castle preserves
+the right in the checkmate fixtures and leaves it revoked in the stalemate
+fixture, where Black's king moved during the game. The current Game tracks special-move rights instead of
 storing a general move history. The existing
 `GameCastlingTest.newGameRestoresCastlingRights` and
 `GameEnPassantTest.resetClearsOpportunity` verify reset of special-move
