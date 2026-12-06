@@ -7,6 +7,12 @@ import java.util.Objects;
 import java.util.Set;
 
 final class CastlingRights {
+    private static final int WHITE_HOME_ROW = 7;
+    private static final int BLACK_HOME_ROW = 0;
+    private static final int KING_COLUMN = 4;
+    private static final int QUEENSIDE_ROOK_COLUMN = 0;
+    private static final int KINGSIDE_ROOK_COLUMN = 7;
+
     private enum Side { KINGSIDE, QUEENSIDE }
 
     private final Map<Color, Set<Side>> available = new EnumMap<>(Color.class);
@@ -26,8 +32,30 @@ final class CastlingRights {
     }
 
     void recordMove(int fromRow, int fromCol, int toRow, int toCol) {
+        revokeRightsAt(fromRow, fromCol);
     }
 
     void reset() {
+    }
+
+    private void revokeRightsAt(int row, int col) {
+        Color color = colorWithHomeRow(row);
+        if (color == null) {
+            return;
+        }
+        if (col == KING_COLUMN) {
+            available.get(color).clear();
+        } else if (col == KINGSIDE_ROOK_COLUMN) {
+            available.get(color).remove(Side.KINGSIDE);
+        } else if (col == QUEENSIDE_ROOK_COLUMN) {
+            available.get(color).remove(Side.QUEENSIDE);
+        }
+    }
+
+    private Color colorWithHomeRow(int row) {
+        if (row == WHITE_HOME_ROW) {
+            return Color.WHITE;
+        }
+        return row == BLACK_HOME_ROW ? Color.BLACK : null;
     }
 }
