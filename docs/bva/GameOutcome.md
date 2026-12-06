@@ -188,7 +188,10 @@ GE24 depends directly on en passant and GE26 on castling. Those rules are
 also prerequisites for enabling the stored outcomes, terminal move
 guards, and reset checks in GE28–GE34. The documented Fool's Mate and
 stalemate positions already produce the expected ordinary results. These
-tests do not enable premature termination.
+tests do not enable premature termination. English and Spanish result
+bundle entries are verified by `MessagesTest.readsOutcomeText` (M16).
+Controller and board result presentation remain pending with the live
+lifecycle.
 
 ## Proposed implementation increments
 
