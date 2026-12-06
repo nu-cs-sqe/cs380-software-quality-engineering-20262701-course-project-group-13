@@ -49,9 +49,24 @@ public class Board {
         return preview;
     }
 
+    Board afterEnPassant(int fromRow, int fromCol, int toRow, int toCol) {
+        Board preview = afterMove(fromRow, fromCol, toRow, toCol);
+        preview.removeEnPassantPawn(fromRow, toCol);
+        return preview;
+    }
+
     void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         squares[toRow][toCol] = squares[fromRow][fromCol];
         squares[fromRow][fromCol] = null;
+    }
+
+    void captureEnPassant(int fromRow, int fromCol, int toRow, int toCol) {
+        movePiece(fromRow, fromCol, toRow, toCol);
+        removeEnPassantPawn(fromRow, toCol);
+    }
+
+    private void removeEnPassantPawn(int row, int col) {
+        squares[row][col] = null;
     }
 
     void castle(int row, int kingFromCol, int kingToCol, int rookFromCol, int rookToCol) {

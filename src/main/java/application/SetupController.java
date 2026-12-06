@@ -1,13 +1,19 @@
 package application;
 
 import domain.Game;
+import domain.GameOutcome;
 import domain.PieceType;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 
 public class SetupController {
     private static final int NO_SELECTION = -1;
+    private static final Map<GameOutcome, String> RESULT_KEYS = Map.of(
+            GameOutcome.WHITE_WINS, "game.result.whiteWins",
+            GameOutcome.BLACK_WINS, "game.result.blackWins",
+            GameOutcome.STALEMATE, "game.result.stalemate");
     private final SetupView view;
     private Game game;
     private Messages messages;
@@ -79,7 +85,10 @@ public class SetupController {
     private void presentGame() {
         view.showGame(game.getBoard(), game.getActiveColor(), messages);
         view.showSelection(selectedRow, selectedCol);
-        if (game.isInCheck()) {
+        String resultKey = RESULT_KEYS.get(game.getOutcome());
+        if (resultKey != null) {
+            view.showOutcome(messages.text(resultKey));
+        } else if (game.isInCheck()) {
             String colorKey = "color." + game.getActiveColor().name().toLowerCase(Locale.ROOT);
             view.showCheck(messages.text("turn.check", messages.text(colorKey)));
         }

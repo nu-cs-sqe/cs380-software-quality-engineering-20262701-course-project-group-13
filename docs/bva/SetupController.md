@@ -104,3 +104,9 @@ rejected move. No new English or Spanish text is added.
 | C26 | `handleSquareClick` | English and Spanish; White clears the kingside, selects the king, then clicks g1 | The board redraws with the king on g1 and the rook on f1, Black to move, the selection is cleared, and no invalid-move message appears | Yes | `SetupControllerCastlingTest.castlesWhenKingAndDestinationAreClicked` |
 | C27 | `handleSquareClick` | A castle that is refused because the king moved earlier, then because the crossing square is attacked | The invalid-move message is shown, the king stays selected, and the board and turn are unchanged | Yes | `SetupControllerCastlingTest.showsInvalidMoveForRefusedCastle` |
 | C28 | Real square buttons | English and Spanish; White and Black castle through the actual buttons of the board view | Piece icons move for both the king and the rook, the turn label changes once per move, and the New Game button restores the starting board | Yes | `CastlingViewTest.castlesThroughRealSquareButtons` |
+
+## En passant integration
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C29 | `handleSquareClick` | Following an opposing double advance, click a neighboring pawn and its empty diagonal destination on the English or Spanish board | Both old squares clear, the capturing pawn appears at its destination, selection clears, and the localized turn passes to the opponent | Yes | `KnightTurnViewTest.capturesEnPassantThroughSquareButtons` |
