@@ -8,11 +8,18 @@ public class Board {
     private static final int WHITE_BACK_RANK_ROW = 7;
 
     private final Piece[][] squares = new Piece[BOARD_SIZE][BOARD_SIZE];
+    private final KnightMovement knightMovement;
 
     public Board() {
+        this(KnightMovement.STANDARD);
     }
 
     Board(KnightMovement knightMovement) {
+        this.knightMovement = knightMovement;
+    }
+
+    KnightMovement knightMovement() {
+        return knightMovement;
     }
 
     public void setupStartingPosition() {
@@ -34,7 +41,7 @@ public class Board {
     }
 
     Board afterMove(int fromRow, int fromCol, int toRow, int toCol) {
-        Board preview = new Board();
+        Board preview = new Board(knightMovement);
         for (int row = 0; row < BOARD_SIZE; row++) {
             System.arraycopy(squares[row], 0, preview.squares[row], 0, BOARD_SIZE);
         }

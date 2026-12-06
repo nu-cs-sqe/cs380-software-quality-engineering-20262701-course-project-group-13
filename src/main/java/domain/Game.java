@@ -9,19 +9,21 @@ public class Game {
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
     private final AttackDetector attackDetector = new AttackDetector();
+    private final KnightMovement knightMovement;
     private Board board;
     private Color activeColor;
 
     public Game() {
-        startNewGame();
+        this(false);
     }
 
     public Game(boolean superKnights) {
-        this();
+        knightMovement = superKnights ? KnightMovement.SUPER : KnightMovement.STANDARD;
+        startNewGame();
     }
 
     public void startNewGame() {
-        board = new Board();
+        board = new Board(knightMovement);
         board.setupStartingPosition();
         activeColor = Color.WHITE;
     }
