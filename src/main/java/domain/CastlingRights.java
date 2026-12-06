@@ -18,9 +18,7 @@ final class CastlingRights {
     private final Map<Color, Set<Side>> available = new EnumMap<>(Color.class);
 
     CastlingRights() {
-        for (Color color : Color.values()) {
-            available.put(color, EnumSet.allOf(Side.class));
-        }
+        reset();
     }
 
     boolean canCastleKingside(Color color) {
@@ -37,6 +35,9 @@ final class CastlingRights {
     }
 
     void reset() {
+        for (Color color : Color.values()) {
+            available.put(color, EnumSet.allOf(Side.class));
+        }
     }
 
     private void revokeRightsAt(int row, int col) {
