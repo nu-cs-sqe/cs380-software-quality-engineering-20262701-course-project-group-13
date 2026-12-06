@@ -12,6 +12,8 @@ final class CastlingRules {
     private static final int KINGSIDE_LANDING_COLUMN = 6;
     private static final int QUEENSIDE_LANDING_COLUMN = 2;
 
+    private final AttackDetector attackDetector = new AttackDetector();
+
     boolean isLegalCastling(Board board, CastlingRights rights, int fromRow, int fromCol, int toRow, int toCol) {
         Objects.requireNonNull(board, "board");
         Objects.requireNonNull(rights, "rights");
@@ -28,7 +30,17 @@ final class CastlingRules {
         }
         boolean kingside = toCol == KINGSIDE_LANDING_COLUMN;
         boolean hasRight = kingside ? rights.canCastleKingside(color) : rights.canCastleQueenside(color);
-        return hasRight && hasRook(board, color, kingside) && isPathEmpty(board, color, kingside);
+        return hasRight && hasRook(board, color, kingside) && isPathEmpty(board, color, kingside)
+            && isKingRouteSafe(board, color, toCol);
+    }
+
+    private boolean isKingRouteSafe(Board board, Color color, int landingColumn) {
+        int row = homeRow(color);
+        int crossingColumn = (KING_COLUMN + landingColumn) / 2;
+        Color opponent = color == Color.WHITE ? Color.BLACK : Color.WHITE;
+        return !attackDetector.isSquareAttacked(board, row, KING_COLUMN, opponent)
+            && !attackDetector.isSquareAttacked(board, row, crossingColumn, opponent)
+            && !attackDetector.isSquareAttacked(board, row, landingColumn, opponent);
     }
 
     private boolean isPathEmpty(Board board, Color color, boolean kingside) {
