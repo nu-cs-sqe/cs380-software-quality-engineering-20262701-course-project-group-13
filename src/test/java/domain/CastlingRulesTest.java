@@ -152,6 +152,24 @@ class CastlingRulesTest {
         assertTrue(rules.isLegalCastling(whiteBoard, rights, 7, 4, 7, 2));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, 5, WHITE",
+        "WHITE, 7, 6, 6, BLACK",
+        "WHITE, 0, 2, 1, WHITE",
+        "WHITE, 0, 2, 2, WHITE",
+        "WHITE, 0, 2, 3, BLACK",
+        "BLACK, 0, 2, 1, WHITE",
+        "BLACK, 7, 6, 5, BLACK"
+    })
+    void rejectsOccupiedPath(Color color, int rookCol, int kingToCol, int blockerCol, Color blockerColor) {
+        BoardStub board = boardWithKingAndRook(color, rookCol);
+        int row = homeRow(color);
+        board.place(row, blockerCol, new Piece(PieceType.KNIGHT, blockerColor));
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
     private BoardStub whiteKingWithBothRooks() {
         BoardStub board = boardWithKingAndRook(Color.WHITE, 7);
         board.place(7, 0, new Piece(PieceType.ROOK, Color.WHITE));
