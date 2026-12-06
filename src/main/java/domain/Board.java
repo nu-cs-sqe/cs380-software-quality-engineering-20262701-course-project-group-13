@@ -41,6 +41,11 @@ public class Board {
         squares[fromRow][fromCol] = null;
     }
 
+    void castle(int row, int kingFromCol, int kingToCol, int rookFromCol, int rookToCol) {
+        movePiece(row, kingFromCol, row, kingToCol);
+        movePiece(row, rookFromCol, row, rookToCol);
+    }
+
     void promotePawn(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
         squares[toRow][toCol] = new Piece(promotion, squares[fromRow][fromCol].getColor());
         squares[fromRow][fromCol] = null;

@@ -195,6 +195,7 @@ class GameCastlingTest {
     void castledRookCanGiveCheck() {
         Game game = ready(true);
         Board board = game.getBoard();
+        board.movePiece(5, 5, 5, 6);
         board.movePiece(6, 5, 4, 0);
         board.movePiece(1, 5, 3, 0);
         board.movePiece(0, 4, 0, 5);
