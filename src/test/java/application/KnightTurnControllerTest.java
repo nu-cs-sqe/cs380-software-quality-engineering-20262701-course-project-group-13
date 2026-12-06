@@ -44,7 +44,7 @@ class KnightTurnControllerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "6, 0", "-1, 1", "8, 1", "1, -1", "1, 8"})
+    @CsvSource({"3, 3", "0, 1", "1, 0", "-1, 1", "8, 1", "1, -1", "1, 8"})
     void ignoresUnselectableFirstClick(int row, int col) {
         Fixture fixture = new Fixture("en");
 
@@ -111,7 +111,7 @@ class KnightTurnControllerTest {
 
     @ParameterizedTest
     @CsvSource({
-        "en, 6, 3", "es, 6, 3", "en, 6, 2", "en, -1, 3", "en, 8, 3", "en, 3, -1", "en, 3, 8"
+        "en, 5, 3", "es, 5, 3", "en, 5, 1", "en, -1, 3", "en, 8, 3", "en, 3, -1", "en, 3, 8"
     })
     void invalidDestinationKeepsSelection(String language, int row, int col) {
         Fixture fixture = new Fixture(language);
@@ -139,7 +139,7 @@ class KnightTurnControllerTest {
         Fixture fixture = new Fixture("es");
         Board before = fixture.board();
         fixture.controller.handleSquareClick(7, 1);
-        fixture.controller.handleSquareClick(6, 3);
+        fixture.controller.handleSquareClick(5, 3);
         assertNotNull(fixture.error);
 
         fixture.controller.newGame();
@@ -191,7 +191,7 @@ class KnightTurnControllerTest {
         controller.startGame(Locale.ENGLISH);
 
         controller.handleSquareClick(7, 1);
-        controller.handleSquareClick(6, 3);
+        controller.handleSquareClick(5, 3);
         controller.handleSquareClick(5, 2);
 
         assertEquals(List.of(Color.WHITE, Color.BLACK), colors);

@@ -5,6 +5,7 @@ import application.SetupController;
 import application.SetupView;
 import domain.Board;
 import domain.Color;
+import domain.PieceType;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -15,6 +16,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -88,6 +90,22 @@ public class SetupWindow extends JFrame implements SetupView {
         if (boardView != null) {
             boardView.showInvalidMove(message);
         }
+    }
+
+    @Override
+    public PieceType choosePromotion(Messages messages) {
+        PieceType[] choices = {PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT};
+        String[] buttons = new String[choices.length + 1];
+        for (int index = 0; index < choices.length; index++) {
+            String key = "piece." + choices[index].name().toLowerCase(Locale.ROOT);
+            buttons[index] = messages.text(key);
+        }
+        buttons[choices.length] = messages.text("action.cancel");
+
+        int choice = JOptionPane.showOptionDialog(this, messages.text("promotion.prompt"),
+                messages.text("promotion.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null, buttons, buttons[0]);
+        return choice >= 0 && choice < choices.length ? choices[choice] : null;
     }
 
     private JPanel createWelcome() {

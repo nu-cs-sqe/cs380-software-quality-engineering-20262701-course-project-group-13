@@ -34,13 +34,12 @@ rook `(7, 7)`.
 
 ## Basic piece turns
 
-`canSelectPiece(row, col)` accepts an in-bounds knight, rook, bishop, queen, or king of the active color.
+`canSelectPiece(row, col)` accepts any in-bounds piece of the active color.
 `tryMove(fromRow, fromCol, toRow, toCol)` returns false without changing any
 square or the turn when selection or MovementValidator rejects the move.
 Otherwise it transfers the same piece, clears the source, replaces an opposing
 destination piece if present, and switches the active color once. The current
 Board instance is retained. The safety gate applies to each supported piece.
-Checkmate, castling, and pawn gameplay are separate features.
 
 Coordinates have boundaries -1, 0, 1, 6, 7, 8. Tests inspect all 64 references
 when checking rejection or preservation outside the two changed squares.
@@ -49,11 +48,11 @@ Test names below refer to `GameMovementTest`.
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
 | G07 | `canSelectPiece` | Active White or Black knight, including columns 1 and 6 and rows 0 and 7 | true | Yes | `selectsActiveKnights` |
-| G08 | `canSelectPiece` | Empty square, inactive piece, or active piece without gameplay support | false | Yes | `rejectsUnselectableSquares` |
+| G08 | `canSelectPiece` | Empty square or inactive piece, including an opponent's pawn | false | Yes | `rejectsUnselectableSquares` |
 | G09 | `canSelectPiece` | Row or column -1 or 8 | false without throwing | Yes | `rejectsOutOfBoundsSelection` |
 | G10 | `tryMove` | White b1-c3, then Black b8-c6 | true; each transfer changes exactly source/destination, keeps board identity, and alternates turns | Yes | `movesBothColorsAndAlternatesTurns` |
 | G11 | `tryMove` | Any endpoint outside the board | false; all squares and active player unchanged | Yes | `rejectsOutOfBoundsMoves` |
-| G12 | `tryMove` | Inactive knight, empty source, unsupported piece, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | Yes | `rejectsMovesWithoutChangingState` |
+| G12 | `tryMove` | Inactive knight, empty source, same square, invalid displacement, or friendly destination | false; all squares and active player unchanged | Yes | `rejectsMovesWithoutChangingState` |
 | G13 | `tryMove` | White or Black knight captures an opposing pawn after real alternating turns | Same knight replaces target, source empty, exactly one piece removed, turn switches | Yes | `capturesOpposingPieceForBothColors` |
 | G14 | `startNewGame` | Game after turns and a capture | Fresh standard board, 32 pieces, White active | Yes | `resetAfterPlayRestoresStartingPosition` |
 | G15 | `canSelectPiece` | Active knight moved onto column 0 or 7 through real turns | true on both file boundaries | Yes | `selectsKnightOnFileBoundary` |
@@ -90,3 +89,34 @@ or by another piece removing or blocking the threat.
 | G27 | `canSelectPiece`, `tryMove` | Both kings on starting squares, then Black can capture an undefended knight on e7 | Only the active king is selectable; the safe king capture transfers the piece and passes the turn | Yes | `KingSafetyTest.selectsKingsAndAllowsSafeKingCapture` |
 | G28 | `tryMove` | Black king attempts e8-e7 to capture a knight defended by a second White knight | False; the source and captured-piece candidate remain in place, and the turn stays Black | Yes | `KingSafetyTest.rejectsKingCaptureOntoAttackedSquare` |
 | G29 | `tryMove` | Fixture places the opposing king at the destination of a knight move | False; kings, board, and active color remain unchanged | Yes | `KingSafetyTest.rejectsCapturingOpposingKing` |
+
+## Ordinary pawn turns
+
+[MovementValidator.md](MovementValidator.md) covers pawn geometry and blocked paths.
+These cases cover selection, board and turn updates, and king safety through
+the public game API and the Swing board. The cases cover single and double
+advances and ordinary diagonal captures. Promotion and en passant have
+separate rules.
+
+| ID | Method or flow | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G30 | `canSelectPiece` | White and Black starting pawns on the first and last files, before and after White's first move | Only the active side's pawns can be selected | Yes | `GameMovementTest.selectsOnlyActivePawnsOnFileBoundaries` |
+| G31 | `tryMove` | From the starting position, a2-a3, e7-e5, d2-d4, e5xd4 | Both colors can advance; Black takes White's pawn, only the move's source and destination change, and each success passes the turn | Yes | `GameMovementTest.playsOrdinaryPawnMovesAndBlackCapture` |
+| G32 | `tryMove` | White attempts d2-e3 with e3 empty | False; the board and active color are unchanged | Yes | `GameMovementTest.rejectsMovesWithoutChangingState` |
+| G33 | `tryMove` | Black bishop on b4 is blocked by White's d2 pawn along the diagonal to e1; White attempts d2-d3 | False; the pawn stays on d2, every square is unchanged, and White remains active | Yes | `GameMovementTest.rejectsPawnMoveThatExposesOwnKing` |
+| G34 | Swing board | In English and Spanish, select e2, attempt e2-f3 onto an empty square, then play e2-e4, d7-d5, e4xd5, and e7-e6 | Selection and turn indicator follow the active player; the invalid attempt preserves the board and selection; the White pawn replaces the Black pawn on d5 | Yes | `KnightTurnViewTest.playsPawnTurnsThroughSquareButtons` |
+
+## Pawn promotion
+
+White promotes on row 0 and Black on row 7. `requiresPromotion` reports
+whether a legal move needs a choice without changing the board or turn.
+`tryMove` accepts a promotion choice only for that kind of move. A missing
+or invalid choice leaves the position and active player unchanged.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G35 | `requiresPromotion`, `tryMove` | Both colors: one step from the last rank, advance to an empty square or capture, with each of queen, rook, bishop, and knight | The query leaves the position unchanged; a valid choice clears the source, replaces the destination with the requested piece of the mover's color, and switches sides | Yes | `GamePromotionTest.promotesOnAdvanceOrCapture` |
+| G36 | `requiresPromotion`, `tryMove` | A legal last-rank advance with no choice, pawn, or king | A choice is required; each attempt is refused with the source, destination, and turn unchanged | Yes | `GamePromotionTest.rejectsMissingAndInvalidChoices` |
+| G37 | `requiresPromotion`, `tryMove` | Ordinary pawn advance or knight move, including a knight landing on the last rank | No promotion prompt; an extraneous choice is refused; the knight can reach the last rank unchanged | Yes | `GamePromotionTest.rejectsChoicesForOrdinaryMoves`, `GamePromotionTest.movesNonPawnOntoLastRankWithoutChoice` |
+| G38 | `requiresPromotion`, `tryMove` | Last-rank attempt off the board, onto an occupied forward square, by the inactive side, or exposing the mover's king | No promotion prompt or legal move; all pieces and the active side are preserved | Yes | `GamePromotionTest.rejectsIllegalPromotionMoves`, `GamePromotionTest.rejectsPromotionThatExposesOwnKing` |
+| G39 | `isInCheck` | White promotes to a rook on a clear line to the Black king | Black becomes active and is in check from the new rook | Yes | `GamePromotionTest.promotedPieceCanGiveCheck` |

@@ -2,6 +2,7 @@ package application;
 
 import domain.Board;
 import domain.Color;
+import domain.PieceType;
 
 @FunctionalInterface
 public interface SetupView {
@@ -17,5 +18,10 @@ public interface SetupView {
 
     default void showInvalidMove(String message) {
         // Optional for non-interactive views.
+    }
+
+    default PieceType choosePromotion(Messages messages) {
+        // No choice was made. The controller leaves the pawn selected.
+        return null;
     }
 }
