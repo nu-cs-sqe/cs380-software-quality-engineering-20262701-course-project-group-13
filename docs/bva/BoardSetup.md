@@ -76,3 +76,14 @@ is introduced. Invalid internal calls are outside this helper's contract.
 | --- | --- | --- | --- | --- |
 | B21 | Validated move onto an empty square | Same piece at destination; source null; other 62 references unchanged | Yes | `GameMovementTest.movesBothColorsAndAlternatesTurns` |
 | B22 | Validated capture | Opposing piece replaced by the moving reference; source null; other 62 references unchanged | Yes | `GameMovementTest.capturesOpposingPieceForBothColors` |
+
+## Internal move preview
+
+`afterMove(fromRow, fromCol, toRow, toCol)` produces an independent board
+for a validated move. It transfers the moving reference in the preview,
+retains all other references besides the destination, and leaves the
+original unchanged. The caller supplies valid coordinates and a piece.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| B23 | `afterMove` | Starting board with a piece at the target | Preview source clears, mover replaces target, other 62 references match, and original position is unchanged | No | `BoardTest.previewsCaptureWithoutChangingOriginal` |
