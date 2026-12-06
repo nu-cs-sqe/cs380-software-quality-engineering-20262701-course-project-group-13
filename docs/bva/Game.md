@@ -90,3 +90,19 @@ or by another piece removing or blocking the threat.
 | G27 | `canSelectPiece`, `tryMove` | Both kings on starting squares, then Black can capture an undefended knight on e7 | Only the active king is selectable; the safe king capture transfers the piece and passes the turn | Yes | `KingSafetyTest.selectsKingsAndAllowsSafeKingCapture` |
 | G28 | `tryMove` | Black king attempts e8-e7 to capture a knight defended by a second White knight | False; the source and captured-piece candidate remain in place, and the turn stays Black | Yes | `KingSafetyTest.rejectsKingCaptureOntoAttackedSquare` |
 | G29 | `tryMove` | Fixture places the opposing king at the destination of a knight move | False; kings, board, and active color remain unchanged | Yes | `KingSafetyTest.rejectsCapturingOpposingKing` |
+
+## Ordinary pawn turns
+
+[MovementValidator.md](MovementValidator.md) covers pawn geometry and blocked paths.
+These cases cover selection, board and turn updates, and king safety through
+the public game API and the Swing board. The cases cover single and double
+advances and ordinary diagonal captures. Promotion and en passant have
+separate rules.
+
+| ID | Method or flow | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G30 | `canSelectPiece` | White and Black starting pawns on the first and last files, before and after White's first move | Only the active side's pawns can be selected | No | `GameMovementTest.selectsOnlyActivePawnsOnFileBoundaries` |
+| G31 | `tryMove` | From the starting position, a2-a3, e7-e5, d2-d4, e5xd4 | Both colors can advance; Black takes White's pawn, only the move's source and destination change, and each success passes the turn | No | `GameMovementTest.playsOrdinaryPawnMovesAndBlackCapture` |
+| G32 | `tryMove` | White attempts d2-e3 with e3 empty | False; the board and active color are unchanged | No | `GameMovementTest.rejectsMovesWithoutChangingState` |
+| G33 | `tryMove` | Black bishop on b4 is blocked by White's d2 pawn along the diagonal to e1; White attempts d2-d3 | False; the pawn stays on d2, every square is unchanged, and White remains active | No | `GameMovementTest.rejectsPawnMoveThatExposesOwnKing` |
+| G34 | Swing board | In English and Spanish, click e2, attempt e3's neighboring empty square f3, then play e2-e4, d7-d5, e4xd5, and e7-e6 | Selection and turn indicator follow the active player; the invalid attempt preserves the board and selection; the White pawn replaces the Black pawn on d5 | No | `KnightTurnViewTest.playsPawnTurnsThroughSquareButtons` |
