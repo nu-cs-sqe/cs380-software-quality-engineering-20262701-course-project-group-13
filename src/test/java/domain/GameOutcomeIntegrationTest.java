@@ -95,6 +95,15 @@ class GameOutcomeIntegrationTest {
     }
 
     @Test
+    void isolatedLegalityRejectsTheOtherColorsPiece() {
+        Game game = new Game();
+        Board position = GameOutcomeBoards.position("Ke1 ke8 na8");
+
+        assertTrue(game.isLegalMove(position, Color.BLACK, 0, 0, 2, 1));
+        assertFalse(game.isLegalMove(position, Color.WHITE, 0, 0, 2, 1));
+    }
+
+    @Test
     void enPassantOnlyDefensePreventsMate() {
         Game game = new Game();
         play(game, "e2e3");
