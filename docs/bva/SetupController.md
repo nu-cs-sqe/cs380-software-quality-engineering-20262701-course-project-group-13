@@ -48,7 +48,7 @@ These cases are implemented in `KnightTurnControllerTest`.
 | --- | --- | --- | --- | --- | --- |
 | C09 | `handleSquareClick` | Before language/start | IllegalStateException; no callback | Yes | `requiresStartedGameBeforeClick` |
 | C10 | `handleSquareClick` | No selection; active knight clicked | Selected coordinates reported; board/turn unchanged | Yes | `selectsActiveKnight` |
-| C11 | `handleSquareClick` | No selection; empty, opponent, unsupported piece, or out-of-bounds square | No selection or state change | Yes | `ignoresUnselectableFirstClick` |
+| C11 | `handleSquareClick` | No selection; empty, opponent (including a pawn), or out-of-bounds square | No selection or state change | Yes | `ignoresUnselectableFirstClick` |
 | C12 | `handleSquareClick` | Selected knight clicked again | Selection becomes (-1,-1); next empty click does not move | Yes | `clickingSelectedKnightDeselects` |
 | C13 | `handleSquareClick` | Another active knight clicked | Selection moves to that knight | Yes | `canReselectAnotherKnight` |
 | C14 | `handleSquareClick` | Valid destination after selection, White then Black | Two real moves; each clears selection, refreshes board and switches turns | Yes | `playsAlternatingKnightTurns` |

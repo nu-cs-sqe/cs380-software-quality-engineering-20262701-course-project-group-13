@@ -1,11 +1,7 @@
 package domain;
 
-import java.util.Set;
-
 public class Game {
     private static final int BOARD_SIZE = 8;
-    private static final Set<PieceType> PLAYABLE_TYPES =
-            Set.of(PieceType.KNIGHT, PieceType.ROOK, PieceType.BISHOP, PieceType.QUEEN, PieceType.KING);
     private final MovementValidator movementValidator = new MovementValidator();
     private final AttackDetector attackDetector = new AttackDetector();
     private Board board;
@@ -38,7 +34,7 @@ public class Game {
             return false;
         }
         Piece piece = board.getPieceAt(row, col);
-        return piece != null && piece.getColor() == activeColor && PLAYABLE_TYPES.contains(piece.getType());
+        return piece != null && piece.getColor() == activeColor;
     }
 
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
