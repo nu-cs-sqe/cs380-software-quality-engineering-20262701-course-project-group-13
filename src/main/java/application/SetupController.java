@@ -15,19 +15,24 @@ public class SetupController {
             GameOutcome.BLACK_WINS, "game.result.blackWins",
             GameOutcome.STALEMATE, "game.result.stalemate");
     private final SetupView view;
-    private final Game game;
+    private Game game;
     private Messages messages;
     private int selectedRow = NO_SELECTION;
     private int selectedCol = NO_SELECTION;
 
     public SetupController(SetupView view) {
         this.view = Objects.requireNonNull(view, "view");
-        game = new Game();
     }
 
     public void startGame(Locale locale) {
+        startGame(locale, false);
+    }
+
+    public void startGame(Locale locale, boolean superKnights) {
         messages = new Messages(locale);
-        newGame();
+        game = new Game(superKnights);
+        clearSelection();
+        presentGame();
     }
 
     public void newGame() {

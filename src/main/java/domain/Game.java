@@ -16,6 +16,7 @@ public class Game {
     private final MovementValidator movementValidator = new MovementValidator();
     private final GameOutcomeEvaluator outcomeEvaluator = new GameOutcomeEvaluator();
     private final AttackDetector attackDetector = new AttackDetector();
+    private final KnightMovement knightMovement;
     private final CastlingRules castlingRules = new CastlingRules();
     private final CastlingRights castlingRights = new CastlingRights();
     private Board board;
@@ -28,11 +29,16 @@ public class Game {
     }
 
     public Game() {
+        this(false);
+    }
+
+    public Game(boolean superKnights) {
+        knightMovement = superKnights ? KnightMovement.SUPER : KnightMovement.STANDARD;
         startNewGame();
     }
 
     public void startNewGame() {
-        board = new Board();
+        board = new Board(knightMovement);
         board.setupStartingPosition();
         activeColor = Color.WHITE;
         outcome = GameOutcome.ONGOING;
