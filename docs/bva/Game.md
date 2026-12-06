@@ -105,3 +105,18 @@ separate rules.
 | G32 | `tryMove` | White attempts d2-e3 with e3 empty | False; the board and active color are unchanged | Yes | `GameMovementTest.rejectsMovesWithoutChangingState` |
 | G33 | `tryMove` | Black bishop on b4 is blocked by White's d2 pawn along the diagonal to e1; White attempts d2-d3 | False; the pawn stays on d2, every square is unchanged, and White remains active | Yes | `GameMovementTest.rejectsPawnMoveThatExposesOwnKing` |
 | G34 | Swing board | In English and Spanish, select e2, attempt e2-f3 onto an empty square, then play e2-e4, d7-d5, e4xd5, and e7-e6 | Selection and turn indicator follow the active player; the invalid attempt preserves the board and selection; the White pawn replaces the Black pawn on d5 | Yes | `KnightTurnViewTest.playsPawnTurnsThroughSquareButtons` |
+
+## Pawn promotion
+
+White promotes on row 0 and Black on row 7. `requiresPromotion` reports
+whether a legal move needs a choice without changing the board or turn.
+`tryMove` accepts a promotion choice only for that kind of move. A missing
+or invalid choice leaves the position and active player unchanged.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G35 | `requiresPromotion`, `tryMove` | Both colors: one step from the last rank, advance to an empty square or capture, with each of queen, rook, bishop, and knight | The query leaves the position unchanged; a valid choice clears the source, replaces the destination with the requested piece of the mover's color, and switches sides | No | `GamePromotionTest.promotesOnAdvanceOrCapture` |
+| G36 | `requiresPromotion`, `tryMove` | A legal last-rank advance with no choice, pawn, or king | A choice is required; each attempt is refused with the source, destination, and turn unchanged | No | `GamePromotionTest.rejectsMissingAndInvalidChoices` |
+| G37 | `requiresPromotion`, `tryMove` | White pawn's ordinary advance or White knight's move with a queen choice | No promotion prompt; an extraneous choice is refused | No | `GamePromotionTest.rejectsChoicesForOrdinaryMoves` |
+| G38 | `requiresPromotion`, `tryMove` | Last-rank attempt off the board, onto an occupied forward square, by the inactive side, or exposing the mover's king | No promotion prompt or legal move; all pieces and the active side are preserved | No | `GamePromotionTest.rejectsIllegalPromotionMoves`, `GamePromotionTest.rejectsPromotionThatExposesOwnKing` |
+| G39 | `isInCheck` | White promotes to a rook on a clear line to the Black king | Black becomes active and is in check from the new rook | No | `GamePromotionTest.promotedPieceCanGiveCheck` |

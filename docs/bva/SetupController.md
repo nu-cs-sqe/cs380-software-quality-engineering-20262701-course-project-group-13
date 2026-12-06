@@ -85,3 +85,10 @@ clearing check. Reset and a successful defense refresh the displayed turn.
 | --- | --- | --- | --- | --- | --- |
 | C22 | `handleSquareClick`, `newGame` | English and Spanish boards; check by a knight on c7, reject an unrelated knight move, then capture the checking knight and reset | Shows localized check and preserves it on rejection; a successful defense and reset display the usual turn label | Yes | `KnightTurnViewTest.displaysCheckUntilDefended` |
 | C23 | `handleSquareClick`, optional `showCheck` callback | View implements only `showGame`; White knight checks Black from c7 | View still receives the checked position and active color | Yes | `KnightTurnControllerTest.viewWithOnlyShowGameReceivesCheckedPosition` |
+
+## Pawn promotion
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C24 | `handleSquareClick`, `choosePromotion` | English or Spanish board; reach a legal promotion capture and dismiss the chooser | The board, turn, and selected pawn stay in place, with no invalid-move message | No | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
+| C25 | `handleSquareClick`, `choosePromotion` | Retry the capture and choose a knight | The promoted knight replaces the captured piece before the board redraws and the turn passes | No | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
