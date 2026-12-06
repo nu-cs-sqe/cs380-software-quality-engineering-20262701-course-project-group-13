@@ -53,6 +53,7 @@ public class BoardView extends JPanel {
     private final transient Runnable newGameAction;
     private final transient BiConsumer<Integer, Integer> squareAction;
     private final JLabel status;
+    private final JLabel turnLabel;
 
     public BoardView(Board board, Color activeColor, Messages messages, SetupController controller) {
         super(new BorderLayout(GAP, GAP));
@@ -61,7 +62,10 @@ public class BoardView extends JPanel {
         squareAction = controller::handleSquareClick;
         setBackground(BACKGROUND);
         setBorder(BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING));
-        add(createHeader(activeColor), BorderLayout.NORTH);
+        String color = messages.text("color." + activeColor.name().toLowerCase(Locale.ROOT));
+        turnLabel = label(messages.text("turn", color), TEXT_SIZE, Font.PLAIN);
+        turnLabel.setName("turnLabel");
+        add(createHeader(), BorderLayout.NORTH);
         add(createBoard(board), BorderLayout.CENTER);
         status = label(messages.text("board.note"), TEXT_SIZE, Font.PLAIN);
         status.setName("statusLabel");
@@ -84,19 +88,21 @@ public class BoardView extends JPanel {
         status.setForeground(INK);
     }
 
+    public void showCheck(String message) {
+        turnLabel.setText(message);
+        turnLabel.setForeground(ERROR);
+    }
+
     public void showInvalidMove(String message) {
         status.setText(message);
         status.setForeground(ERROR);
     }
 
-    private JPanel createHeader(Color activeColor) {
+    private JPanel createHeader() {
         JPanel header = transparentPanel(new BorderLayout(GAP, GAP));
         JPanel headings = transparentPanel(new BorderLayout(0, GAP));
         headings.add(label(messages.text("board.title"), TITLE_SIZE, Font.BOLD), BorderLayout.NORTH);
-        String color = messages.text("color." + activeColor.name().toLowerCase(Locale.ROOT));
-        JLabel turn = label(messages.text("turn", color), TEXT_SIZE, Font.PLAIN);
-        turn.setName("turnLabel");
-        headings.add(turn, BorderLayout.SOUTH);
+        headings.add(turnLabel, BorderLayout.SOUTH);
         header.add(headings, BorderLayout.CENTER);
         JButton newGame = actionButton(messages.text("action.newGame"));
         newGame.setName("newGameButton");

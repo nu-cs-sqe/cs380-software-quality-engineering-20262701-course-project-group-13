@@ -26,7 +26,7 @@ class GameMovementTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "0, 6", "6, 0", "7, 4"})
+    @CsvSource({"3, 3", "0, 1", "0, 6", "1, 0"})
     void rejectsUnselectableSquares(int row, int col) {
         assertFalse(new Game().canSelectPiece(row, col));
     }
@@ -66,7 +66,7 @@ class GameMovementTest {
 
     @ParameterizedTest
     @CsvSource({
-        "0, 1, 2, 2", "3, 3, 5, 4", "6, 0, 4, 1", "7, 1, 7, 1",
+        "0, 1, 2, 2", "3, 3, 5, 4", "6, 3, 5, 4", "7, 1, 7, 1",
         "7, 1, 5, 1", "7, 1, 6, 3", "7, 1, 4, 2", "7, 1, 6, 2",
         "7, 0, 5, 1", "7, 2, 5, 3", "7, 3, 5, 4", "7, 4, 5, 5"
     })
@@ -187,6 +187,41 @@ class GameMovementTest {
         assertTrue(game.tryMove(0, 6, 2, 5));
         assertTransfer(game, 6, 4, 5, 4, Color.BLACK);
         assertEquals(30, countPieces(game.getBoard()));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0", "7"})
+    void selectsOnlyActivePawnsOnFileBoundaries(int col) {
+        Game game = new Game();
+        assertTrue(game.canSelectPiece(6, col));
+        assertFalse(game.canSelectPiece(1, col));
+
+        assertTrue(game.tryMove(6, 3, 5, 3));
+
+        assertTrue(game.canSelectPiece(1, col));
+        assertFalse(game.canSelectPiece(6, col));
+    }
+
+    @Test
+    void playsOrdinaryPawnMovesAndBlackCapture() {
+        Game game = new Game();
+        assertTransfer(game, 6, 0, 5, 0, Color.BLACK);
+        assertTransfer(game, 1, 4, 3, 4, Color.WHITE);
+        assertTransfer(game, 6, 3, 4, 3, Color.BLACK);
+        assertTransfer(game, 3, 4, 4, 3, Color.WHITE);
+
+        assertEquals(31, countPieces(game.getBoard()));
+    }
+
+    @Test
+    void rejectsPawnMoveThatExposesOwnKing() {
+        Game game = new Game();
+        play(game, new int[][] {{6, 0, 5, 0}, {1, 4, 2, 4}, {5, 0, 4, 0}, {0, 5, 4, 1}});
+
+        assertFalse(game.isInCheck());
+        assertTrue(game.canSelectPiece(6, 3));
+        assertTrue(new MovementValidator().isValidMovement(game.getBoard(), 6, 3, 5, 3));
+        assertRejected(game, 6, 3, 5, 3);
     }
 
     private static Game prepareCapture(Color color) {

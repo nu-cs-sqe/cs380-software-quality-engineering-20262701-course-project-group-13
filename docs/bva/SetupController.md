@@ -48,7 +48,7 @@ These cases are implemented in `KnightTurnControllerTest`.
 | --- | --- | --- | --- | --- | --- |
 | C09 | `handleSquareClick` | Before language/start | IllegalStateException; no callback | Yes | `requiresStartedGameBeforeClick` |
 | C10 | `handleSquareClick` | No selection; active knight clicked | Selected coordinates reported; board/turn unchanged | Yes | `selectsActiveKnight` |
-| C11 | `handleSquareClick` | No selection; empty, opponent, unsupported piece, or out-of-bounds square | No selection or state change | Yes | `ignoresUnselectableFirstClick` |
+| C11 | `handleSquareClick` | No selection; empty, opponent (including a pawn), or out-of-bounds square | No selection or state change | Yes | `ignoresUnselectableFirstClick` |
 | C12 | `handleSquareClick` | Selected knight clicked again | Selection becomes (-1,-1); next empty click does not move | Yes | `clickingSelectedKnightDeselects` |
 | C13 | `handleSquareClick` | Another active knight clicked | Selection moves to that knight | Yes | `canReselectAnotherKnight` |
 | C14 | `handleSquareClick` | Valid destination after selection, White then Black | Two real moves; each clears selection, refreshes board and switches turns | Yes | `playsAlternatingKnightTurns` |
@@ -74,3 +74,21 @@ exercise the Play a Turn feature in addition to the existing New Game feature.
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
 | C21 | `handleSquareClick` | English and Spanish boards; select the queen, attempt d1-d3 while blocked, then play a diagonal capture and straight move through square buttons | Invalid move preserves selection, board and turn; each accepted move redraws the board, clears selection and updates the localized turn label | Yes | `KnightTurnViewTest.playsQueenThroughSquareButtons` |
+
+## Check indicator
+
+The view's optional `showCheck(String)` callback displays the active player and
+check in the turn label. A rejected move can update the move feedback without
+clearing check. Reset and a successful defense refresh the displayed turn.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C22 | `handleSquareClick`, `newGame` | English and Spanish boards; check by a knight on c7, reject an unrelated knight move, then capture the checking knight and reset | Shows localized check and preserves it on rejection; a successful defense and reset display the usual turn label | Yes | `KnightTurnViewTest.displaysCheckUntilDefended` |
+| C23 | `handleSquareClick`, optional `showCheck` callback | View implements only `showGame`; White knight checks Black from c7 | View still receives the checked position and active color | Yes | `KnightTurnControllerTest.viewWithOnlyShowGameReceivesCheckedPosition` |
+
+## Pawn promotion
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| C24 | `handleSquareClick`, `choosePromotion` | English or Spanish board; reach a legal promotion capture and dismiss the chooser | The board, turn, and selected pawn stay in place, with no invalid-move message | Yes | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
+| C25 | `handleSquareClick`, `choosePromotion` | Retry the capture and choose a knight | The promoted knight replaces the captured piece before the board redraws and the turn passes | Yes | `KnightTurnViewTest.cancelsAndRetriesPromotion` |

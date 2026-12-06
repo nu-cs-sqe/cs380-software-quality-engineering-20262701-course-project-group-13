@@ -3,6 +3,7 @@ package application;
 import domain.Board;
 import domain.Color;
 import domain.Piece;
+import domain.PieceType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -43,7 +44,7 @@ class KnightTurnControllerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3, 3", "0, 1", "6, 0", "-1, 1", "8, 1", "1, -1", "1, 8"})
+    @CsvSource({"3, 3", "0, 1", "1, 0", "-1, 1", "8, 1", "1, -1", "1, 8"})
     void ignoresUnselectableFirstClick(int row, int col) {
         Fixture fixture = new Fixture("en");
 
@@ -110,7 +111,7 @@ class KnightTurnControllerTest {
 
     @ParameterizedTest
     @CsvSource({
-        "en, 6, 3", "es, 6, 3", "en, 6, 2", "en, -1, 3", "en, 8, 3", "en, 3, -1", "en, 3, 8"
+        "en, 5, 3", "es, 5, 3", "en, 5, 1", "en, -1, 3", "en, 8, 3", "en, 3, -1", "en, 3, 8"
     })
     void invalidDestinationKeepsSelection(String language, int row, int col) {
         Fixture fixture = new Fixture(language);
@@ -138,7 +139,7 @@ class KnightTurnControllerTest {
         Fixture fixture = new Fixture("es");
         Board before = fixture.board();
         fixture.controller.handleSquareClick(7, 1);
-        fixture.controller.handleSquareClick(6, 3);
+        fixture.controller.handleSquareClick(5, 3);
         assertNotNull(fixture.error);
 
         fixture.controller.newGame();
@@ -190,10 +191,32 @@ class KnightTurnControllerTest {
         controller.startGame(Locale.ENGLISH);
 
         controller.handleSquareClick(7, 1);
-        controller.handleSquareClick(6, 3);
+        controller.handleSquareClick(5, 3);
         controller.handleSquareClick(5, 2);
 
         assertEquals(List.of(Color.WHITE, Color.BLACK), colors);
+    }
+
+    @Test
+    void viewWithOnlyShowGameReceivesCheckedPosition() {
+        List<Color> colors = new ArrayList<>();
+        List<Piece> c7Pieces = new ArrayList<>();
+        SetupController controller = new SetupController((board, color, messages) -> {
+            colors.add(color);
+            c7Pieces.add(board.getPieceAt(1, 2));
+        });
+        controller.startGame(Locale.ENGLISH);
+        int[][] moves = {{7, 1, 5, 2}, {0, 1, 2, 2}, {5, 2, 3, 3}, {2, 2, 0, 1}, {3, 3, 1, 2}};
+        for (int[] move : moves) {
+            controller.handleSquareClick(move[0], move[1]);
+            controller.handleSquareClick(move[2], move[3]);
+        }
+
+        assertEquals(List.of(Color.WHITE, Color.BLACK, Color.WHITE, Color.BLACK, Color.WHITE, Color.BLACK), colors);
+        Piece checkingPiece = c7Pieces.get(c7Pieces.size() - 1);
+        assertNotNull(checkingPiece);
+        assertEquals(Color.WHITE, checkingPiece.getColor());
+        assertEquals(PieceType.KNIGHT, checkingPiece.getType());
     }
 
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
