@@ -106,6 +106,56 @@ class CastlingRightsTest {
         assertRights(Color.BLACK, true, true);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "7, 1", "7, 3", "7, 5", "7, 6", "6, 0", "6, 4", "6, 7",
+        "0, 1", "0, 3", "0, 5", "0, 6", "1, 0", "1, 4", "1, 7"
+    })
+    void ignoresSquaresNextToStartSquares(int row, int col) {
+        rights.recordMove(row, col, 3, 3);
+        rights.recordMove(3, 3, row, col);
+
+        assertRights(Color.WHITE, true, true);
+        assertRights(Color.BLACK, true, true);
+    }
+
+    @Test
+    void ignoresInteriorMoves() {
+        rights.recordMove(4, 3, 3, 3);
+
+        assertRights(Color.WHITE, true, true);
+        assertRights(Color.BLACK, true, true);
+    }
+
+    @Test
+    void revokedRightsStayRevoked() {
+        rights.recordMove(7, 7, 5, 7);
+        rights.recordMove(4, 3, 3, 3);
+        rights.recordMove(5, 7, 7, 7);
+
+        assertRights(Color.WHITE, false, true);
+        assertRights(Color.BLACK, true, true);
+    }
+
+    @Test
+    void revokesRightsIndependently() {
+        rights.recordMove(7, 7, 5, 7);
+        assertRights(Color.WHITE, false, true);
+        assertRights(Color.BLACK, true, true);
+
+        rights.recordMove(7, 0, 5, 0);
+        assertRights(Color.WHITE, false, false);
+        assertRights(Color.BLACK, true, true);
+
+        rights.recordMove(0, 7, 2, 7);
+        assertRights(Color.WHITE, false, false);
+        assertRights(Color.BLACK, false, true);
+
+        rights.recordMove(0, 0, 2, 0);
+        assertRights(Color.WHITE, false, false);
+        assertRights(Color.BLACK, false, false);
+    }
+
     private void assertRights(Color color, boolean kingside, boolean queenside) {
         assertEquals(kingside, rights.canCastleKingside(color));
         assertEquals(queenside, rights.canCastleQueenside(color));
