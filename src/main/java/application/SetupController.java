@@ -24,6 +24,10 @@ public class SetupController {
         newGame();
     }
 
+    public void startGame(Locale locale, boolean superKnights) {
+        startGame(locale);
+    }
+
     public void newGame() {
         requireStartedGame();
         game.startNewGame();

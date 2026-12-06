@@ -16,6 +16,10 @@ public class Game {
         startNewGame();
     }
 
+    public Game(boolean superKnights) {
+        this();
+    }
+
     public void startNewGame() {
         board = new Board();
         board.setupStartingPosition();

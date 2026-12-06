@@ -23,6 +23,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class MessagesTest {
     @ParameterizedTest
+    @CsvSource({"en, Super Knights (2 × 1 and 3 × 2 jumps)", "es, Supercaballos (saltos de 2 × 1 y 3 × 2)"})
+    void readsSuperKnightsOption(String language, String expected) {
+        assertEquals(expected, new Messages(Locale.forLanguageTag(language)).text("welcome.superKnights"));
+    }
+
+    @ParameterizedTest
     @CsvSource({
         "en, Pawn promotion, Choose a piece for your pawn.",
         "es, Promoción de peón, Elige una pieza para tu peón."

@@ -9,6 +9,12 @@ public class Board {
 
     private final Piece[][] squares = new Piece[BOARD_SIZE][BOARD_SIZE];
 
+    public Board() {
+    }
+
+    Board(KnightMovement knightMovement) {
+    }
+
     public void setupStartingPosition() {
         PieceType[] backRank = {
             PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
