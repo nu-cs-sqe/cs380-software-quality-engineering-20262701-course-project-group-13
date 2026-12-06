@@ -147,6 +147,23 @@ Black able to defend by playing d8×c7.
 | GE35 | `Ra7 Ke1 ke8`, recording probe accepts a7–a8 | White | First legal candidate in row-major order | True on the first candidate; the probe receives no later calls. | `GameOutcomeEvaluatorTest.stopsAfterFirstLegalMove` | Yes |
 | GE36 | `Ke8` and one eligible black piece at h2, once per type; include black king at a2 for non-king variants. Recording probe accepts h2–h1 in one run and rejects every candidate in another. | Black | Synthetic scanner fixture, last candidate or zero matches | True when the final pair succeeds and false only after exhaustion otherwise. Each type at h2 is scanned, and the opposing source at e8 is skipped. | `GameOutcomeEvaluatorTest.scansEveryPieceTypeThroughLastDestination` | Yes |
 
+## Component verification and remaining dependencies
+
+GE35 and GE36 use a recording probe to verify source filtering, destination
+order, and early exit. The evaluator's decision table is tested by
+`GameOutcomeEvaluatorTest.reportsOngoingWithAnAvailableMove` and
+`GameOutcomeEvaluatorTest.distinguishesTerminalOutcomesWhenNoMoveIsAvailable`.
+Those tests use the real attack detector with a controlled candidate probe.
+The probe supplies the availability decision, so GE01–GE23 still need the
+shared legality check before their full position expectations can be marked
+verified.
+
+PR #24 has since merged on GitHub main at `b9f2324`. This feature branch
+still starts from `f6dde20`, and the merged safety check remains inline in
+`Game.tryMove()`. The future integration still needs the shared check,
+playable pawn turns, and the special-move pipeline. Promotion is in open
+PR #26 at this checkpoint. No live caller receives these component results.
+
 ## Proposed implementation increments
 
 1. Drive the outcome table and scan with failing tests first. Commit the
