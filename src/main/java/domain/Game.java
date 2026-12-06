@@ -37,6 +37,14 @@ public class Game {
         return piece != null && piece.getColor() == activeColor;
     }
 
+    public boolean requiresPromotion(int fromRow, int fromCol, int toRow, int toCol) {
+        return false;
+    }
+
+    public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        return tryMove(fromRow, fromCol, toRow, toCol);
+    }
+
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
         if (!canSelectPiece(fromRow, fromCol)
                 || !movementValidator.isValidMovement(board, fromRow, fromCol, toRow, toCol)) {

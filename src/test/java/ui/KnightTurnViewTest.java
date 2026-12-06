@@ -6,6 +6,7 @@ import application.SetupView;
 import domain.Board;
 import domain.Color;
 import domain.Piece;
+import domain.PieceType;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -281,6 +282,50 @@ class KnightTurnViewTest {
         });
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void cancelsAndRetriesPromotion(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            boolean spanish = language.equals("es");
+            String white = spanish ? "Juegan las blancas" : "White to move";
+            String black = spanish ? "Juegan las negras" : "Black to move";
+            clickMove(fixture, 6, 0, 4, 0);
+            clickMove(fixture, 1, 7, 3, 7);
+            clickMove(fixture, 4, 0, 3, 0);
+            clickMove(fixture, 3, 7, 4, 7);
+            clickMove(fixture, 3, 0, 2, 0);
+            clickMove(fixture, 4, 7, 5, 7);
+            clickMove(fixture, 2, 0, 1, 1);
+            clickMove(fixture, 5, 7, 6, 6);
+            Board board = fixture.board.get();
+            Piece pawn = board.getPieceAt(1, 1);
+            Piece captured = board.getPieceAt(0, 0);
+            assertEquals(0, fixture.promotionRequests);
+
+            clickMove(fixture, 1, 1, 0, 0);
+
+            assertEquals(1, fixture.promotionRequests);
+            assertTrue(square(fixture, 1, 1).isSelected());
+            assertSame(pawn, board.getPieceAt(1, 1));
+            assertSame(captured, board.getPieceAt(0, 0));
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            assertEquals(new Messages(Locale.forLanguageTag(language)).text("board.note"),
+                    label(fixture, "statusLabel").getText());
+
+            fixture.promotionChoice = PieceType.KNIGHT;
+            square(fixture, 0, 0).doClick();
+
+            assertEquals(2, fixture.promotionRequests);
+            assertNull(square(fixture, 1, 1).getIcon());
+            assertEquals(PieceType.KNIGHT, board.getPieceAt(0, 0).getType());
+            assertEquals(Color.WHITE, board.getPieceAt(0, 0).getColor());
+            assertNotNull(square(fixture, 0, 0).getIcon());
+            assertFalse(square(fixture, 0, 0).isSelected());
+            assertEquals(black, label(fixture, "turnLabel").getText());
+        });
+    }
+
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
         square(fixture, fromRow, fromCol).doClick();
         square(fixture, toRow, toCol).doClick();
@@ -314,6 +359,8 @@ class KnightTurnViewTest {
         private final AtomicReference<Board> board = new AtomicReference<>();
         private final AtomicReference<BoardView> view = new AtomicReference<>();
         private final SetupController controller = new SetupController(this);
+        private int promotionRequests;
+        private PieceType promotionChoice;
 
         Fixture(String language) {
             controller.startGame(Locale.forLanguageTag(language));
@@ -338,6 +385,12 @@ class KnightTurnViewTest {
         @Override
         public void showInvalidMove(String message) {
             view.get().showInvalidMove(message);
+        }
+
+        @Override
+        public PieceType choosePromotion(Messages messages) {
+            promotionRequests++;
+            return promotionChoice == null ? SetupView.super.choosePromotion(messages) : promotionChoice;
         }
     }
 }
