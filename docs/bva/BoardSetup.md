@@ -98,4 +98,4 @@ original unchanged. The caller supplies valid coordinates and a piece.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| B25 | `movePiece`, `afterMove` | Game supplies a validated en passant move for either color | Mover transfers to the empty destination and the pawn on the source rank and destination file is removed. Preview leaves the live board unchanged | Yes | `GameEnPassantTest.capturesAfterDoubleAdvance`, `GameEnPassantTest.rejectsExposingOwnKing` |
+| B25 | `captureEnPassant`, `afterEnPassant` | Game supplies a validated en passant move for either color | Mover transfers to the empty destination and the pawn on the source rank and destination file is removed. Preview leaves the live board unchanged | Yes | `GameEnPassantTest.capturesAfterDoubleAdvance`, `GameEnPassantTest.rejectsExposingOwnKing` |

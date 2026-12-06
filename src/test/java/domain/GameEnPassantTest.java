@@ -38,6 +38,19 @@ class GameEnPassantTest {
     }
 
     @Test
+    void castlingClearsOpportunity() {
+        Game game = new Game();
+        play(game, new int[][] {
+            {7, 6, 5, 5}, {1, 2, 3, 2}, {6, 4, 4, 4}, {3, 2, 4, 2},
+            {7, 5, 6, 4}, {1, 7, 2, 7}, {4, 4, 3, 4}, {1, 3, 3, 3}
+        });
+
+        assertTrue(game.tryMove(7, 4, 7, 6));
+        assertEquals(Color.BLACK, game.getActiveColor());
+        assertRejected(game, 4, 2, 5, 3);
+    }
+
+    @Test
     void replacesOpportunityWithNewDoubleAdvance() {
         Game game = readyToCapture(Color.WHITE, 4, 3);
         play(game, new int[][] {{7, 6, 5, 5}, {1, 5, 3, 5}});

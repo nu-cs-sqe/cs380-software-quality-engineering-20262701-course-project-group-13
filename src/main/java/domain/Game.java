@@ -5,6 +5,9 @@ import java.util.Set;
 
 public class Game {
     private static final int BOARD_SIZE = 8;
+    private static final int KINGSIDE_LANDING_COLUMN = 6;
+    private static final int KINGSIDE_ROOK_COLUMN = 7;
+    private static final int QUEENSIDE_ROOK_COLUMN = 0;
     private static final int NO_EN_PASSANT_FILE = -1;
     private static final int WHITE_EN_PASSANT_RANK = 3;
     private static final int BLACK_EN_PASSANT_RANK = 4;
@@ -12,6 +15,8 @@ public class Game {
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
     private final AttackDetector attackDetector = new AttackDetector();
+    private final CastlingRules castlingRules = new CastlingRules();
+    private final CastlingRights castlingRights = new CastlingRights();
     private Board board;
     private Color activeColor;
     private int enPassantFile;
@@ -24,6 +29,7 @@ public class Game {
         board = new Board();
         board.setupStartingPosition();
         activeColor = Color.WHITE;
+        castlingRights.reset();
         enPassantFile = NO_EN_PASSANT_FILE;
     }
 
@@ -60,6 +66,10 @@ public class Game {
         if (!canSelectPiece(fromRow, fromCol)) {
             return false;
         }
+        if (promotion == null && castlingRules.isLegalCastling(board, castlingRights, fromRow, fromCol, toRow, toCol)) {
+            castle(fromRow, fromCol, toCol);
+            return true;
+        }
         Piece mover = board.getPieceAt(fromRow, fromCol);
         boolean enPassant = isEnPassant(mover, fromRow, fromCol, toRow, toCol);
         if (!isLegalMove(fromRow, fromCol, toRow, toCol, enPassant)) {
@@ -74,12 +84,31 @@ public class Game {
             if (promotion != null) {
                 return false;
             }
-            board.movePiece(fromRow, fromCol, toRow, toCol, enPassant);
+            if (enPassant) {
+                board.captureEnPassant(fromRow, fromCol, toRow, toCol);
+            } else {
+                board.movePiece(fromRow, fromCol, toRow, toCol);
+            }
         }
+        castlingRights.recordMove(fromRow, fromCol, toRow, toCol);
         enPassantFile = mover.getType() == PieceType.PAWN && Math.abs(toRow - fromRow) == 2
                 ? toCol : NO_EN_PASSANT_FILE;
-        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        switchActiveColor();
         return true;
+    }
+
+    private void castle(int row, int kingFromCol, int kingToCol) {
+        boolean kingside = kingToCol == KINGSIDE_LANDING_COLUMN;
+        int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
+        int rookToCol = (kingFromCol + kingToCol) / 2;
+        board.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
+        castlingRights.recordMove(row, kingFromCol, row, kingToCol);
+        enPassantFile = NO_EN_PASSANT_FILE;
+        switchActiveColor();
+    }
+
+    private void switchActiveColor() {
+        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
     }
 
     private boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol, boolean enPassant) {
@@ -90,7 +119,8 @@ public class Game {
         if (destination != null && destination.getType() == PieceType.KING) {
             return false;
         }
-        Board preview = board.afterMove(fromRow, fromCol, toRow, toCol, enPassant);
+        Board preview = enPassant ? board.afterEnPassant(fromRow, fromCol, toRow, toCol)
+                : board.afterMove(fromRow, fromCol, toRow, toCol);
         return !attackDetector.isInCheck(preview, activeColor);
     }
 
