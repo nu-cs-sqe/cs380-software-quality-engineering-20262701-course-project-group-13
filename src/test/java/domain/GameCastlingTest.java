@@ -206,6 +206,22 @@ class GameCastlingTest {
         assertTrue(game.isInCheck());
     }
 
+    @Test
+    void castlingRevokesBothRights() {
+        Game game = new Game();
+        Board board = game.getBoard();
+        board.movePiece(7, 1, 5, 2);
+        board.movePiece(7, 2, 4, 1);
+        board.movePiece(7, 3, 4, 3);
+        board.movePiece(7, 6, 5, 5);
+        board.movePiece(7, 5, 4, 2);
+        assertTrue(game.tryMove(7, 4, 7, 6));
+        assertTrue(game.tryMove(1, 0, 2, 0));
+        board.movePiece(7, 6, 7, 4);
+
+        assertCastleRefused(game, 7, 2);
+    }
+
     private void assertRefusedWhenRookAttacks(boolean kingside, int attackedCol) {
         Game game = ready(kingside);
         Board board = game.getBoard();
