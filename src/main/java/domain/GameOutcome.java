@@ -1,6 +1,6 @@
 package domain;
 
-enum GameOutcome {
+public enum GameOutcome {
     ONGOING,
     WHITE_WINS,
     BLACK_WINS,

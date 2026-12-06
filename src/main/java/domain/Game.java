@@ -20,6 +20,7 @@ public class Game {
     private final CastlingRights castlingRights = new CastlingRights();
     private Board board;
     private Color activeColor;
+    private GameOutcome outcome;
     private int enPassantFile;
 
     private enum MoveKind {
@@ -34,6 +35,7 @@ public class Game {
         board = new Board();
         board.setupStartingPosition();
         activeColor = Color.WHITE;
+        outcome = GameOutcome.ONGOING;
         castlingRights.reset();
         enPassantFile = NO_EN_PASSANT_FILE;
     }
@@ -47,14 +49,14 @@ public class Game {
     }
 
     public GameOutcome getOutcome() {
-        return GameOutcome.ONGOING;
+        return outcome;
     }
 
     public boolean isInCheck() {
         return attackDetector.isInCheck(board, activeColor);
     }
 
-    GameOutcome evaluateOrdinaryOutcome() {
+    GameOutcome evaluateOutcome() {
         return outcomeEvaluator.evaluate(board, activeColor, this::isLegalMove);
     }
 
@@ -63,7 +65,7 @@ public class Game {
     }
 
     public boolean canSelectPiece(int row, int col) {
-        return canSelectPiece(board, activeColor, row, col);
+        return outcome == GameOutcome.ONGOING && canSelectPiece(board, activeColor, row, col);
     }
 
     private boolean canSelectPiece(Board position, Color mover, int row, int col) {
@@ -83,6 +85,9 @@ public class Game {
     }
 
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        if (outcome != GameOutcome.ONGOING) {
+            return false;
+        }
         MoveKind move = resolveMove(fromRow, fromCol, toRow, toCol);
         if (move == MoveKind.ILLEGAL) {
             return false;
@@ -108,7 +113,8 @@ public class Game {
         castlingRights.recordMove(fromRow, fromCol, toRow, toCol);
         enPassantFile = mover.getType() == PieceType.PAWN && Math.abs(toRow - fromRow) == 2
                 ? toCol : NO_EN_PASSANT_FILE;
-        switchActiveColor();
+        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        outcome = evaluateOutcome();
         return true;
     }
 
@@ -117,10 +123,6 @@ public class Game {
         int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
         int rookToCol = (kingFromCol + kingToCol) / 2;
         board.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
-    }
-
-    private void switchActiveColor() {
-        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
     }
 
     private MoveKind resolveMove(int fromRow, int fromCol, int toRow, int toCol) {

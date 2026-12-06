@@ -33,8 +33,8 @@ class GameOutcomeIntegrationTest {
         assertEquals(active, game.getActiveColor(), scenario);
         assertEquals(checked, game.isInCheck(), scenario);
         assertEquals(expected, game.getOutcome(), scenario);
-        assertEquals(expected, game.evaluateOrdinaryOutcome(), scenario);
-        assertEquals(expected, game.evaluateOrdinaryOutcome(), scenario);
+        assertEquals(expected, game.evaluateOutcome(), scenario);
+        assertEquals(expected, game.evaluateOutcome(), scenario);
         assertSame(board, game.getBoard());
         assertEquals(active, game.getActiveColor());
         assertUnchanged(board, before);
@@ -49,7 +49,7 @@ class GameOutcomeIntegrationTest {
 
         assertFalse(game.isInCheck());
         assertTrue(game.requiresPromotion(1, 7, 0, 7));
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
                 !(fromRow == 1 && fromCol == 7 && toRow == 0 && toCol == 7)
                         && game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
@@ -73,7 +73,7 @@ class GameOutcomeIntegrationTest {
         assertEquals(choice, board.getPieceAt(0, 5).getType());
         assertEquals(checked, game.isInCheck());
         assertEquals(expected, game.getOutcome());
-        assertEquals(expected, game.evaluateOrdinaryOutcome());
+        assertEquals(expected, game.evaluateOutcome());
         assertEquals(choice == PieceType.BISHOP, game.isLegalMove(board, Color.BLACK, 0, 7, 0, 6));
     }
 
@@ -120,8 +120,8 @@ class GameOutcomeIntegrationTest {
         assertTrue(game.isInCheck());
         assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
                 game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertTrue(game.isLegalMove(3, 4, 2, 3));
         assertEquals(Color.WHITE, game.getActiveColor());
         assertUnchanged(board, before);
@@ -154,7 +154,7 @@ class GameOutcomeIntegrationTest {
         assertNull(board.getPieceAt(7, 7));
         assertEquals(Color.BLACK, game.getActiveColor());
         assertFalse(game.isInCheck());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
     }
 
     @ParameterizedTest

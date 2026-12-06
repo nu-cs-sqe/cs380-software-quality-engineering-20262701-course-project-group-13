@@ -139,8 +139,8 @@ class GameOutcomePositionTest {
         Piece[][] before = snapshot(board);
 
         assertTrue(game.isInCheck());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertSame(board, game.getBoard());
         assertEquals(Color.WHITE, game.getActiveColor());
         for (int row = 0; row < BOARD_SIZE; row++) {
