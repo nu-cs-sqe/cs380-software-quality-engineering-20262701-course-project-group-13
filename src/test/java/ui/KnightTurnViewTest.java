@@ -326,6 +326,32 @@ class KnightTurnViewTest {
         });
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void capturesEnPassantThroughSquareButtons(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            String black = language.equals("es") ? "Juegan las negras" : "Black to move";
+            clickMove(fixture, 6, 4, 4, 4);
+            clickMove(fixture, 1, 7, 2, 7);
+            clickMove(fixture, 4, 4, 3, 4);
+            clickMove(fixture, 1, 3, 3, 3);
+            Piece whitePawn = fixture.board.get().getPieceAt(3, 4);
+            assertNotNull(square(fixture, 3, 3).getIcon());
+            assertNull(square(fixture, 2, 3).getIcon());
+
+            clickMove(fixture, 3, 4, 2, 3);
+
+            assertSame(whitePawn, fixture.board.get().getPieceAt(2, 3));
+            assertNotNull(square(fixture, 2, 3).getIcon());
+            assertNull(square(fixture, 3, 4).getIcon());
+            assertNull(square(fixture, 3, 3).getIcon());
+            assertFalse(square(fixture, 2, 3).isSelected());
+            assertEquals(31, countIcons(fixture));
+            assertEquals(black, label(fixture, "turnLabel").getText());
+        });
+    }
+
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
         square(fixture, fromRow, fromCol).doClick();
         square(fixture, toRow, toCol).doClick();
