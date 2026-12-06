@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -216,6 +217,61 @@ class CastlingRulesTest {
 
     private Color opponentOf(Color color) {
         return color == Color.WHITE ? Color.BLACK : Color.WHITE;
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 0, 2, 3, 1",
+        "WHITE, 7, 6, 3, 7",
+        "WHITE, 0, 2, 3, 0",
+        "BLACK, 0, 2, 3, 1"
+    })
+    void allowsAttackedRookAndBFileSquares(Color color, int rookCol, int kingToCol, int attackerRow,
+                                           int attackerCol) {
+        BoardStub board = boardWithKingAndRook(color, rookCol);
+        board.place(attackerRow, attackerCol, new Piece(PieceType.ROOK, opponentOf(color)));
+        int row = homeRow(color);
+
+        assertTrue(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    @Test
+    void ignoresBlockedAttackers() {
+        BoardStub board = boardWithKingAndRook(Color.WHITE, 7);
+        board.place(0, 4, new Piece(PieceType.ROOK, Color.BLACK));
+        board.place(5, 4, new Piece(PieceType.PAWN, Color.WHITE));
+
+        assertTrue(rules.isLegalCastling(board, rights, 7, 4, 7, 6));
+    }
+
+    @Test
+    void leavesBoardAndRightsUnchanged() {
+        BoardStub board = whiteKingWithBothRooks();
+        Piece[][] before = snapshot(board);
+
+        assertTrue(rules.isLegalCastling(board, rights, 7, 4, 7, 6));
+        assertFalse(rules.isLegalCastling(board, rights, 7, 4, 7, 5));
+
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                assertSame(before[row][col], board.getPieceAt(row, col));
+            }
+        }
+        assertTrue(rights.canCastleKingside(Color.WHITE));
+        assertTrue(rights.canCastleQueenside(Color.WHITE));
+        assertTrue(rights.canCastleKingside(Color.BLACK));
+        assertTrue(rights.canCastleQueenside(Color.BLACK));
+    }
+
+    private Piece[][] snapshot(Board board) {
+        Piece[][] copy = new Piece[8][8];
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                copy[row][col] = board.getPieceAt(row, col);
+            }
+        }
+
+        return copy;
     }
 
     private BoardStub whiteKingWithBothRooks() {
