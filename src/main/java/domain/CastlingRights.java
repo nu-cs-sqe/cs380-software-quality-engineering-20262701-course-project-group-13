@@ -33,6 +33,7 @@ final class CastlingRights {
 
     void recordMove(int fromRow, int fromCol, int toRow, int toCol) {
         revokeRightsAt(fromRow, fromCol);
+        revokeRightsAt(toRow, toCol);
     }
 
     void reset() {
