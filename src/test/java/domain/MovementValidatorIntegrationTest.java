@@ -98,6 +98,69 @@ class MovementValidatorIntegrationTest {
 
     @ParameterizedTest
     @CsvSource({
+        "6, 3, 5, 3",
+        "6, 3, 4, 3",
+        "1, 3, 2, 3",
+        "1, 3, 3, 3"
+    })
+    void acceptsStartingPawnAdvancesWithoutChangingBoard(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece[][] before = snapshot();
+
+        assertTrue(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "6, 3, 7, 3",
+        "1, 3, 0, 3",
+        "6, 3, 5, 4",
+        "1, 3, 2, 4"
+    })
+    void rejectsStartingPawnMovesWithoutChangingBoard(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "1, 3, 5, 3, 6, 3, 5, 3",
+        "1, 3, 5, 3, 6, 3, 4, 3",
+        "1, 3, 4, 3, 6, 3, 4, 3"
+    })
+    void rejectsBlockedStartingPawnWithoutChangingBoard(int blockerFromRow, int blockerFromCol, int blockerToRow,
+                                                        int blockerToCol, int fromRow, int fromCol,
+                                                        int toRow, int toCol) {
+        board.movePiece(blockerFromRow, blockerFromCol, blockerToRow, blockerToCol);
+        Piece[][] before = snapshot();
+
+        assertFalse(validator.isValidMovement(board, fromRow, fromCol, toRow, toCol));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void acceptsPawnCaptureWithoutChangingBoard() {
+        board.movePiece(1, 4, 5, 4);
+        Piece[][] before = snapshot();
+
+        assertTrue(validator.isValidMovement(board, 6, 3, 5, 4));
+        assertBoardUnchanged(before);
+    }
+
+    @Test
+    void acceptsPawnPromotionRankMoveWithoutChangingBoard() {
+        board.movePiece(0, 3, 3, 3);
+        board.movePiece(6, 3, 1, 3);
+        Piece[][] before = snapshot();
+
+        assertTrue(validator.isValidMovement(board, 1, 3, 0, 3));
+        assertBoardUnchanged(before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
         "0, 1",
         "7, 6"
     })
