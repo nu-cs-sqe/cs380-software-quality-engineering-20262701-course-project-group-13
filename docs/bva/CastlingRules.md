@@ -30,20 +30,20 @@ not fully isolated unit tests. The unit cases set up only the pieces listed.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| CL01 | `isLegalCastling` | Null board, then null rights | NullPointerException | No | `CastlingRulesTest.rejectsNullInputs` |
-| CL02 | `isLegalCastling` | Each of the four coordinates at -1 or 8 | False without looking up a square | No | `CastlingRulesTest.rejectsOutOfBoundsCoordinates` |
-| CL03 | `isLegalCastling` | King and own rook on their start squares, clear path, all rights, no attacks. White and Black, kingside and queenside | True for all four | No | `CastlingRulesTest.acceptsCastlingForBothColorsAndSides` |
-| CL04 | `isLegalCastling` | White king (7, 4) to columns 0, 1, 3, 5, and 7 on row 7, everything else legal | False. Columns 3 and 5 are ordinary king moves, 1 and 7 are one column too far, 0 is the rook square | No | `CastlingRulesTest.rejectsOtherDestinationColumns` |
-| CL05 | `isLegalCastling` | White king (7, 4) to (6, 6), (6, 2), and (5, 6); Black king (0, 4) to (1, 6) | False. Column and distance are right, the row is not | No | `CastlingRulesTest.rejectsOtherDestinationRows` |
-| CL06 | `isLegalCastling` | White king on (7, 3) to (7, 5), (7, 5) to (7, 7), and (6, 4) to (6, 6); Black king (0, 3) to (0, 5) | False. Not on the starting square | No | `CastlingRulesTest.rejectsKingOffItsStartingSquare` |
-| CL07 | `isLegalCastling` | Empty source (7, 4); a queen, rook, or pawn on (7, 4) moving two columns | False | No | `CastlingRulesTest.rejectsNonKingSource` |
-| CL08 | `isLegalCastling` | White kingside: corner empty, friendly bishop on the corner, or opposing rook on the corner. Black queenside: corner empty | False | No | `CastlingRulesTest.rejectsMissingOrWrongRook` |
-| CL09 | `isLegalCastling` | Right for the attempted side revoked, each color and side | False | No | `CastlingRulesTest.rejectsCastlingWithoutRights` |
-| CL10 | `isLegalCastling` | White kingside right revoked and White castles queenside; Black rights revoked and White castles | True | No | `CastlingRulesTest.ignoresUnrelatedRights` |
-| CL11 | `isLegalCastling` | One blocker, kingside: friendly on column 5, opposing on column 6. Queenside: friendly on column 1, friendly on column 2, opposing on column 3. Black queenside blocker on column 1 | False for each | No | `CastlingRulesTest.rejectsOccupiedPath` |
-| CL12 | `isLegalCastling` | Opposing rook attacks the White king on (7, 4) along the e-file; opposing bishop attacks the Black king | False | No | `CastlingRulesTest.rejectsCastlingOutOfCheck` |
-| CL13 | `isLegalCastling` | Crossing square attacked: White f1 by a rook, White d1 by a rook, Black f8 by a bishop, White f1 by a Black pawn on (6, 6) | False. The pawn case attacks an empty square | No | `CastlingRulesTest.rejectsAttackedCrossingSquare` |
-| CL14 | `isLegalCastling` | Landing square attacked: White g1 by a rook, White c1 by a rook, Black g8 by a rook, Black c8 by a rook | False | No | `CastlingRulesTest.rejectsAttackedLandingSquare` |
-| CL15 | `isLegalCastling` | Queenside with the b-file square attacked by a rook; kingside with the h1 rook attacked; queenside with the a1 rook attacked; Black queenside with b8 attacked | True. These squares do not matter | No | `CastlingRulesTest.allowsAttackedRookAndBFileSquares` |
-| CL16 | `isLegalCastling` | Opposing rook on the e-file with a friendly pawn between it and the king | True. A blocked line does not give check | No | `CastlingRulesTest.ignoresBlockedAttackers` |
-| CL17 | `isLegalCastling` | One accepted and one rejected attempt on a `BoardStub`, with a copy of all 64 references taken first | Result as expected; all 64 references and all four rights unchanged | No | `CastlingRulesTest.leavesBoardAndRightsUnchanged` |
+| CL01 | `isLegalCastling` | Null board, then null rights | NullPointerException | Yes | `CastlingRulesTest.rejectsNullInputs` |
+| CL02 | `isLegalCastling` | Each of the four coordinates at -1 or 8 | False without looking up a square | Yes | `CastlingRulesTest.rejectsOutOfBoundsCoordinates` |
+| CL03 | `isLegalCastling` | King and own rook on their start squares, clear path, all rights, no attacks. White and Black, kingside and queenside | True for all four | Yes | `CastlingRulesTest.acceptsCastlingForBothColorsAndSides` |
+| CL04 | `isLegalCastling` | White king (7, 4) to columns 0, 1, 3, 5, and 7 on row 7, everything else legal | False. Columns 3 and 5 are ordinary king moves, 1 and 7 are one column too far, 0 is the rook square | Yes | `CastlingRulesTest.rejectsOtherDestinationColumns` |
+| CL05 | `isLegalCastling` | White king (7, 4) to (6, 6), (6, 2), and (5, 6); Black king (0, 4) to (1, 6) | False. Column and distance are right, the row is not | Yes | `CastlingRulesTest.rejectsOtherDestinationRows` |
+| CL06 | `isLegalCastling` | White king on (7, 3) to (7, 5), (7, 5) to (7, 7), and (6, 4) to (6, 6); Black king (0, 3) to (0, 5) | False. Not on the starting square | Yes | `CastlingRulesTest.rejectsKingOffItsStartingSquare` |
+| CL07 | `isLegalCastling` | Empty source (7, 4); a queen, rook, or pawn on (7, 4) moving two columns | False | Yes | `CastlingRulesTest.rejectsNonKingSource` |
+| CL08 | `isLegalCastling` | White kingside: corner empty, friendly bishop on the corner, or opposing rook on the corner. Black queenside: corner empty | False | Yes | `CastlingRulesTest.rejectsMissingOrWrongRook` |
+| CL09 | `isLegalCastling` | Right for the attempted side revoked, each color and side | False | Yes | `CastlingRulesTest.rejectsCastlingWithoutRights` |
+| CL10 | `isLegalCastling` | White kingside right revoked and White castles queenside; Black rights revoked and White castles | True | Yes | `CastlingRulesTest.ignoresUnrelatedRights` |
+| CL11 | `isLegalCastling` | One blocker, kingside: friendly on column 5, opposing on column 6. Queenside: friendly on column 1, friendly on column 2, opposing on column 3. Black queenside blocker on column 1 | False for each | Yes | `CastlingRulesTest.rejectsOccupiedPath` |
+| CL12 | `isLegalCastling` | Opposing rook attacks the White king on (7, 4) along the e-file; opposing bishop attacks the Black king | False | Yes | `CastlingRulesTest.rejectsCastlingOutOfCheck` |
+| CL13 | `isLegalCastling` | Crossing square attacked: White f1 by a rook, White d1 by a rook, Black f8 by a bishop, White f1 by a Black pawn on (6, 6) | False. The pawn case attacks an empty square | Yes | `CastlingRulesTest.rejectsAttackedCrossingSquare` |
+| CL14 | `isLegalCastling` | Landing square attacked: White g1 by a rook, White c1 by a rook, Black g8 by a rook, Black c8 by a rook | False | Yes | `CastlingRulesTest.rejectsAttackedLandingSquare` |
+| CL15 | `isLegalCastling` | Queenside with the b-file square attacked by a rook; kingside with the h1 rook attacked; queenside with the a1 rook attacked; Black queenside with b8 attacked | True. These squares do not matter | Yes | `CastlingRulesTest.allowsAttackedRookAndBFileSquares` |
+| CL16 | `isLegalCastling` | Opposing rook on the e-file with a friendly pawn between it and the king | True. A blocked line does not give check | Yes | `CastlingRulesTest.ignoresBlockedAttackers` |
+| CL17 | `isLegalCastling` | One accepted and one rejected attempt on a `BoardStub`, with a copy of all 64 references taken first | Result as expected; all 64 references and all four rights unchanged | Yes | `CastlingRulesTest.leavesBoardAndRightsUnchanged` |
