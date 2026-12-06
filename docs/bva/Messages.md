@@ -34,6 +34,7 @@ editing Java. The initial languages are English and Spanish.
 | M13 | `text` | Invalid move in English or Spanish | Localized retry message | Yes | `KnightTurnControllerTest.invalidDestinationKeepsSelection` |
 | M14 | `text` | English and Spanish turn check message with either active color | Localized turn text marks the player in check | Yes | `MessagesTest.formatsCheckText` |
 | M15 | `text` | English and Spanish promotion title and prompt | Both strings are present and localized | Yes | `MessagesTest.readsPromotionText` |
+| M16 | `text` | English and Spanish white win, black win, and stalemate keys | Each terminal result has its localized text | Yes | `MessagesTest.readsOutcomeText` |
 
 Tests are in `src/test/java/application/MessagesTest.java`. The French bundle
 is a test fixture, not an advertised third production language.

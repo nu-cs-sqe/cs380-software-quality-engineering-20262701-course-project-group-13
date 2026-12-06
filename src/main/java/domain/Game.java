@@ -14,12 +14,18 @@ public class Game {
     private static final Set<PieceType> PROMOTION_TYPES = EnumSet.of(
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
+    private final GameOutcomeEvaluator outcomeEvaluator = new GameOutcomeEvaluator();
     private final AttackDetector attackDetector = new AttackDetector();
     private final CastlingRules castlingRules = new CastlingRules();
     private final CastlingRights castlingRights = new CastlingRights();
     private Board board;
     private Color activeColor;
+    private GameOutcome outcome;
     private int enPassantFile;
+
+    private enum MoveKind {
+        ILLEGAL, ORDINARY, EN_PASSANT, CASTLE
+    }
 
     public Game() {
         startNewGame();
@@ -29,6 +35,7 @@ public class Game {
         board = new Board();
         board.setupStartingPosition();
         activeColor = Color.WHITE;
+        outcome = GameOutcome.ONGOING;
         castlingRights.reset();
         enPassantFile = NO_EN_PASSANT_FILE;
     }
@@ -41,21 +48,36 @@ public class Game {
         return activeColor;
     }
 
+    public GameOutcome getOutcome() {
+        return outcome;
+    }
+
     public boolean isInCheck() {
         return attackDetector.isInCheck(board, activeColor);
     }
 
+    GameOutcome evaluateOutcome() {
+        return outcomeEvaluator.evaluate(board, activeColor, this::isLegalMove);
+    }
+
+    boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
+        return resolveMove(fromRow, fromCol, toRow, toCol) != MoveKind.ILLEGAL;
+    }
+
     public boolean canSelectPiece(int row, int col) {
+        return outcome == GameOutcome.ONGOING && canSelectPiece(board, activeColor, row, col);
+    }
+
+    private boolean canSelectPiece(Board position, Color mover, int row, int col) {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
             return false;
         }
-        Piece piece = board.getPieceAt(row, col);
-        return piece != null && piece.getColor() == activeColor;
+        Piece piece = position.getPieceAt(row, col);
+        return piece != null && piece.getColor() == mover;
     }
 
     public boolean requiresPromotion(int fromRow, int fromCol, int toRow, int toCol) {
-        return canSelectPiece(fromRow, fromCol) && reachesPromotionRank(fromRow, fromCol, toRow)
-                && isLegalMove(fromRow, fromCol, toRow, toCol, false);
+        return isLegalMove(fromRow, fromCol, toRow, toCol) && reachesPromotionRank(fromRow, fromCol, toRow);
     }
 
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
@@ -63,18 +85,14 @@ public class Game {
     }
 
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
-        if (!canSelectPiece(fromRow, fromCol)) {
+        if (outcome != GameOutcome.ONGOING) {
             return false;
         }
-        if (promotion == null && castlingRules.isLegalCastling(board, castlingRights, fromRow, fromCol, toRow, toCol)) {
-            castle(fromRow, fromCol, toCol);
-            return true;
+        MoveKind move = resolveMove(fromRow, fromCol, toRow, toCol);
+        if (move == MoveKind.ILLEGAL) {
+            return false;
         }
         Piece mover = board.getPieceAt(fromRow, fromCol);
-        boolean enPassant = isEnPassant(mover, fromRow, fromCol, toRow, toCol);
-        if (!isLegalMove(fromRow, fromCol, toRow, toCol, enPassant)) {
-            return false;
-        }
         if (reachesPromotionRank(fromRow, fromCol, toRow)) {
             if (!PROMOTION_TYPES.contains(promotion)) {
                 return false;
@@ -84,7 +102,9 @@ public class Game {
             if (promotion != null) {
                 return false;
             }
-            if (enPassant) {
+            if (move == MoveKind.CASTLE) {
+                castle(fromRow, fromCol, toCol);
+            } else if (move == MoveKind.EN_PASSANT) {
                 board.captureEnPassant(fromRow, fromCol, toRow, toCol);
             } else {
                 board.movePiece(fromRow, fromCol, toRow, toCol);
@@ -93,7 +113,8 @@ public class Game {
         castlingRights.recordMove(fromRow, fromCol, toRow, toCol);
         enPassantFile = mover.getType() == PieceType.PAWN && Math.abs(toRow - fromRow) == 2
                 ? toCol : NO_EN_PASSANT_FILE;
-        switchActiveColor();
+        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        outcome = evaluateOutcome();
         return true;
     }
 
@@ -102,26 +123,40 @@ public class Game {
         int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
         int rookToCol = (kingFromCol + kingToCol) / 2;
         board.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
-        castlingRights.recordMove(row, kingFromCol, row, kingToCol);
-        enPassantFile = NO_EN_PASSANT_FILE;
-        switchActiveColor();
     }
 
-    private void switchActiveColor() {
-        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+    private MoveKind resolveMove(int fromRow, int fromCol, int toRow, int toCol) {
+        if (!canSelectPiece(board, activeColor, fromRow, fromCol)) {
+            return MoveKind.ILLEGAL;
+        }
+        if (castlingRules.isLegalCastling(board, castlingRights, fromRow, fromCol, toRow, toCol)) {
+            return MoveKind.CASTLE;
+        }
+        Piece mover = board.getPieceAt(fromRow, fromCol);
+        boolean enPassant = isEnPassant(mover, fromRow, fromCol, toRow, toCol);
+        if (!isLegalMove(board, activeColor, fromRow, fromCol, toRow, toCol, enPassant)) {
+            return MoveKind.ILLEGAL;
+        }
+        return enPassant ? MoveKind.EN_PASSANT : MoveKind.ORDINARY;
     }
 
-    private boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol, boolean enPassant) {
-        if (!enPassant && !movementValidator.isValidMovement(board, fromRow, fromCol, toRow, toCol)) {
+    boolean isLegalMove(Board position, Color mover, int fromRow, int fromCol, int toRow, int toCol) {
+        return canSelectPiece(position, mover, fromRow, fromCol)
+                && isLegalMove(position, mover, fromRow, fromCol, toRow, toCol, false);
+    }
+
+    private boolean isLegalMove(Board position, Color mover, int fromRow, int fromCol,
+                                int toRow, int toCol, boolean enPassant) {
+        if (!enPassant && !movementValidator.isValidMovement(position, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        Piece destination = board.getPieceAt(toRow, toCol);
+        Piece destination = position.getPieceAt(toRow, toCol);
         if (destination != null && destination.getType() == PieceType.KING) {
             return false;
         }
-        Board preview = enPassant ? board.afterEnPassant(fromRow, fromCol, toRow, toCol)
-                : board.afterMove(fromRow, fromCol, toRow, toCol);
-        return !attackDetector.isInCheck(preview, activeColor);
+        Board preview = enPassant ? position.afterEnPassant(fromRow, fromCol, toRow, toCol)
+                : position.afterMove(fromRow, fromCol, toRow, toCol);
+        return !attackDetector.isInCheck(preview, mover);
     }
 
     private boolean isEnPassant(Piece mover, int fromRow, int fromCol, int toRow, int toCol) {
