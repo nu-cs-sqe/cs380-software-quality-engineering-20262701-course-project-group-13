@@ -3,9 +3,36 @@ package domain;
 import java.util.Objects;
 
 final class CastlingRules {
+    private static final int BOARD_SIZE = 8;
+    private static final int WHITE_HOME_ROW = 7;
+    private static final int BLACK_HOME_ROW = 0;
+    private static final int KING_COLUMN = 4;
+    private static final int KINGSIDE_LANDING_COLUMN = 6;
+    private static final int QUEENSIDE_LANDING_COLUMN = 2;
+
     boolean isLegalCastling(Board board, CastlingRights rights, int fromRow, int fromCol, int toRow, int toCol) {
         Objects.requireNonNull(board, "board");
         Objects.requireNonNull(rights, "rights");
-        return true;
+        if (!isInBounds(fromRow, fromCol) || !isInBounds(toRow, toCol)) {
+            return false;
+        }
+        Piece king = board.getPieceAt(fromRow, fromCol);
+        if (king == null || king.getType() != PieceType.KING) {
+            return false;
+        }
+        return fromRow == homeRow(king.getColor()) && fromCol == KING_COLUMN
+            && toRow == fromRow && isLandingColumn(toCol);
+    }
+
+    private boolean isInBounds(int row, int col) {
+        return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
+    }
+
+    private int homeRow(Color color) {
+        return color == Color.WHITE ? WHITE_HOME_ROW : BLACK_HOME_ROW;
+    }
+
+    private boolean isLandingColumn(int col) {
+        return col == KINGSIDE_LANDING_COLUMN || col == QUEENSIDE_LANDING_COLUMN;
     }
 }
