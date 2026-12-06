@@ -155,3 +155,23 @@ so no right is revoked by the preparation.
 | G53 | `startNewGame`, `tryMove` | Castle, reset, then repeat the G40 sequence | The castle succeeds again; rights were restored | Yes | `GameCastlingTest.newGameRestoresCastlingRights` |
 | G54 | `tryMove`, `isInCheck` | Prepared position: castling puts the rook on f1 with an open f-file to the Black king on f8 | True; Black is active and in check from the castled rook | Yes | `GameCastlingTest.castledRookCanGiveCheck` |
 | G55 | `tryMove` | Prepared position with both sides clear: White castles kingside, Black replies, the king is put back on e1, then White tries to castle queenside | The kingside castle itself revoked both rights, so the queenside attempt is False and the state is unchanged | Yes | `GameCastlingTest.castlingRevokesBothRights` |
+
+## En passant
+
+Only a completed two-square pawn advance opens an en passant capture on its
+file. White captures from row 3 to row 2, and Black captures from row 4 to
+row 5. The capturer must be a neighboring pawn and its destination must be
+empty. Another legal move consumes the opportunity. A rejected move keeps it
+available, and New Game clears it. The king-safety preview removes the
+captured pawn before checking whether the mover's king is safe.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G56 | `tryMove` | Either color captures immediately after a two-square advance to either neighboring file | The same pawn moves diagonally, both original squares clear, the other 61 squares are unchanged, and the turn passes | Yes | `GameEnPassantTest.capturesAfterDoubleAdvance` |
+| G57 | `tryMove` | An adjacent pawn arrives by a single advance, or the capturer waits through one reply | False; board and turn are unchanged | Yes | `GameEnPassantTest.rejectsAfterSingleAdvance`, `GameEnPassantTest.expiresAfterAnotherTurn` |
+| G58 | `tryMove` | A later double advance is made on a different neighboring file | The earlier capture is refused; the new one is legal | Yes | `GameEnPassantTest.replacesOpportunityWithNewDoubleAdvance` |
+| G59 | `tryMove` | A diagonal attempt has the wrong rank or file distance, or the destination is outside the board | False; a subsequent legal attempt can still capture | Yes | `GameEnPassantTest.rejectsWrongGeometryWithoutConsumingOpportunity` |
+| G60 | `tryMove` | A bishop moves to the target, or a pawn captures an enemy already occupying the target in a fixture | Ordinary move or capture; the adjacent pawn remains on its square | Yes | `GameEnPassantTest.leavesAdjacentPawnDuringOrdinaryMoveOrCapture` |
+| G61 | `tryMove`, `isInCheck` | Removing both pawns would expose a rook attack, or the double-advance pawn itself checks the king | Reject the exposed king move; allow the capture that removes the check | Yes | `GameEnPassantTest.rejectsExposingOwnKing`, `GameEnPassantTest.removesPawnThatGivesCheck` |
+| G62 | `startNewGame`, `tryMove` | Reset with a capture available, then set up neighboring pawns without a previous double advance | No capture is available in the new game | Yes | `GameEnPassantTest.resetClearsOpportunity` |
+| G63 | `tryMove` | White castles immediately after Black’s double advance while Black has a pawn on c4 | Castling passes the turn and clears the opportunity. Black cannot play c4-d3 en passant | Yes | `GameEnPassantTest.castlingClearsOpportunity` |
