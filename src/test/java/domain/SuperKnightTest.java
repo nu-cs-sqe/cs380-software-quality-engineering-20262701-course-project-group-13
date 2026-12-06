@@ -93,6 +93,25 @@ class SuperKnightTest {
         }
     }
 
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void castlingChecksLongJumpAttacks(boolean superKnights) {
+        Game game = new Game(superKnights);
+        Board board = game.getBoard();
+        board.movePiece(7, 5, 6, 4);
+        board.movePiece(7, 6, 5, 5);
+        // From d4, the knight attacks the crossing square f1 only in Super Knights mode.
+        board.movePiece(0, 1, 4, 3);
+        Piece king = board.getPieceAt(7, 4);
+        Piece rook = board.getPieceAt(7, 7);
+
+        assertFalse(game.isInCheck());
+        assertEquals(!superKnights, game.tryMove(7, 4, 7, 6));
+        assertSame(king, board.getPieceAt(7, superKnights ? 4 : 6));
+        assertSame(rook, board.getPieceAt(7, superKnights ? 7 : 5));
+        assertEquals(superKnights ? Color.WHITE : Color.BLACK, game.getActiveColor());
+    }
+
     private static BoardStub knightAtD4(KnightMovement movement) {
         BoardStub board = new BoardStub(movement);
         board.place(4, 3, new Piece(PieceType.KNIGHT, Color.WHITE));

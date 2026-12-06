@@ -5,11 +5,16 @@ import java.util.Set;
 
 public class Game {
     private static final int BOARD_SIZE = 8;
+    private static final int KINGSIDE_LANDING_COLUMN = 6;
+    private static final int KINGSIDE_ROOK_COLUMN = 7;
+    private static final int QUEENSIDE_ROOK_COLUMN = 0;
     private static final Set<PieceType> PROMOTION_TYPES = EnumSet.of(
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
     private final AttackDetector attackDetector = new AttackDetector();
     private final KnightMovement knightMovement;
+    private final CastlingRules castlingRules = new CastlingRules();
+    private final CastlingRights castlingRights = new CastlingRights();
     private Board board;
     private Color activeColor;
 
@@ -26,6 +31,7 @@ public class Game {
         board = new Board(knightMovement);
         board.setupStartingPosition();
         activeColor = Color.WHITE;
+        castlingRights.reset();
     }
 
     public Board getBoard() {
@@ -57,6 +63,11 @@ public class Game {
     }
 
     public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        if (promotion == null && canSelectPiece(fromRow, fromCol)
+                && castlingRules.isLegalCastling(board, castlingRights, fromRow, fromCol, toRow, toCol)) {
+            castle(fromRow, fromCol, toCol);
+            return true;
+        }
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
             return false;
         }
@@ -71,8 +82,22 @@ public class Game {
             }
             board.movePiece(fromRow, fromCol, toRow, toCol);
         }
-        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        castlingRights.recordMove(fromRow, fromCol, toRow, toCol);
+        switchActiveColor();
         return true;
+    }
+
+    private void castle(int row, int kingFromCol, int kingToCol) {
+        boolean kingside = kingToCol == KINGSIDE_LANDING_COLUMN;
+        int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
+        int rookToCol = (kingFromCol + kingToCol) / 2;
+        board.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
+        castlingRights.recordMove(row, kingFromCol, row, kingToCol);
+        switchActiveColor();
+    }
+
+    private void switchActiveColor() {
+        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
     }
 
     private boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
