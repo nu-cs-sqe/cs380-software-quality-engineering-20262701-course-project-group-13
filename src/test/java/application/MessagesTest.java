@@ -12,6 +12,7 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.Properties;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -22,6 +23,22 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * Every M case below is executable; valid locale domains and null/missing-key boundaries are covered.
  */
 class MessagesTest {
+    @ParameterizedTest
+    @CsvSource({
+        "en, game.result.whiteWins, White wins by checkmate.",
+        "en, game.result.blackWins, Black wins by checkmate.",
+        "en, game.result.stalemate, Draw by stalemate.",
+        "es, game.result.whiteWins, Ganan las blancas por jaque mate.",
+        "es, game.result.blackWins, Ganan las negras por jaque mate.",
+        "es, game.result.stalemate, Tablas por ahogado."
+    })
+    void readsOutcomeText(String language, String key, String expected) {
+        Messages messages = new Messages(Locale.forLanguageTag(language));
+        String text = assertDoesNotThrow(() -> messages.text(key));
+
+        assertEquals(expected, text);
+    }
+
     @ParameterizedTest
     @CsvSource({
         "en, Pawn promotion, Choose a piece for your pawn.",

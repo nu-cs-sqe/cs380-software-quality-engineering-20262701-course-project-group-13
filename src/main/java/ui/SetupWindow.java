@@ -86,6 +86,11 @@ public class SetupWindow extends JFrame implements SetupView {
     }
 
     @Override
+    public void showOutcome(String message) {
+        boardView.showOutcome(message);
+    }
+
+    @Override
     public void showInvalidMove(String message) {
         if (boardView != null) {
             boardView.showInvalidMove(message);
