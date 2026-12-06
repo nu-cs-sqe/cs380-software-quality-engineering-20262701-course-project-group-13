@@ -94,6 +94,55 @@ class GameOutcomeIntegrationTest {
         assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
     }
 
+    @Test
+    void enPassantOnlyDefensePreventsMate() {
+        Game game = new Game();
+        play(game, "e2e3");
+        Board board = game.getBoard();
+        GameOutcomeBoards.arrange(board, "Kc4 Pe5 kc6 pd7 qb2 rb3");
+        play(game, "d7d5");
+        Piece[][] before = snapshot(board);
+
+        assertTrue(game.isInCheck());
+        assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
+                game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertTrue(game.isLegalMove(3, 4, 2, 3));
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertUnchanged(board, before);
+
+        play(game, "e5d6");
+        assertNull(board.getPieceAt(3, 3));
+        assertSame(before[3][4], board.getPieceAt(2, 3));
+        assertFalse(new AttackDetector().isInCheck(board, Color.WHITE));
+    }
+
+    @Test
+    void evaluatesCompletedCastle() {
+        Game game = new Game();
+        Board board = game.getBoard();
+        GameOutcomeBoards.arrange(board, "Ke1 Rh1 ke8");
+        Piece[][] before = snapshot(board);
+
+        assertFalse(game.isLegalMove(board, Color.WHITE, 7, 4, 7, 6));
+        assertTrue(game.isLegalMove(7, 4, 7, 6));
+        assertTrue(game.isLegalMove(7, 4, 7, 6));
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertUnchanged(board, before);
+        assertFalse(game.tryMove(7, 4, 7, 6, PieceType.QUEEN));
+        assertUnchanged(board, before);
+
+        play(game, "e1g1");
+        assertSame(before[7][4], board.getPieceAt(7, 6));
+        assertSame(before[7][7], board.getPieceAt(7, 5));
+        assertNull(board.getPieceAt(7, 4));
+        assertNull(board.getPieceAt(7, 7));
+        assertEquals(Color.BLACK, game.getActiveColor());
+        assertFalse(game.isInCheck());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+    }
+
     private void play(Game game, String moves) {
         for (String move : moves.split(" ")) {
             assertTrue(game.tryMove(row(move, 0), col(move, 0), row(move, 2), col(move, 2)), move);
