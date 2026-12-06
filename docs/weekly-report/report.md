@@ -22,7 +22,8 @@ meeting activity should be recorded from meeting notes or the project board.
 | Demonstrate New Game and Play a Turn | Both have real view/controller/model tests. See the [integration plan](../plans/integration-testing.md). |
 | Demonstrate language choice and extensibility | English and Spanish are selectable. A test-only French bundle demonstrates resource-based extension. See the [i18n plan](../plans/i18n.md). |
 | Document features and draw cases | See the [game rules](../requirements/game-rules.md), [BVA](../bva/README.md), and [draw BVA](../bva/DrawRules.md). |
-| Record the final build | Run the full build and PIT for the submission commit, then record the test, coverage, lint, and mutation results. |
+| Record the final build | The consolidated test run passed 997 tests with zero missed cyclomatic complexity. The [delivery CI runs](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-13/actions/workflows/main.yml?query=branch%3Afeature%2Ffinal-chess-delivery) publish the test, coverage, lint, and mutation reports for the reviewed commit. |
+| Smoke-test the desktop app | Tested setup, moves, a repetition claim, and restart in standard and Super Knights modes, in both English and Spanish. |
 | Complete team process evidence | Link the project board and the team’s actual planning notes, and make sure the integration and i18n plans are recorded there. |
 
 [pr7]: https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-13/pull/7
