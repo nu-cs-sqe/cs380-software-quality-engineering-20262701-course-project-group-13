@@ -109,6 +109,49 @@ class CastlingRulesTest {
         assertFalse(rules.isLegalCastling(board, rights, 7, 4, 7, 6));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, ,",
+        "WHITE, 7, 6, BISHOP, WHITE",
+        "WHITE, 7, 6, ROOK, BLACK",
+        "BLACK, 0, 2, ,"
+    })
+    void rejectsMissingOrWrongRook(Color color, int rookCol, int kingToCol, PieceType cornerType,
+                                   Color cornerColor) {
+        BoardStub board = new BoardStub();
+        int row = homeRow(color);
+        board.place(row, 4, new Piece(PieceType.KING, color));
+        if (cornerType != null) {
+            board.place(row, rookCol, new Piece(cornerType, cornerColor));
+        }
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, 7, 7, 5, 7",
+        "WHITE, 7, 2, 7, 0, 5, 0",
+        "BLACK, 0, 6, 0, 7, 2, 7",
+        "BLACK, 0, 2, 0, 0, 2, 0"
+    })
+    void rejectsCastlingWithoutRights(Color color, int row, int kingToCol, int rookRow, int rookCol,
+                                      int rookToRow, int rookToCol) {
+        BoardStub board = boardWithKingAndRook(color, rookCol);
+        rights.recordMove(rookRow, rookCol, rookToRow, rookToCol);
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    @Test
+    void ignoresUnrelatedRights() {
+        BoardStub whiteBoard = whiteKingWithBothRooks();
+        rights.recordMove(7, 7, 5, 7);
+        rights.recordMove(0, 4, 1, 4);
+
+        assertTrue(rules.isLegalCastling(whiteBoard, rights, 7, 4, 7, 2));
+    }
+
     private BoardStub whiteKingWithBothRooks() {
         BoardStub board = boardWithKingAndRook(Color.WHITE, 7);
         board.place(7, 0, new Piece(PieceType.ROOK, Color.WHITE));
