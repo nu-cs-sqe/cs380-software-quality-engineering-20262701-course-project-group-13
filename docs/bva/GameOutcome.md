@@ -78,20 +78,20 @@ them. `No` means pending implementation and verification.
 | ID | Position | Queried color | Partition or boundary | Expected result | Planned automated test | Implemented? |
 | --- | --- | --- | --- | --- | --- | --- |
 | GE01 | Standard starting board | White | No check, multiple legal moves | `ONGOING`, no check | `GameOutcomeEvaluatorTest.startingPositionHasLegalMoves` | Yes |
-| GE02 | `ka6 qb7 Kc8` | White | In check, exactly one king escape | Only c8–d8 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlySafeKingMove` | No |
-| GE03 | `Kc6 Qb7 ka8` | Black | Corner checkmate by a sliding piece | No legal move. `WHITE_WINS`. | `GameOutcomeEvaluatorTest.detectsCheckmateForEitherColor` | No |
-| GE04 | `Ka1 qb2 kc3` | White | Corner checkmate by a defended queen | No legal move. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.detectsCheckmateForEitherColor` | No |
-| GE05 | `Kd1 qb2 ng2 nc3 kc8` | White | Edge checkmate by knight on c3 | No legal move. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.detectsEdgeKnightMate` | No |
-| GE06 | `Ka1 pb2 kc2 nc3` | White | Corner checkmate by pawn on b2 | No legal move. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.detectsPawnMate` | No |
-| GE07 | `Kh3 kf3 pg4 rh6` | White | Synthetic double check by g4 pawn and h6 rook | No legal move or king escape. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.detectsDoubleCheckMate` | No |
-| GE08 | `Kc7 Qb6 ka8` | Black | No check, zero moves | `STALEMATE`. | `GameOutcomeEvaluatorTest.detectsStalemateForEitherColor` | No |
-| GE09 | `Ka1 kc2 qb3` | White | No check, zero safe king destinations and no other pieces | `STALEMATE`. | `GameOutcomeEvaluatorTest.detectsStalemateForEitherColor` | No |
-| GE10 | `Ka1 kc2 qb3 Ph3` | White | King has no safe destination, one legal pawn move | Only h3–h4 is legal. `ONGOING`, no check. | `GameOutcomeEvaluatorTest.findsPawnMoveWhenKingCannotMove` | No |
-| GE11 | `Ka1 Na2 kc2 qb3 ra8` | White | King has no safe destination and the apparent knight moves expose the king | No legal move. `STALEMATE`. | `GameOutcomeEvaluatorTest.pinnedKnightDoesNotPreventStalemate` | No |
-| GE12 | `kf7 Kh7 rh8` | White | In check, only the king can capture the attacker | Only h7×h8 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlyKingCaptureDefense` | No |
-| GE13 | `Ka1 Nd1 qb2 kc3` | White | In check, the king is immobile and a different piece can capture the attacker | Only d1×b2 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlyNonKingCaptureDefense` | No |
-| GE14 | `Ka8 Rb3 kc7 qa1` | White | In check, exactly one interposition against a sliding attack | Only b3–a3 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlySlidingAttackBlock` | No |
-| GE15 | `Ka1 ka3 Pd3 rb5 ne6 qg7` | White | In check, exactly one pawn defense | Only d3–d4 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlyPawnDefense` | No |
+| GE02 | `ka6 qb7 Kc8` | White | In check, exactly one king escape | Only c8–d8 is legal. `ONGOING`, in check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
+| GE03 | `Kc6 Qb7 ka8` | Black | Corner checkmate by a sliding piece | No legal move. `WHITE_WINS`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE04 | `Ka1 qb2 kc3` | White | Corner checkmate by a defended queen | No legal move. `BLACK_WINS`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE05 | `Kd1 qb2 ng2 nc3 kc8` | White | Edge checkmate by knight on c3 | No legal move. `BLACK_WINS`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE06 | `Ka1 pb2 kc2 nc3` | White | Corner checkmate by pawn on b2 | No legal move. `BLACK_WINS`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE07 | `Kh3 kf3 pg4 rh6` | White | Synthetic double check by g4 pawn and h6 rook | No legal move or king escape. `BLACK_WINS`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE08 | `Kc7 Qb6 ka8` | Black | No check, zero moves | `STALEMATE`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE09 | `Ka1 kc2 qb3` | White | No check, zero safe king destinations and no other pieces | `STALEMATE`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE10 | `Ka1 kc2 qb3 Ph3` | White | King has no safe destination, one legal pawn move | Only h3–h4 is legal. `ONGOING`, no check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
+| GE11 | `Ka1 Na2 kc2 qb3 ra8` | White | King has no safe destination and the apparent knight moves expose the king | No legal move. `STALEMATE`. | `GameOutcomePositionTest.evaluatesPositionsWithoutLegalMoves` | Yes |
+| GE12 | `kf7 Kh7 rh8` | White | In check, only the king can capture the attacker | Only h7×h8 is legal. `ONGOING`, in check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
+| GE13 | `Ka1 Nd1 qb2 kc3` | White | In check, the king is immobile and a different piece can capture the attacker | Only d1×b2 is legal. `ONGOING`, in check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
+| GE14 | `Ka8 Rb3 kc7 qa1` | White | In check, exactly one interposition against a sliding attack | Only b3–a3 is legal. `ONGOING`, in check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
+| GE15 | `Ka1 ka3 Pd3 rb5 ne6 qg7` | White | In check, exactly one pawn defense | Only d3–d4 is legal. `ONGOING`, in check. | `GameOutcomePositionTest.findsExactlyOneLegalMove` | Yes |
 
 ## Invalid apparent defenses and preservation
 
@@ -102,14 +102,14 @@ candidate independently and exercise the scan with the proven fixture.
 
 | ID | Position and candidate | Queried color | Partition or boundary | Expected result | Planned automated test | Implemented? |
 | --- | --- | --- | --- | --- | --- | --- |
-| GE16 | `Ke1 ra2 ka8`, e1–e2 | White | King moves onto a rook-attacked square | Candidate rejected. Other king moves remain, so `ONGOING`. | `GameOutcomeEvaluatorTest.rejectsKingMoveOntoAttackedSquare` | No |
-| GE17 | `Ka1 qb2 kc3`, a1×b2 | White | King captures a defended checker | Candidate rejected. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.rejectsCaptureOfDefendedChecker` | No |
-| GE18 | `Ke1 Re2 re8 ka8`, e2–f2 | White | Pinned rook leaves the e-file | Candidate rejected. `ONGOING`. | `GameOutcomeEvaluatorTest.rejectsPinnedRookMove` | No |
-| GE19 | `Ke1 Re2 re8 bb4 ka8`, e2–d2 | White | Blocks the bishop check but exposes the rook attack | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomeEvaluatorTest.rejectsDefenseExposingAnotherAttack` | No |
-| GE20 | `Ke1 Rh1 re8 ka8`, h1–h2 | White | Unrelated move leaves current check unresolved | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomeEvaluatorTest.rejectsMoveLeavingCheck` | No |
-| GE21 | `Ke1 Ra2 nf3 ka8`, a2–e2 | White | An attempted interposition cannot block knight check | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomeEvaluatorTest.rejectsAttemptToBlockKnightCheck` | No |
-| GE22 | `Ke1 Re2 ke8`, e2×e8 | White | Synthetic position offers an opposing-king capture | Candidate rejected. Other moves remain, so `ONGOING`. | `GameOutcomeEvaluatorTest.rejectsOpposingKingCapture` | No |
-| GE23 | GE13, evaluate twice without playing the defense | White | Search finds a capture on a preview; repeated read-only query | Same `ONGOING` with check twice. Queen remains on b2, knight remains on d1, and board, turn, history, and rights remain unchanged. | `GameOutcomeEvaluatorTest.repeatedEvaluationPreservesPosition` | No |
+| GE16 | `Ke1 ra2 ka8`, e1–e2 | White | King moves onto a rook-attacked square | Candidate rejected. Other king moves remain, so `ONGOING`. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE17 | `Ka1 qb2 kc3`, a1×b2 | White | King captures a defended checker | Candidate rejected. `BLACK_WINS`. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE18 | `Ke1 Re2 re8 ka8`, e2–f2 | White | Pinned rook leaves the e-file | Candidate rejected. `ONGOING`. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE19 | `Ke1 Re2 re8 bb4 ka8`, e2–d2 | White | Blocks the bishop check but exposes the rook attack | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE20 | `Ke1 Rh1 re8 ka8`, h1–h2 | White | Unrelated move leaves current check unresolved | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE21 | `Ke1 Ra2 nf3 ka8`, a2–e2 | White | An attempted interposition cannot block knight check | Candidate rejected. Other defenses remain, so `ONGOING` with check. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE22 | `Ke1 Re2 ke8`, e2×e8 | White | Synthetic position offers an opposing-king capture | Candidate rejected. Other moves remain, so `ONGOING`. | `GameOutcomePositionTest.rejectsCandidateThroughSharedLegality` | Yes |
+| GE23 | GE13, evaluate twice without playing the defense | White | Search finds a capture on a preview; repeated read-only query | Same `ONGOING` with check twice. Queen remains on b2, knight remains on d1, and board, turn, history, and rights remain unchanged. | `GameOutcomePositionTest.repeatedEvaluationPreservesPosition` | Yes |
 
 ## Special-move compatibility
 
@@ -160,32 +160,23 @@ moves witness availability, and the attack detector confirms White's
 king is safe before evaluation and after accepted trial moves. The
 evaluated game retains its board, all square references, and White to move.
 This positive availability check is specific to the opening fixture.
-GE02–GE23 still need the shared legality check for their full expectations.
+GE02–GE23 use real Board previews and Game's shared legality implementation.
+The only-defense tests accept the named candidate, then exclude that same
+candidate and require the scan to find none. GE23 checks check, active color,
+and all 64 live references after repeated queries. En passant and castling
+metadata are absent from this branch's model and are outside those fixtures.
 
-PR #24 merged king safety at `b9f2324`. GitHub main advanced to `4b7cbcc`
-with PR #26, which includes playable pawn turns and promotion. That version
-has a private `Game.isLegalMove()` using `Board.afterMove()`. The feature
-branch remains based on `f6dde20`, so these tests use that branch's
-public Game API. Full position verification still needs a coordinated
-shared legality entry point. Live termination also needs en passant and
-castling in the same pipeline. No live caller receives these component
-results.
+GitHub main at `4b7cbcc` includes king safety, playable pawn turns, and
+promotion and is merged into this branch. `Game.evaluateOrdinaryOutcome()`
+passes the existing private legality method to the evaluator. A package-private
+position and color overload allows sparse positions to use that same logic.
+Ordinary execution uses the same implementation, and the evaluator does
+not store or enforce its result.
 
-### Additional evidence for pending positions
-
-| Cases | Test | Verified evidence | Remaining assertion |
-| --- | --- | --- | --- |
-| GE03–GE09, GE11 | `GameOutcomePositionTest.checksAttackStatusInEndingFixtures` and `detectsBothDoubleCheckSourcesIndependently` | Check or no check in the documented position, including each double-check attacker independently | Exhaustive legal-move availability and the resulting outcome |
-| GE02, GE10, GE12–GE15 | `GameOutcomePositionTest.verifiesGeometryAndAttackStatusForNamedMoves` | The named move passes basic geometry and occupancy. In the independently specified resulting fixture the moving king is safe. | The shared legality check accepts that move and the scan finds exactly one legal move |
-| GE11, GE16–GE21 | `GameOutcomePositionTest.identifiesAttacksAfterApparentDefenses` | Each named move passes basic geometry, and the independently specified resulting fixture leaves the moving king attacked | Rejection by the shared legality check and the full position outcome |
-| `GE33` | `GameOutcomePositionTest.playsNamedKnightCheckDefenseOnRealBoard` | Real alternating turns produce Black's check. Black's queen removes the knight and resolves check; only the two transfer squares change and the turn passes to White. | The game continues to report `ONGOING` once outcome evaluation is wired to the live game |
-
-The sparse tests create the before and after fixtures separately from the
-documented positions. They exercise the production movement and attack
-queries without implementing a test-side legality pipeline. In particular,
-attack detection in a supplied after-position does not verify the
-production preview or prove no other defenses exist. GE02–GE34 remain
-pending and live termination remains disconnected.
+`GameOutcomeIntegrationTest.evaluatesCompletedMoveSequences` plays Fool's
+Mate, a White win, and the documented stalemate through real turns. It verifies
+the provisional query and preservation after repeated evaluation. GE28 and
+GE29 still require stored outcomes; live Game state is unchanged.
 
 ## Proposed implementation increments
 

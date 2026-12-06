@@ -4,6 +4,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static domain.GameOutcomeBoards.col;
+import static domain.GameOutcomeBoards.position;
+import static domain.GameOutcomeBoards.row;
+import static domain.GameOutcomeBoards.snapshot;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -14,6 +18,8 @@ class GameOutcomePositionTest {
     private static final int BOARD_SIZE = 8;
     private final AttackDetector attackDetector = new AttackDetector();
     private final MovementValidator movementValidator = new MovementValidator();
+    private final Game game = new Game();
+    private final GameOutcomeEvaluator evaluator = new GameOutcomeEvaluator();
 
     @ParameterizedTest(name = "{0}")
     @CsvSource({
@@ -73,6 +79,82 @@ class GameOutcomePositionTest {
         assertTrue(attackDetector.isInCheck(position(after), Color.WHITE), caseId);
     }
 
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({
+        "GE03, Kc6 Qb7 ka8, BLACK, WHITE_WINS",
+        "GE04, Ka1 qb2 kc3, WHITE, BLACK_WINS",
+        "GE05, Kd1 qb2 ng2 nc3 kc8, WHITE, BLACK_WINS",
+        "GE06, Ka1 pb2 kc2 nc3, WHITE, BLACK_WINS",
+        "GE07, Kh3 kf3 pg4 rh6, WHITE, BLACK_WINS",
+        "GE08, Kc7 Qb6 ka8, BLACK, STALEMATE",
+        "GE09, Ka1 kc2 qb3, WHITE, STALEMATE",
+        "GE11, Ka1 Na2 kc2 qb3 ra8, WHITE, STALEMATE"
+    })
+    void evaluatesPositionsWithoutLegalMoves(String caseId, String diagram, Color color, GameOutcome expected) {
+        Board board = position(diagram);
+        assertEquals(expected, evaluator.evaluate(board, color, probe(board, color)), caseId);
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({
+        "GE02, ka6 qb7 Kc8, c8, d8",
+        "GE10, Ka1 kc2 qb3 Ph3, h3, h4",
+        "GE12, kf7 Kh7 rh8, h7, h8",
+        "GE13, Ka1 Nd1 qb2 kc3, d1, b2",
+        "GE14, Ka8 Rb3 kc7 qa1, b3, a3",
+        "GE15, Ka1 ka3 Pd3 rb5 ne6 qg7, d3, d4"
+    })
+    void findsExactlyOneLegalMove(String caseId, String diagram, String from, String to) {
+        Board board = position(diagram);
+        GameOutcomeEvaluator.MoveProbe legality = probe(board, Color.WHITE);
+        assertTrue(legality.isLegal(row(from), col(from), row(to), col(to)), caseId);
+        assertEquals(GameOutcome.ONGOING, evaluator.evaluate(board, Color.WHITE, legality), caseId);
+        assertFalse(evaluator.hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
+                !(fromRow == row(from) && fromCol == col(from) && toRow == row(to) && toCol == col(to))
+                        && legality.isLegal(fromRow, fromCol, toRow, toCol)), caseId);
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({
+        "GE16, Ke1 ra2 ka8, e1, e2, ONGOING",
+        "GE17, Ka1 qb2 kc3, a1, b2, BLACK_WINS",
+        "GE18, Ke1 Re2 re8 ka8, e2, f2, ONGOING",
+        "GE19, Ke1 Re2 re8 bb4 ka8, e2, d2, ONGOING",
+        "GE20, Ke1 Rh1 re8 ka8, h1, h2, ONGOING",
+        "GE21, Ke1 Ra2 nf3 ka8, a2, e2, ONGOING",
+        "GE22, Ke1 Re2 ke8, e2, e8, ONGOING"
+    })
+    void rejectsCandidateThroughSharedLegality(String caseId, String diagram, String from, String to,
+                                                GameOutcome expected) {
+        Board board = position(diagram);
+        GameOutcomeEvaluator.MoveProbe legality = probe(board, Color.WHITE);
+        assertFalse(legality.isLegal(row(from), col(from), row(to), col(to)), caseId);
+        assertEquals(expected, evaluator.evaluate(board, Color.WHITE, legality), caseId);
+    }
+
+    @Test
+    void repeatedEvaluationPreservesPosition() {
+        GameOutcomeBoards.arrange(game.getBoard(), "Ka1 Nd1 qb2 kc3");
+        Board board = game.getBoard();
+        Piece[][] before = snapshot(board);
+
+        assertTrue(game.isInCheck());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertSame(board, game.getBoard());
+        assertEquals(Color.WHITE, game.getActiveColor());
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                assertSame(before[row][col], board.getPieceAt(row, col), "Changed square (" + row + ", " + col + ")");
+            }
+        }
+    }
+
+    private GameOutcomeEvaluator.MoveProbe probe(Board board, Color color) {
+        return (fromRow, fromCol, toRow, toCol) ->
+                game.isLegalMove(board, color, fromRow, fromCol, toRow, toCol);
+    }
+
     @Test
     void playsNamedKnightCheckDefenseOnRealBoard() {
         Game game = new Game();
@@ -91,12 +173,7 @@ class GameOutcomePositionTest {
         assertEquals(PieceType.KNIGHT, knight.getType());
         assertEquals(Color.WHITE, knight.getColor());
 
-        Piece[][] before = new Piece[BOARD_SIZE][BOARD_SIZE];
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
-                before[row][col] = board.getPieceAt(row, col);
-            }
-        }
+        Piece[][] before = snapshot(board);
 
         assertTrue(game.tryMove(0, 3, 1, 2));
         assertFalse(attackDetector.isInCheck(board, Color.BLACK));
@@ -111,43 +188,5 @@ class GameOutcomePositionTest {
                 assertSame(before[row][col], board.getPieceAt(row, col), "Changed square (" + row + ", " + col + ")");
             }
         }
-    }
-
-    private BoardStub position(String diagram) {
-        BoardStub board = new BoardStub();
-        for (String entry : diagram.split(" ")) {
-            char symbol = entry.charAt(0);
-            Color color = Character.isUpperCase(symbol) ? Color.WHITE : Color.BLACK;
-            String square = entry.substring(1);
-            board.place(row(square), col(square), new Piece(type(symbol), color));
-        }
-        return board;
-    }
-
-    private PieceType type(char symbol) {
-        switch (Character.toUpperCase(symbol)) {
-            case 'P':
-                return PieceType.PAWN;
-            case 'R':
-                return PieceType.ROOK;
-            case 'N':
-                return PieceType.KNIGHT;
-            case 'B':
-                return PieceType.BISHOP;
-            case 'Q':
-                return PieceType.QUEEN;
-            case 'K':
-                return PieceType.KING;
-            default:
-                throw new IllegalArgumentException("Unknown fixture piece: " + symbol);
-        }
-    }
-
-    private int row(String square) {
-        return '8' - square.charAt(1);
-    }
-
-    private int col(String square) {
-        return square.charAt(0) - 'a';
     }
 }
