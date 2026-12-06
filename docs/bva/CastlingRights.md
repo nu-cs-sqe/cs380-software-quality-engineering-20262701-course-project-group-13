@@ -38,3 +38,4 @@ Coordinates passed to `recordMove` are in bounds. A null color throws
 | CR16 | `recordMove`, queries | Revoke each of the four rights in turn | Each becomes false at its own step and the earlier ones stay false | Yes | `CastlingRightsTest.revokesRightsIndependently` |
 | CR17 | `reset`, queries | All four revoked, then reset | All four true | Yes | `CastlingRightsTest.resetRestoresAllRights` |
 | CR18 | `reset`, queries | Reset on a new object | All four still true | Yes | `CastlingRightsTest.resetOnNewRightsChangesNothing` |
+| CR19 | `afterMove` | Black has lost queenside rights, and a proposed move takes the White king off e1 | The preview retains Black's state and revokes both White rights. The live rights stay unchanged | Yes | `CastlingRightsTest.previewsRightsLossWithoutChangingOriginal` |

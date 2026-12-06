@@ -40,6 +40,15 @@ final class CastlingRights {
         }
     }
 
+    CastlingRights afterMove(int fromRow, int fromCol, int toRow, int toCol) {
+        CastlingRights copy = new CastlingRights();
+        for (Color color : Color.values()) {
+            copy.available.put(color, EnumSet.copyOf(available.get(color)));
+        }
+        copy.recordMove(fromRow, fromCol, toRow, toCol);
+        return copy;
+    }
+
     private void revokeRightsAt(int row, int col) {
         Color color = colorWithHomeRow(row);
         if (color == null) {

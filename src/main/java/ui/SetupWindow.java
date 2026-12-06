@@ -117,6 +117,14 @@ public class SetupWindow extends JFrame implements SetupView {
         return choice >= 0 && choice < choices.length ? choices[choice] : null;
     }
 
+    @Override
+    public boolean confirmDraw(Messages messages) {
+        String[] choices = {messages.text("draw.accept"), messages.text("action.cancel")};
+        return JOptionPane.showOptionDialog(this, messages.text("draw.agreementPrompt"),
+                messages.text("draw.offer"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, choices, choices[1]) == 0;
+    }
+
     private JPanel createWelcome() {
         JPanel content = new JPanel(new BorderLayout(GAP, GAP));
         content.setPreferredSize(new Dimension(WELCOME_WIDTH, WELCOME_HEIGHT));

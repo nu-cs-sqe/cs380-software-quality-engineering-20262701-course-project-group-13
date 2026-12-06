@@ -38,9 +38,8 @@ The controller supplies localized text from the English and Spanish bundles
 using the optional `SetupView.showOutcome(String)` callback after the final
 board refresh. The Swing view displays the result instead of the check
 indicator and disables the squares. New Game keeps the selected language.
-Repetition, move-count and dead-position draws are
-pending team scope decisions. Schedule them separately if required, since
-they need additional state or outcome rules.
+The [draw-rule cases](DrawRules.md) cover repetition, move count,
+insufficient material, and agreement.
 
 ## Fixtures and test boundaries
 
@@ -112,7 +111,7 @@ For GE27, the chosen piece determines the check and availability result.
 | GE24 | `Kc4 Pe5 kc6 pd5 qb2 rb3`, Black just played d7–d5 | White | En passant is the only legal defense | e5×d6 en passant removes d5 and resolves check. Before play, `ONGOING` with check. Depends on en passant. | `GameOutcomeIntegrationTest.enPassantOnlyDefensePreventsMate` | Yes |
 | GE25 | `Ka1 Ph7 kc2 qb3` | White | Promotion on h8 is the only legal move destination | Promotion is available, so `ONGOING`. Depends on promotion. | `GameOutcomeIntegrationTest.promotionOnlyMovePreventsStalemate` | Yes |
 | GE26 | `Ke1 Rh1 ke8`, White kingside castling rights and clear transit | White, then Black after castling | Castling candidate through shared legality; complete two-piece result | e1–g1 is legal. After king g1 and rook f1 are committed, Black is `ONGOING` and out of check. Depends on castling. | `GameOutcomeIntegrationTest.evaluatesCompletedCastle` | Yes |
-| GE27 | `Kg6 Pf7 kh8`, play f7–f8 and choose a queen or bishop | Black after promotion | Evaluate final position after promotion; choice changes outcome | Queen on f8 yields `WHITE_WINS`. Bishop on f8 leaves g8 available, so `ONGOING`. Depends on promotion. | `GameOutcomeIntegrationTest.promotionChoiceDeterminesOutcome` | Yes |
+| GE27 | `Kg6 Pf7 kh8`, play f7–f8 and choose a queen or bishop | Black after promotion | Evaluate final position after promotion; choice changes outcome | Queen on f8 yields `WHITE_WINS`. Bishop on f8 leaves g8 available but ends the game by insufficient material. | `GameOutcomeIntegrationTest.promotionChoiceDeterminesOutcome` | Yes |
 
 ## Game lifecycle and scan mechanics
 
