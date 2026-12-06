@@ -58,6 +58,18 @@ public class Game {
         return outcome;
     }
 
+    public boolean claimDraw() {
+        return false;
+    }
+
+    public boolean claimDraw(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        return false;
+    }
+
+    public boolean agreeDraw() {
+        return false;
+    }
+
     public boolean isInCheck() {
         return attackDetector.isInCheck(board, activeColor);
     }

@@ -20,6 +20,10 @@ public interface SetupView {
         // Optional for views that do not display game results.
     }
 
+    default boolean confirmDraw(Messages messages) {
+        return false;
+    }
+
     default void showInvalidMove(String message) {
         // Optional for non-interactive views.
     }

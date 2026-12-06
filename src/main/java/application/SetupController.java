@@ -42,6 +42,10 @@ public class SetupController {
         presentGame();
     }
 
+    public void offerDraw() {
+        requireStartedGame();
+    }
+
     public void handleSquareClick(int row, int col) {
         requireStartedGame();
         if (game.canSelectPiece(row, col)) {
