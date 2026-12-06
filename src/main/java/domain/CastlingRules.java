@@ -3,7 +3,6 @@ package domain;
 import java.util.Objects;
 
 final class CastlingRules {
-    private static final int BOARD_SIZE = 8;
     private static final int WHITE_HOME_ROW = 7;
     private static final int BLACK_HOME_ROW = 0;
     private static final int KING_COLUMN = 4;
@@ -17,15 +16,12 @@ final class CastlingRules {
     boolean isLegalCastling(Board board, CastlingRights rights, int fromRow, int fromCol, int toRow, int toCol) {
         Objects.requireNonNull(board, "board");
         Objects.requireNonNull(rights, "rights");
-        if (!isInBounds(fromRow, fromCol) || !isInBounds(toRow, toCol)) {
+        Color color = colorWithHomeRow(fromRow);
+        if (color == null || fromCol != KING_COLUMN || toRow != fromRow || !isLandingColumn(toCol)) {
             return false;
         }
         Piece king = board.getPieceAt(fromRow, fromCol);
-        if (king == null || king.getType() != PieceType.KING) {
-            return false;
-        }
-        Color color = king.getColor();
-        if (fromRow != homeRow(color) || fromCol != KING_COLUMN || toRow != fromRow || !isLandingColumn(toCol)) {
+        if (king == null || king.getType() != PieceType.KING || king.getColor() != color) {
             return false;
         }
         boolean kingside = toCol == KINGSIDE_LANDING_COLUMN;
@@ -61,8 +57,11 @@ final class CastlingRules {
         return rook != null && rook.getType() == PieceType.ROOK && rook.getColor() == color;
     }
 
-    private boolean isInBounds(int row, int col) {
-        return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
+    private Color colorWithHomeRow(int row) {
+        if (row == WHITE_HOME_ROW) {
+            return Color.WHITE;
+        }
+        return row == BLACK_HOME_ROW ? Color.BLACK : null;
     }
 
     private int homeRow(Color color) {
