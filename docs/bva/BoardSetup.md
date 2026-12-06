@@ -92,4 +92,4 @@ original unchanged. The caller supplies valid coordinates and a piece.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| B24 | `promotePawn` | Game supplies a validated pawn move and piece choice, with an empty or enemy-occupied destination | Source clears; destination contains the chosen piece of the pawn's color; the other 62 references are unchanged | No | `GamePromotionTest.promotesOnAdvanceOrCapture` |
+| B24 | `promotePawn` | Game supplies a validated pawn move and piece choice, with an empty or enemy-occupied destination | Source clears; destination contains the chosen piece of the pawn's color; the other 62 references are unchanged | Yes | `GamePromotionTest.promotesOnAdvanceOrCapture` |

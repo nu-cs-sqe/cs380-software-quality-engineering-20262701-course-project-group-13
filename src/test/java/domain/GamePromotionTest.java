@@ -62,6 +62,18 @@ class GamePromotionTest {
         assertCannotPromote(new Game(), fromRow, fromCol, toRow, toCol);
     }
 
+    @Test
+    void movesNonPawnOntoLastRankWithoutChoice() {
+        Game game = new Game();
+        Board board = game.getBoard();
+        board.movePiece(7, 1, 2, 0);
+        Piece knight = board.getPieceAt(2, 0);
+
+        assertCannotPromote(game, 2, 0, 0, 1);
+        assertTrue(game.tryMove(2, 0, 0, 1));
+        assertSame(knight, board.getPieceAt(0, 1));
+    }
+
     @ParameterizedTest
     @CsvSource({"1, 1, -1, 1", "1, 1, 0, 1", "6, 7, 7, 6"})
     void rejectsIllegalPromotionMoves(int fromRow, int fromCol, int toRow, int toCol) {

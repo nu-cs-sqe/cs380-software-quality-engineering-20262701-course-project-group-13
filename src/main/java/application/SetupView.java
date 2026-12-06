@@ -21,6 +21,7 @@ public interface SetupView {
     }
 
     default PieceType choosePromotion(Messages messages) {
+        // No choice was made. The controller leaves the pawn selected.
         return null;
     }
 }

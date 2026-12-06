@@ -1,6 +1,7 @@
 package application;
 
 import domain.Game;
+import domain.PieceType;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -50,7 +51,14 @@ public class SetupController {
     }
 
     private void attemptMove(int row, int col) {
-        if (game.tryMove(selectedRow, selectedCol, row, col)) {
+        PieceType promotion = null;
+        if (game.requiresPromotion(selectedRow, selectedCol, row, col)) {
+            promotion = view.choosePromotion(messages);
+            if (promotion == null) {
+                return;
+            }
+        }
+        if (game.tryMove(selectedRow, selectedCol, row, col, promotion)) {
             clearSelection();
             presentGame();
         } else {

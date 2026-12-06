@@ -40,4 +40,9 @@ public class Board {
         squares[toRow][toCol] = squares[fromRow][fromCol];
         squares[fromRow][fromCol] = null;
     }
+
+    void promotePawn(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        squares[toRow][toCol] = new Piece(promotion, squares[fromRow][fromCol].getColor());
+        squares[fromRow][fromCol] = null;
+    }
 }

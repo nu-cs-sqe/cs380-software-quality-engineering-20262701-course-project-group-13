@@ -90,5 +90,5 @@ clearing check. Reset and a successful defense refresh the displayed turn.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| C24 | `handleSquareClick`, `choosePromotion` | English or Spanish board; reach a legal promotion capture and dismiss the chooser | The board, turn, and selected pawn stay in place, with no invalid-move message | No | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
-| C25 | `handleSquareClick`, `choosePromotion` | Retry the capture and choose a knight | The promoted knight replaces the captured piece before the board redraws and the turn passes | No | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
+| C24 | `handleSquareClick`, `choosePromotion` | English or Spanish board; reach a legal promotion capture and dismiss the chooser | The board, turn, and selected pawn stay in place, with no invalid-move message | Yes | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
+| C25 | `handleSquareClick`, `choosePromotion` | Retry the capture and choose a knight | The promoted knight replaces the captured piece before the board redraws and the turn passes | Yes | `KnightTurnViewTest.cancelsAndRetriesPromotion` |
