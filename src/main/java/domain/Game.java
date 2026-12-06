@@ -46,6 +46,10 @@ public class Game {
         return activeColor;
     }
 
+    public GameOutcome getOutcome() {
+        return GameOutcome.ONGOING;
+    }
+
     public boolean isInCheck() {
         return attackDetector.isInCheck(board, activeColor);
     }

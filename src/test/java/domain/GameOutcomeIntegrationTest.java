@@ -6,19 +6,22 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GameOutcomeIntegrationTest {
     private static final int BOARD_SIZE = 8;
+    private static final String FOOLS_MATE = "f2f3 e7e5 g2g4 d8h4";
+    private static final String STALEMATE = "e2e3 a7a5 d1h5 a8a6 h5a5 h7h5 a5c7 a6h6 h2h4 f7f6 c7d7 e8f7 "
+            + "d7b7 d8d3 b7b8 d3h7 b8c8 f7g6 c8e6";
 
     @ParameterizedTest(name = "{0}")
     @CsvSource(value = {
-        "Fool's Mate | f2f3 e7e5 g2g4 d8h4 | WHITE | true | BLACK_WINS",
+        "Fool's Mate | " + FOOLS_MATE + " | WHITE | true | BLACK_WINS",
         "White mate | e2e4 f7f6 d2d4 g7g5 d1h5 | BLACK | true | WHITE_WINS",
-        "Stalemate | e2e3 a7a5 d1h5 a8a6 h5a5 h7h5 a5c7 a6h6 h2h4 f7f6 c7d7 e8f7 "
-                + "d7b7 d8d3 b7b8 d3h7 b8c8 f7g6 c8e6 | BLACK | false | STALEMATE"
+        "Stalemate | " + STALEMATE + " | BLACK | false | STALEMATE"
     }, delimiter = '|')
     void evaluatesCompletedMoveSequences(String scenario, String moves, Color active, boolean checked,
                                          GameOutcome expected) {
@@ -29,6 +32,7 @@ class GameOutcomeIntegrationTest {
 
         assertEquals(active, game.getActiveColor(), scenario);
         assertEquals(checked, game.isInCheck(), scenario);
+        assertEquals(expected, game.getOutcome(), scenario);
         assertEquals(expected, game.evaluateOrdinaryOutcome(), scenario);
         assertEquals(expected, game.evaluateOrdinaryOutcome(), scenario);
         assertSame(board, game.getBoard());
@@ -68,6 +72,7 @@ class GameOutcomeIntegrationTest {
         assertNull(board.getPieceAt(1, 5));
         assertEquals(choice, board.getPieceAt(0, 5).getType());
         assertEquals(checked, game.isInCheck());
+        assertEquals(expected, game.getOutcome());
         assertEquals(expected, game.evaluateOrdinaryOutcome());
         assertEquals(choice == PieceType.BISHOP, game.isLegalMove(board, Color.BLACK, 0, 7, 0, 6));
     }
@@ -81,17 +86,17 @@ class GameOutcomeIntegrationTest {
 
         assertEquals(Color.BLACK, game.getActiveColor());
         assertTrue(game.isInCheck());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
         assertFalse(game.tryMove(0, 1, 2, 0));
         assertSame(board, game.getBoard());
         assertEquals(Color.BLACK, game.getActiveColor());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
         assertUnchanged(board, before);
 
         assertTrue(game.tryMove(0, 3, 1, 2));
         assertFalse(new AttackDetector().isInCheck(board, Color.BLACK));
         assertEquals(Color.WHITE, game.getActiveColor());
-        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
     }
 
     @Test
@@ -150,6 +155,65 @@ class GameOutcomeIntegrationTest {
         assertEquals(Color.BLACK, game.getActiveColor());
         assertFalse(game.isInCheck());
         assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+    }
+
+    @ParameterizedTest
+    @CsvSource(value = {
+        FOOLS_MATE + " | WHITE | BLACK_WINS | b1c3",
+        STALEMATE + " | BLACK | STALEMATE | g8f6"
+    }, delimiter = '|')
+    void terminalGameRejectsSelectionAndMovesUntilRestart(String moves, Color active,
+                                                          GameOutcome outcome, String attemptedMove) {
+        Game game = new Game();
+        play(game, moves);
+        Board endedBoard = game.getBoard();
+        assertTerminalRejection(game, endedBoard, active, outcome, attemptedMove);
+
+        // Game's existing Board API exposes the board. A legal candidate on this changed fixture
+        // makes the stored terminal guard observable separately from the ordinary legality rules.
+        GameOutcomeBoards.arrange(endedBoard, "Ke1 Nb1 ke8 ng8");
+        assertTrue(game.isLegalMove(row(attemptedMove, 0), col(attemptedMove, 0),
+                row(attemptedMove, 2), col(attemptedMove, 2)));
+        assertTerminalRejection(game, endedBoard, active, outcome, attemptedMove);
+
+        game.startNewGame();
+        assertEquals(GameOutcome.ONGOING, game.getOutcome());
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertNotSame(endedBoard, game.getBoard());
+        assertStartingPosition(game.getBoard());
+        assertTrue(game.canSelectPiece(7, 1));
+        play(game, "b1c3");
+        assertEquals(Color.BLACK, game.getActiveColor());
+    }
+
+    private void assertTerminalRejection(Game game, Board board, Color active,
+                                         GameOutcome outcome, String attemptedMove) {
+        Piece[][] before = snapshot(board);
+        int fromRow = row(attemptedMove, 0);
+        int fromCol = col(attemptedMove, 0);
+        assertFalse(game.canSelectPiece(fromRow, fromCol));
+        assertFalse(game.tryMove(fromRow, fromCol, row(attemptedMove, 2), col(attemptedMove, 2)));
+        assertEquals(outcome, game.getOutcome());
+        assertEquals(active, game.getActiveColor());
+        assertSame(board, game.getBoard());
+        assertUnchanged(board, before);
+    }
+
+    private void assertStartingPosition(Board board) {
+        Board expected = new Board();
+        expected.setupStartingPosition();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                Piece original = expected.getPieceAt(row, col);
+                Piece restored = board.getPieceAt(row, col);
+                if (original == null) {
+                    assertNull(restored);
+                } else {
+                    assertEquals(original.getType(), restored.getType());
+                    assertEquals(original.getColor(), restored.getColor());
+                }
+            }
+        }
     }
 
     private void play(Game game, String moves) {
