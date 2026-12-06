@@ -28,7 +28,19 @@ final class CastlingRules {
         }
         boolean kingside = toCol == KINGSIDE_LANDING_COLUMN;
         boolean hasRight = kingside ? rights.canCastleKingside(color) : rights.canCastleQueenside(color);
-        return hasRight && hasRook(board, color, kingside);
+        return hasRight && hasRook(board, color, kingside) && isPathEmpty(board, color, kingside);
+    }
+
+    private boolean isPathEmpty(Board board, Color color, boolean kingside) {
+        int row = homeRow(color);
+        int first = kingside ? KING_COLUMN + 1 : QUEENSIDE_ROOK_COLUMN + 1;
+        int last = kingside ? KINGSIDE_ROOK_COLUMN - 1 : KING_COLUMN - 1;
+        for (int col = first; col <= last; col++) {
+            if (board.getPieceAt(row, col) != null) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private boolean hasRook(Board board, Color color, boolean kingside) {
