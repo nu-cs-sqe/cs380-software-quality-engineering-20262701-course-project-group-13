@@ -38,9 +38,9 @@ class KnightTurnViewTest {
             Piece knight = fixture.board.get().getPieceAt(7, 1);
 
             square(fixture, 0, 1).doClick();
-            square(fixture, 6, 0).doClick();
+            square(fixture, 1, 0).doClick();
             assertFalse(square(fixture, 0, 1).isSelected());
-            assertFalse(square(fixture, 6, 0).isSelected());
+            assertFalse(square(fixture, 1, 0).isSelected());
 
             square(fixture, 7, 1).doClick();
             assertTrue(square(fixture, 7, 1).isSelected());
@@ -51,7 +51,7 @@ class KnightTurnViewTest {
             assertFalse(square(fixture, 7, 6).isSelected());
 
             square(fixture, 7, 1).doClick();
-            square(fixture, 6, 3).doClick();
+            square(fixture, 5, 3).doClick();
             assertEquals(error, label(fixture, "statusLabel").getText());
             assertEquals(white, label(fixture, "turnLabel").getText());
             assertTrue(square(fixture, 7, 1).isSelected());
@@ -230,6 +230,53 @@ class KnightTurnViewTest {
             assertEquals(white, label(fixture, "turnLabel").getText());
 
             BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+            assertEquals(white, label(fixture, "turnLabel").getText());
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void playsPawnTurnsThroughSquareButtons(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            boolean spanish = language.equals("es");
+            String white = spanish ? "Juegan las blancas" : "White to move";
+            String black = spanish ? "Juegan las negras" : "Black to move";
+            String invalid = spanish ? "Movimiento no válido. Elige otra casilla."
+                    : "Invalid move. Choose another square.";
+            Board board = fixture.board.get();
+            Piece whitePawn = board.getPieceAt(6, 4);
+            Piece blackPawn = board.getPieceAt(1, 3);
+
+            square(fixture, 6, 4).doClick();
+            assertTrue(square(fixture, 6, 4).isSelected());
+            square(fixture, 5, 5).doClick();
+            assertTrue(square(fixture, 6, 4).isSelected());
+            assertSame(whitePawn, board.getPieceAt(6, 4));
+            assertNull(square(fixture, 5, 5).getIcon());
+            assertEquals(white, label(fixture, "turnLabel").getText());
+            assertEquals(invalid, label(fixture, "statusLabel").getText());
+
+            square(fixture, 4, 4).doClick();
+            assertSame(whitePawn, board.getPieceAt(4, 4));
+            assertNull(square(fixture, 6, 4).getIcon());
+            assertEquals(black, label(fixture, "turnLabel").getText());
+
+            clickMove(fixture, 1, 3, 3, 3);
+            assertSame(blackPawn, board.getPieceAt(3, 3));
+            assertEquals(white, label(fixture, "turnLabel").getText());
+
+            clickMove(fixture, 4, 4, 3, 3);
+            assertSame(whitePawn, board.getPieceAt(3, 3));
+            assertNull(square(fixture, 4, 4).getIcon());
+            assertNotNull(square(fixture, 3, 3).getIcon());
+            assertFalse(square(fixture, 3, 3).isSelected());
+            assertEquals(31, countIcons(fixture));
+            assertEquals(black, label(fixture, "turnLabel").getText());
+
+            Piece blackKingPawn = board.getPieceAt(1, 4);
+            clickMove(fixture, 1, 4, 2, 4);
+            assertSame(blackKingPawn, board.getPieceAt(2, 4));
             assertEquals(white, label(fixture, "turnLabel").getText());
         });
     }
