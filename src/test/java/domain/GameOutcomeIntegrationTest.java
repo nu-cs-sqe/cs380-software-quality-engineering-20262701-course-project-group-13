@@ -1,9 +1,12 @@
 package domain;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -31,6 +34,64 @@ class GameOutcomeIntegrationTest {
         assertSame(board, game.getBoard());
         assertEquals(active, game.getActiveColor());
         assertUnchanged(board, before);
+    }
+
+    @Test
+    void promotionOnlyMovePreventsStalemate() {
+        Game game = new Game();
+        Board board = game.getBoard();
+        GameOutcomeBoards.arrange(board, "Ka1 Ph7 kc2 qb3");
+        Piece[][] before = snapshot(board);
+
+        assertFalse(game.isInCheck());
+        assertTrue(game.requiresPromotion(1, 7, 0, 7));
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
+                !(fromRow == 1 && fromCol == 7 && toRow == 0 && toCol == 7)
+                        && game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertSame(board, game.getBoard());
+        assertUnchanged(board, before);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"QUEEN, true, WHITE_WINS", "BISHOP, false, ONGOING"})
+    void promotionChoiceDeterminesOutcome(PieceType choice, boolean checked, GameOutcome expected) {
+        Game game = new Game();
+        Board board = game.getBoard();
+        GameOutcomeBoards.arrange(board, "Kg6 Pf7 kh8");
+
+        assertTrue(game.requiresPromotion(1, 5, 0, 5));
+        assertTrue(game.tryMove(1, 5, 0, 5, choice));
+        assertEquals(Color.BLACK, game.getActiveColor());
+        assertSame(board, game.getBoard());
+        assertNull(board.getPieceAt(1, 5));
+        assertEquals(choice, board.getPieceAt(0, 5).getType());
+        assertEquals(checked, game.isInCheck());
+        assertEquals(expected, game.evaluateOrdinaryOutcome());
+        assertEquals(choice == PieceType.BISHOP, game.isLegalMove(board, Color.BLACK, 0, 7, 0, 6));
+    }
+
+    @Test
+    void checkWithDefenseRemainsOngoingAndRejectionPreservesState() {
+        Game game = new Game();
+        play(game, "b1c3 b8c6 c3d5 c6b8 d5c7");
+        Board board = game.getBoard();
+        Piece[][] before = snapshot(board);
+
+        assertEquals(Color.BLACK, game.getActiveColor());
+        assertTrue(game.isInCheck());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertFalse(game.tryMove(0, 1, 2, 0));
+        assertSame(board, game.getBoard());
+        assertEquals(Color.BLACK, game.getActiveColor());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
+        assertUnchanged(board, before);
+
+        assertTrue(game.tryMove(0, 3, 1, 2));
+        assertFalse(new AttackDetector().isInCheck(board, Color.BLACK));
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertEquals(GameOutcome.ONGOING, game.evaluateOrdinaryOutcome());
     }
 
     private void play(Game game, String moves) {
