@@ -87,6 +87,25 @@ class CastlingRightsTest {
         assertRights(opponentOf(color), true, true);
     }
 
+    @Test
+    void resetRestoresAllRights() {
+        rights.recordMove(7, 4, 6, 4);
+        rights.recordMove(0, 4, 1, 4);
+
+        rights.reset();
+
+        assertRights(Color.WHITE, true, true);
+        assertRights(Color.BLACK, true, true);
+    }
+
+    @Test
+    void resetOnNewRightsChangesNothing() {
+        rights.reset();
+
+        assertRights(Color.WHITE, true, true);
+        assertRights(Color.BLACK, true, true);
+    }
+
     private void assertRights(Color color, boolean kingside, boolean queenside) {
         assertEquals(kingside, rights.canCastleKingside(color));
         assertEquals(queenside, rights.canCastleQueenside(color));
