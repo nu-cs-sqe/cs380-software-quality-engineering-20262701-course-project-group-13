@@ -52,6 +52,41 @@ class CastlingRightsTest {
         assertRights(opponentOf(color), true, true);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 7, false, true",
+        "WHITE, 7, 0, true, false",
+        "BLACK, 0, 7, false, true",
+        "BLACK, 0, 0, true, false"
+    })
+    void rookCaptureRevokesThatSide(Color color, int toRow, int toCol,
+                                    boolean kingsideAvailable, boolean queensideAvailable) {
+        rights.recordMove(3, 3, toRow, toCol);
+
+        assertRights(color, kingsideAvailable, queensideAvailable);
+        assertRights(opponentOf(color), true, true);
+    }
+
+    @Test
+    void revokesBothSidesOfARookCapture() {
+        rights.recordMove(0, 7, 7, 7);
+
+        assertRights(Color.WHITE, false, true);
+        assertRights(Color.BLACK, false, true);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7",
+        "BLACK, 0"
+    })
+    void kingSquareDestinationRevokesBothRights(Color color, int kingRow) {
+        rights.recordMove(4, 4, kingRow, 4);
+
+        assertRights(color, false, false);
+        assertRights(opponentOf(color), true, true);
+    }
+
     private void assertRights(Color color, boolean kingside, boolean queenside) {
         assertEquals(kingside, rights.canCastleKingside(color));
         assertEquals(queenside, rights.canCastleQueenside(color));
