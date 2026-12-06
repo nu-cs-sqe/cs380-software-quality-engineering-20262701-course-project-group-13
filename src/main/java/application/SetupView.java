@@ -11,6 +11,10 @@ public interface SetupView {
         // Optional for views that do not display a selection.
     }
 
+    default void showCheck(String message) {
+        // Optional for views that do not display a turn indicator.
+    }
+
     default void showInvalidMove(String message) {
         // Optional for non-interactive views.
     }

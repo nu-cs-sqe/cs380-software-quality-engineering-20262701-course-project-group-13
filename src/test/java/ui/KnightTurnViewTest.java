@@ -75,7 +75,8 @@ class KnightTurnViewTest {
             assertNull(square(fixture, 3, 3).getIcon());
             assertNotNull(square(fixture, 1, 2).getIcon());
             assertEquals(31, countIcons(fixture));
-            assertEquals(black, label(fixture, "turnLabel").getText());
+            String checked = language.equals("es") ? "Juegan las negras (en jaque)" : "Black to move (in check)";
+            assertEquals(checked, label(fixture, "turnLabel").getText());
             BoardViewTest.writePreview(fixture.view.get(), language + "-capture");
             Board playedBoard = fixture.board.get();
             square(fixture, 0, 1).doClick();
@@ -197,6 +198,42 @@ class KnightTurnViewTest {
         });
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "es"})
+    void displaysCheckUntilDefended(String language) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Fixture fixture = new Fixture(language);
+            boolean spanish = language.equals("es");
+            String checked = spanish ? "Juegan las negras (en jaque)" : "Black to move (in check)";
+            String white = spanish ? "Juegan las blancas" : "White to move";
+            String invalid = spanish ? "Movimiento no válido. Elige otra casilla."
+                    : "Invalid move. Choose another square.";
+
+            clickMove(fixture, 7, 1, 5, 2);
+            clickMove(fixture, 0, 1, 2, 2);
+            clickMove(fixture, 5, 2, 3, 3);
+            clickMove(fixture, 2, 2, 0, 1);
+            clickMove(fixture, 3, 3, 1, 2);
+            assertEquals(checked, label(fixture, "turnLabel").getText());
+
+            clickMove(fixture, 0, 1, 2, 0);
+            assertEquals(checked, label(fixture, "turnLabel").getText());
+            assertEquals(invalid, label(fixture, "statusLabel").getText());
+            assertTrue(square(fixture, 0, 1).isSelected());
+            assertNull(square(fixture, 2, 0).getIcon());
+
+            Piece queen = fixture.board.get().getPieceAt(0, 3);
+            clickMove(fixture, 0, 3, 1, 2);
+
+            assertSame(queen, fixture.board.get().getPieceAt(1, 2));
+            assertNull(square(fixture, 0, 3).getIcon());
+            assertEquals(white, label(fixture, "turnLabel").getText());
+
+            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+            assertEquals(white, label(fixture, "turnLabel").getText());
+        });
+    }
+
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
         square(fixture, fromRow, fromCol).doClick();
         square(fixture, toRow, toCol).doClick();
@@ -244,6 +281,11 @@ class KnightTurnViewTest {
         @Override
         public void showSelection(int row, int col) {
             view.get().showSelection(row, col);
+        }
+
+        @Override
+        public void showCheck(String message) {
+            view.get().showCheck(message);
         }
 
         @Override

@@ -3,6 +3,7 @@ package application;
 import domain.Board;
 import domain.Color;
 import domain.Piece;
+import domain.PieceType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -194,6 +195,28 @@ class KnightTurnControllerTest {
         controller.handleSquareClick(5, 2);
 
         assertEquals(List.of(Color.WHITE, Color.BLACK), colors);
+    }
+
+    @Test
+    void viewWithOnlyShowGameReceivesCheckedPosition() {
+        List<Color> colors = new ArrayList<>();
+        List<Piece> c7Pieces = new ArrayList<>();
+        SetupController controller = new SetupController((board, color, messages) -> {
+            colors.add(color);
+            c7Pieces.add(board.getPieceAt(1, 2));
+        });
+        controller.startGame(Locale.ENGLISH);
+        int[][] moves = {{7, 1, 5, 2}, {0, 1, 2, 2}, {5, 2, 3, 3}, {2, 2, 0, 1}, {3, 3, 1, 2}};
+        for (int[] move : moves) {
+            controller.handleSquareClick(move[0], move[1]);
+            controller.handleSquareClick(move[2], move[3]);
+        }
+
+        assertEquals(List.of(Color.WHITE, Color.BLACK, Color.WHITE, Color.BLACK, Color.WHITE, Color.BLACK), colors);
+        Piece checkingPiece = c7Pieces.get(c7Pieces.size() - 1);
+        assertNotNull(checkingPiece);
+        assertEquals(Color.WHITE, checkingPiece.getColor());
+        assertEquals(PieceType.KNIGHT, checkingPiece.getType());
     }
 
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {

@@ -5,8 +5,9 @@ import java.util.Set;
 public class Game {
     private static final int BOARD_SIZE = 8;
     private static final Set<PieceType> PLAYABLE_TYPES =
-            Set.of(PieceType.KNIGHT, PieceType.ROOK, PieceType.BISHOP, PieceType.QUEEN);
+            Set.of(PieceType.KNIGHT, PieceType.ROOK, PieceType.BISHOP, PieceType.QUEEN, PieceType.KING);
     private final MovementValidator movementValidator = new MovementValidator();
+    private final AttackDetector attackDetector = new AttackDetector();
     private Board board;
     private Color activeColor;
 
@@ -28,6 +29,10 @@ public class Game {
         return activeColor;
     }
 
+    public boolean isInCheck() {
+        return attackDetector.isInCheck(board, activeColor);
+    }
+
     public boolean canSelectPiece(int row, int col) {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
             return false;
@@ -41,6 +46,15 @@ public class Game {
                 || !movementValidator.isValidMovement(board, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
+        Piece destination = board.getPieceAt(toRow, toCol);
+        if (destination != null && destination.getType() == PieceType.KING) {
+            return false;
+        }
+        Board preview = board.afterMove(fromRow, fromCol, toRow, toCol);
+        if (attackDetector.isInCheck(preview, activeColor)) {
+            return false;
+        }
+
         board.movePiece(fromRow, fromCol, toRow, toCol);
         activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
         return true;

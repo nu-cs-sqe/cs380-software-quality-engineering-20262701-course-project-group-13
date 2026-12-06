@@ -27,6 +27,15 @@ public class Board {
         return squares[row][col];
     }
 
+    Board afterMove(int fromRow, int fromCol, int toRow, int toCol) {
+        Board preview = new Board();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            System.arraycopy(squares[row], 0, preview.squares[row], 0, BOARD_SIZE);
+        }
+        preview.movePiece(fromRow, fromCol, toRow, toCol);
+        return preview;
+    }
+
     void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         squares[toRow][toCol] = squares[fromRow][fromCol];
         squares[fromRow][fromCol] = null;

@@ -34,13 +34,13 @@ rook `(7, 7)`.
 
 ## Basic piece turns
 
-`canSelectPiece(row, col)` accepts an in-bounds knight, rook, bishop, or queen of the active color.
+`canSelectPiece(row, col)` accepts an in-bounds knight, rook, bishop, queen, or king of the active color.
 `tryMove(fromRow, fromCol, toRow, toCol)` returns false without changing any
 square or the turn when selection or MovementValidator rejects the move.
 Otherwise it transfers the same piece, clears the source, replaces an opposing
 destination piece if present, and switches the active color once. The current
-Board instance is retained. This increment does not implement king-safety,
-check/checkmate, or rules for the remaining pieces.
+Board instance is retained. The safety gate applies to each supported piece.
+Checkmate, castling, and pawn gameplay are separate features.
 
 Coordinates have boundaries -1, 0, 1, 6, 7, 8. Tests inspect all 64 references
 when checking rejection or preservation outside the two changed squares.
@@ -73,3 +73,20 @@ These cases exercise game state and turn order through the public move API.
 | G21 | `canSelectPiece` | Queens on d1 and d8 at startup and after White plays b1-a3 | Only the active player's queen can be selected | Yes | `selectsOnlyActiveQueen` |
 | G22 | `tryMove` | White attempts d1-d3 from the starting board with d2 occupied | False; board and active player unchanged | Yes | `rejectsBlockedQueenMove` |
 | G23 | `tryMove` | Black knight captures on e2 after alternating turns; White queen captures it from d1, then advances e2-e3 after Black moves | Same queen transfers each time; source clears, capture removes the opponent, other squares stay unchanged, and each success switches turns | Yes | `queenCapturesAndMovesOnClearPaths` |
+
+## King safety
+
+`isInCheck()` reports whether the active king is attacked. After basic move
+validation, `tryMove` rejects a king capture and checks the moving player's
+king on a preview of the resulting position. Only accepted moves are applied
+to the live board and pass the turn. Check may be resolved by moving the king
+or by another piece removing or blocking the threat.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G24 | `isInCheck`, `tryMove` | Starting position; White knight then checks Black from c7; Black queen captures it | False at startup, true on Black's checked turn, then false on White's turn after the defense | Yes | `KingSafetyTest.reportsCheckAndAllowsDefense` |
+| G25 | `tryMove` | Black in check and tries to move an unrelated knight | False; same board, all 64 references, and active color | Yes | `KingSafetyTest.rejectsMoveThatLeavesKingInCheck` |
+| G26 | `tryMove` | Black bishop on e7 shields Black's king from the White queen on e2; bishop attempts e7-f6 | False; king remains shielded, with every square and the turn unchanged | Yes | `KingSafetyTest.rejectsMoveThatExposesOwnKing` |
+| G27 | `canSelectPiece`, `tryMove` | Both kings on starting squares, then Black can capture an undefended knight on e7 | Only the active king is selectable; the safe king capture transfers the piece and passes the turn | Yes | `KingSafetyTest.selectsKingsAndAllowsSafeKingCapture` |
+| G28 | `tryMove` | Black king attempts e8-e7 to capture a knight defended by a second White knight | False; the source and captured-piece candidate remain in place, and the turn stays Black | Yes | `KingSafetyTest.rejectsKingCaptureOntoAttackedSquare` |
+| G29 | `tryMove` | Fixture places the opposing king at the destination of a knight move | False; kings, board, and active color remain unchanged | Yes | `KingSafetyTest.rejectsCapturingOpposingKing` |
