@@ -162,11 +162,14 @@ evaluated game retains its board, all square references, and White to move.
 This positive availability check is specific to the opening fixture.
 GE02–GE23 still need the shared legality check for their full expectations.
 
-PR #24 has since merged on GitHub main at `b9f2324`. This feature branch
-still starts from `f6dde20`, and the merged safety check remains inline in
-`Game.tryMove()`. The future integration still needs the shared check,
-playable pawn turns, and the special-move pipeline. Promotion is in open
-PR #26 at this checkpoint. No live caller receives these component results.
+PR #24 merged king safety at `b9f2324`. GitHub main advanced to `4b7cbcc`
+with PR #26, which includes playable pawn turns and promotion. That version
+has a private `Game.isLegalMove()` using `Board.afterMove()`. The feature
+branch remains based on `f6dde20`, so these tests use that branch's
+public Game API. Full position verification still needs a coordinated
+shared legality entry point. Live termination also needs en passant and
+castling in the same pipeline. No live caller receives these component
+results.
 
 ### Additional evidence for pending positions
 
