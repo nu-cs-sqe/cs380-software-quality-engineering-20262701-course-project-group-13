@@ -170,6 +170,54 @@ class CastlingRulesTest {
         assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, ROOK, 3, 4",
+        "WHITE, 0, 2, ROOK, 3, 4",
+        "BLACK, 7, 6, BISHOP, 3, 7"
+    })
+    void rejectsCastlingOutOfCheck(Color color, int rookCol, int kingToCol, PieceType attacker,
+                                   int attackerRow, int attackerCol) {
+        assertAttackPreventsCastling(color, rookCol, kingToCol, attacker, attackerRow, attackerCol);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, ROOK, 3, 5",
+        "WHITE, 0, 2, ROOK, 3, 3",
+        "BLACK, 7, 6, BISHOP, 3, 2",
+        "WHITE, 7, 6, PAWN, 6, 6"
+    })
+    void rejectsAttackedCrossingSquare(Color color, int rookCol, int kingToCol, PieceType attacker,
+                                       int attackerRow, int attackerCol) {
+        assertAttackPreventsCastling(color, rookCol, kingToCol, attacker, attackerRow, attackerCol);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 6, ROOK, 3, 6",
+        "WHITE, 0, 2, ROOK, 3, 2",
+        "BLACK, 7, 6, ROOK, 3, 6",
+        "BLACK, 0, 2, ROOK, 3, 2"
+    })
+    void rejectsAttackedLandingSquare(Color color, int rookCol, int kingToCol, PieceType attacker,
+                                      int attackerRow, int attackerCol) {
+        assertAttackPreventsCastling(color, rookCol, kingToCol, attacker, attackerRow, attackerCol);
+    }
+
+    private void assertAttackPreventsCastling(Color color, int rookCol, int kingToCol, PieceType attacker,
+                                              int attackerRow, int attackerCol) {
+        BoardStub board = boardWithKingAndRook(color, rookCol);
+        board.place(attackerRow, attackerCol, new Piece(attacker, opponentOf(color)));
+        int row = homeRow(color);
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    private Color opponentOf(Color color) {
+        return color == Color.WHITE ? Color.BLACK : Color.WHITE;
+    }
+
     private BoardStub whiteKingWithBothRooks() {
         BoardStub board = boardWithKingAndRook(Color.WHITE, 7);
         board.place(7, 0, new Piece(PieceType.ROOK, Color.WHITE));
