@@ -3,7 +3,9 @@ package domain;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -31,6 +33,87 @@ class CastlingRulesTest {
         int row = homeRow(color);
 
         assertTrue(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "-1, 4, 7, 6",
+        "8, 4, 7, 6",
+        "7, -1, 7, 6",
+        "7, 8, 7, 6",
+        "7, 4, -1, 6",
+        "7, 4, 8, 6",
+        "7, 4, 7, -1",
+        "7, 4, 7, 8"
+    })
+    void rejectsOutOfBoundsCoordinates(int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = whiteKingWithBothRooks();
+
+        assertFalse(rules.isLegalCastling(board, rights, fromRow, fromCol, toRow, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0", "1", "3", "5", "7"})
+    void rejectsOtherDestinationColumns(int toCol) {
+        assertFalse(rules.isLegalCastling(whiteKingWithBothRooks(), rights, 7, 4, 7, toCol));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "6, 6",
+        "6, 2",
+        "5, 6"
+    })
+    void rejectsOtherDestinationRows(int toRow, int toCol) {
+        assertFalse(rules.isLegalCastling(whiteKingWithBothRooks(), rights, 7, 4, toRow, toCol));
+    }
+
+    @Test
+    void rejectsBlackOtherDestinationRow() {
+        BoardStub board = boardWithKingAndRook(Color.BLACK, 7);
+
+        assertFalse(rules.isLegalCastling(board, rights, 0, 4, 1, 6));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, 7, 3, 7, 5",
+        "WHITE, 7, 5, 7, 7",
+        "WHITE, 6, 4, 6, 6",
+        "BLACK, 0, 3, 0, 5"
+    })
+    void rejectsKingOffItsStartingSquare(Color color, int fromRow, int fromCol, int toRow, int toCol) {
+        BoardStub board = new BoardStub();
+        board.place(fromRow, fromCol, new Piece(PieceType.KING, color));
+        board.place(homeRow(color), 7, new Piece(PieceType.ROOK, color));
+        board.place(homeRow(color), 0, new Piece(PieceType.ROOK, color));
+
+        assertFalse(rules.isLegalCastling(board, rights, fromRow, fromCol, toRow, toCol));
+    }
+
+    @Test
+    void rejectsEmptySource() {
+        BoardStub board = new BoardStub();
+        board.place(7, 7, new Piece(PieceType.ROOK, Color.WHITE));
+
+        assertFalse(rules.isLegalCastling(board, rights, 7, 4, 7, 6));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = {"QUEEN", "ROOK", "PAWN", "KNIGHT", "BISHOP"})
+    void rejectsNonKingSource(PieceType type) {
+        BoardStub board = new BoardStub();
+        board.place(7, 4, new Piece(type, Color.WHITE));
+        board.place(7, 7, new Piece(PieceType.ROOK, Color.WHITE));
+
+        assertFalse(rules.isLegalCastling(board, rights, 7, 4, 7, 6));
+    }
+
+    private BoardStub whiteKingWithBothRooks() {
+        BoardStub board = boardWithKingAndRook(Color.WHITE, 7);
+        board.place(7, 0, new Piece(PieceType.ROOK, Color.WHITE));
+
+        return board;
     }
 
     private BoardStub boardWithKingAndRook(Color color, int rookCol) {
