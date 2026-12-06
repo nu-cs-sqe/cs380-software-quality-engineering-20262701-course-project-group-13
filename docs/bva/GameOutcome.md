@@ -178,7 +178,7 @@ results.
 | GE03–GE09, GE11 | `GameOutcomePositionTest.checksAttackStatusInEndingFixtures` and `detectsBothDoubleCheckSourcesIndependently` | Check or no check in the documented position, including each double-check attacker independently | Exhaustive legal-move availability and the resulting outcome |
 | GE02, GE10, GE12–GE15 | `GameOutcomePositionTest.verifiesGeometryAndAttackStatusForNamedMoves` | The named move passes basic geometry and occupancy. In the independently specified resulting fixture the moving king is safe. | The shared legality check accepts that move and the scan finds exactly one legal move |
 | GE11, GE16–GE21 | `GameOutcomePositionTest.identifiesAttacksAfterApparentDefenses` | Each named move passes basic geometry, and the independently specified resulting fixture leaves the moving king attacked | Rejection by the shared legality check and the full position outcome |
-| GE33 | `GameOutcomePositionTest.playsNamedKnightCheckDefenseOnRealBoard` | Real alternating turns produce Black's check. Black's queen removes the knight and resolves check; only the two transfer squares change and the turn passes to White. | The game continues to report `ONGOING` once outcome evaluation is wired to the live game |
+| `GE33` | `GameOutcomePositionTest.playsNamedKnightCheckDefenseOnRealBoard` | Real alternating turns produce Black's check. Black's queen removes the knight and resolves check; only the two transfer squares change and the turn passes to White. | The game continues to report `ONGOING` once outcome evaluation is wired to the live game |
 
 The sparse tests create the before and after fixtures separately from the
 documented positions. They exercise the production movement and attack
