@@ -2,6 +2,7 @@ package domain;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -79,6 +80,29 @@ class GameOutcomeEvaluatorTest {
                 (fromRow, fromCol, toRow, toCol) -> fromRow == 0 && fromCol == 2 && toRow == 0 && toCol == 3);
 
         assertEquals(GameOutcome.ONGOING, result);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "WHITE, true, BLACK_WINS",
+        "BLACK, true, WHITE_WINS",
+        "WHITE, false, STALEMATE",
+        "BLACK, false, STALEMATE"
+    })
+    void distinguishesTerminalOutcomesWhenNoMoveIsAvailable(Color activeColor, boolean checked,
+                                                              GameOutcome expected) {
+        Color opposingColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        BoardStub board = new BoardStub();
+        board.place(0, 0, new Piece(PieceType.KING, activeColor));
+        int kingRow = checked ? 2 : 1;
+        int queenRow = checked ? 1 : 2;
+        board.place(kingRow, 2, new Piece(PieceType.KING, opposingColor));
+        board.place(queenRow, 1, new Piece(PieceType.QUEEN, opposingColor));
+        assertEquals(checked, new AttackDetector().isInCheck(board, activeColor));
+
+        GameOutcome result = evaluator.evaluate(board, activeColor, (fromRow, fromCol, toRow, toCol) -> false);
+
+        assertEquals(expected, result);
     }
 
     private void appendDestinations(List<List<Integer>> calls, int fromRow, int fromCol) {
