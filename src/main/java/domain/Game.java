@@ -11,6 +11,8 @@ public class Game {
     private static final int NO_EN_PASSANT_FILE = -1;
     private static final int WHITE_EN_PASSANT_RANK = 3;
     private static final int BLACK_EN_PASSANT_RANK = 4;
+    private static final int WHITE_EN_PASSANT_TARGET_RANK = 2;
+    private static final int BLACK_EN_PASSANT_TARGET_RANK = 5;
     private static final Set<PieceType> PROMOTION_TYPES = EnumSet.of(
             PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);
     private final MovementValidator movementValidator = new MovementValidator();
@@ -19,6 +21,7 @@ public class Game {
     private final KnightMovement knightMovement;
     private final CastlingRules castlingRules = new CastlingRules();
     private final CastlingRights castlingRights = new CastlingRights();
+    private final DrawHistory drawHistory = new DrawHistory();
     private Board board;
     private Color activeColor;
     private GameOutcome outcome;
@@ -44,6 +47,7 @@ public class Game {
         outcome = GameOutcome.ONGOING;
         castlingRights.reset();
         enPassantFile = NO_EN_PASSANT_FILE;
+        drawHistory.reset(repetitionKey(board, activeColor, castlingRights, enPassantFile));
     }
 
     public Board getBoard() {
@@ -59,15 +63,36 @@ public class Game {
     }
 
     public boolean claimDraw() {
-        return false;
+        return finishDraw(drawHistory.claim());
     }
 
     public boolean claimDraw(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
-        return false;
+        if (outcome != GameOutcome.ONGOING) {
+            return false;
+        }
+        MoveKind move = resolvePlayableMove(fromRow, fromCol, toRow, toCol, promotion);
+        if (move == MoveKind.ILLEGAL) {
+            return false;
+        }
+        Piece mover = board.getPieceAt(fromRow, fromCol);
+        Board next = board.copy();
+        applyMove(next, move, fromRow, fromCol, toRow, toCol, promotion);
+        CastlingRights rights = castlingRights.afterMove(fromRow, fromCol, toRow, toCol);
+        int file = nextEnPassantFile(mover, fromRow, toRow, toCol);
+        String key = repetitionKey(next, opponent(), rights, file);
+        return finishDraw(drawHistory.claimWithMove(key, resetsClock(mover, toRow, toCol)));
     }
 
     public boolean agreeDraw() {
-        return false;
+        return finishDraw(GameOutcome.AGREED_DRAW);
+    }
+
+    private boolean finishDraw(GameOutcome result) {
+        if (outcome != GameOutcome.ONGOING || result == GameOutcome.ONGOING) {
+            return false;
+        }
+        outcome = result;
+        return true;
     }
 
     public boolean isInCheck() {
@@ -75,7 +100,8 @@ public class Game {
     }
 
     GameOutcome evaluateOutcome() {
-        return outcomeEvaluator.evaluate(board, activeColor, this::isLegalMove);
+        GameOutcome result = outcomeEvaluator.evaluate(board, activeColor, this::isLegalMove);
+        return result == GameOutcome.ONGOING ? drawHistory.automaticDraw(board) : result;
     }
 
     boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
@@ -106,41 +132,61 @@ public class Game {
         if (outcome != GameOutcome.ONGOING) {
             return false;
         }
-        MoveKind move = resolveMove(fromRow, fromCol, toRow, toCol);
+        MoveKind move = resolvePlayableMove(fromRow, fromCol, toRow, toCol, promotion);
         if (move == MoveKind.ILLEGAL) {
             return false;
         }
         Piece mover = board.getPieceAt(fromRow, fromCol);
-        if (reachesPromotionRank(fromRow, fromCol, toRow)) {
-            if (!PROMOTION_TYPES.contains(promotion)) {
-                return false;
-            }
-            board.promotePawn(fromRow, fromCol, toRow, toCol, promotion);
-        } else {
-            if (promotion != null) {
-                return false;
-            }
-            if (move == MoveKind.CASTLE) {
-                castle(fromRow, fromCol, toCol);
-            } else if (move == MoveKind.EN_PASSANT) {
-                board.captureEnPassant(fromRow, fromCol, toRow, toCol);
-            } else {
-                board.movePiece(fromRow, fromCol, toRow, toCol);
-            }
-        }
+        boolean resetsClock = resetsClock(mover, toRow, toCol);
+        applyMove(board, move, fromRow, fromCol, toRow, toCol, promotion);
         castlingRights.recordMove(fromRow, fromCol, toRow, toCol);
-        enPassantFile = mover.getType() == PieceType.PAWN && Math.abs(toRow - fromRow) == 2
-                ? toCol : NO_EN_PASSANT_FILE;
-        activeColor = activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+        enPassantFile = nextEnPassantFile(mover, fromRow, toRow, toCol);
+        activeColor = opponent();
+        drawHistory.record(repetitionKey(board, activeColor, castlingRights, enPassantFile), resetsClock);
         outcome = evaluateOutcome();
         return true;
     }
 
-    private void castle(int row, int kingFromCol, int kingToCol) {
+    private Color opponent() {
+        return activeColor == Color.WHITE ? Color.BLACK : Color.WHITE;
+    }
+
+    private boolean resetsClock(Piece mover, int toRow, int toCol) {
+        return mover.getType() == PieceType.PAWN || board.getPieceAt(toRow, toCol) != null;
+    }
+
+    private static int nextEnPassantFile(Piece mover, int fromRow, int toRow, int toCol) {
+        return mover.getType() == PieceType.PAWN && Math.abs(toRow - fromRow) == 2 ? toCol : NO_EN_PASSANT_FILE;
+    }
+
+    private MoveKind resolvePlayableMove(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
+        MoveKind move = resolveMove(fromRow, fromCol, toRow, toCol);
+        if (move == MoveKind.ILLEGAL) {
+            return move;
+        }
+        boolean valid = reachesPromotionRank(fromRow, fromCol, toRow)
+                ? PROMOTION_TYPES.contains(promotion) : promotion == null;
+        return valid ? move : MoveKind.ILLEGAL;
+    }
+
+    private static void applyMove(Board position, MoveKind move, int fromRow, int fromCol,
+                                  int toRow, int toCol, PieceType promotion) {
+        if (promotion != null) {
+            position.promotePawn(fromRow, fromCol, toRow, toCol, promotion);
+        } else if (move == MoveKind.CASTLE) {
+            castle(position, fromRow, fromCol, toCol);
+        } else if (move == MoveKind.EN_PASSANT) {
+            position.captureEnPassant(fromRow, fromCol, toRow, toCol);
+        } else {
+            position.movePiece(fromRow, fromCol, toRow, toCol);
+        }
+    }
+
+    private static void castle(Board position, int row, int kingFromCol, int kingToCol) {
         boolean kingside = kingToCol == KINGSIDE_LANDING_COLUMN;
         int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
         int rookToCol = (kingFromCol + kingToCol) / 2;
-        board.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
+        position.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
     }
 
     private MoveKind resolveMove(int fromRow, int fromCol, int toRow, int toCol) {
@@ -182,9 +228,30 @@ public class Game {
             return false;
         }
         int sourceRank = activeColor == Color.WHITE ? WHITE_EN_PASSANT_RANK : BLACK_EN_PASSANT_RANK;
-        int forward = activeColor == Color.WHITE ? -1 : 1;
-        return fromRow == sourceRank && toRow == sourceRank + forward
+        return fromRow == sourceRank && toRow == enPassantTargetRank(activeColor)
                 && Math.abs(toCol - fromCol) == 1 && board.getPieceAt(toRow, toCol) == null;
+    }
+
+    private String repetitionKey(Board position, Color mover, CastlingRights rights, int file) {
+        int availableFile = NO_EN_PASSANT_FILE;
+        if (file != NO_EN_PASSANT_FILE) {
+            int rank = mover == Color.WHITE ? WHITE_EN_PASSANT_RANK : BLACK_EN_PASSANT_RANK;
+            int targetRank = enPassantTargetRank(mover);
+            if (canCaptureForRepetition(position, mover, rank, file - 1, targetRank, file)
+                    || canCaptureForRepetition(position, mover, rank, file + 1, targetRank, file)) {
+                availableFile = file;
+            }
+        }
+        return DrawHistory.positionKey(position, mover, rights, availableFile);
+    }
+
+    private boolean canCaptureForRepetition(Board position, Color mover, int row, int col, int targetRank, int file) {
+        return canSelectPiece(position, mover, row, col) && position.getPieceAt(row, col).getType() == PieceType.PAWN
+                && isLegalMove(position, mover, row, col, targetRank, file, true);
+    }
+
+    private static int enPassantTargetRank(Color mover) {
+        return mover == Color.WHITE ? WHITE_EN_PASSANT_TARGET_RANK : BLACK_EN_PASSANT_TARGET_RANK;
     }
 
     private boolean reachesPromotionRank(int fromRow, int fromCol, int toRow) {

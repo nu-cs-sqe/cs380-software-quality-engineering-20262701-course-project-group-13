@@ -6,10 +6,26 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CastlingRightsTest {
+    @Test
+    void previewsRightsLossWithoutChangingOriginal() {
+        CastlingRights rights = new CastlingRights();
+        rights.recordMove(0, 0, 2, 0);
+
+        CastlingRights next = rights.afterMove(7, 4, 6, 4);
+
+        assertTrue(rights.canCastleKingside(Color.WHITE));
+        assertTrue(rights.canCastleQueenside(Color.WHITE));
+        assertFalse(next.canCastleKingside(Color.WHITE));
+        assertFalse(next.canCastleQueenside(Color.WHITE));
+        assertFalse(next.canCastleQueenside(Color.BLACK));
+        assertTrue(next.canCastleKingside(Color.BLACK));
+    }
+
     private final CastlingRights rights = new CastlingRights();
 
     @Test

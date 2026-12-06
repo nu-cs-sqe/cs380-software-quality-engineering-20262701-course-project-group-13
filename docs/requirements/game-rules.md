@@ -50,8 +50,25 @@ illegal, including by a pinned piece. A king can never be captured.
 - **Stalemate.** The player to move is not in check and has no legal move. The
   game is a draw.
 
-Other draws, such as repetition, the fifty-move rule, insufficient material,
-or an agreed draw, are not part of this game.
+- **Repetition.** The player to move may claim a draw when the same position
+  occurs three times. The game draws automatically on the fifth occurrence.
+  The pieces, side to move, castling rights, and available en passant capture
+  must match. The occurrences can be separated by other positions.
+- **Move count.** A player may claim a draw after 50 moves by each side without
+  a pawn move or capture. After 75 moves by each side, the draw is automatic.
+  A pawn move or capture resets the count. Checkmate takes priority if it
+  occurs on the last move.
+- **Insufficient material.** The game draws automatically with two bare kings,
+  one bishop or knight against a bare king, or kings and bishops that all stay
+  on the same square color. Both players can agree to a draw for other dead
+  positions.
+- **Agreement.** Click **Offer draw** and let the other player accept or
+  cancel. Accepting ends the game on the current position.
+
+To claim repetition or move count on the current position, click **Claim
+draw**. To claim based on an intended move, select the piece, click **Claim
+draw**, and choose the destination. If the declared move qualifies, the game
+ends before it is played. If the claim fails, the board and turn stay in place.
 
 ## Super Knights Variant
 

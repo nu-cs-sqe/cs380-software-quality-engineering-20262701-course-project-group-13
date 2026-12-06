@@ -25,6 +25,8 @@ class DrawHistoryTest {
         assertEquals(GameOutcome.ONGOING, history.automaticDraw(board));
         history.record("start", false);
         assertEquals(GameOutcome.REPETITION_DRAW, history.automaticDraw(board));
+        history.reset("new start");
+        assertEquals(GameOutcome.ONGOING, history.claimWithMove("start", false));
     }
 
     @Test
@@ -72,8 +74,9 @@ class DrawHistoryTest {
     @CsvSource({
         "Ka1 kh8, INSUFFICIENT_MATERIAL", "Ka1 Nc3 kh8, INSUFFICIENT_MATERIAL",
         "Ka1 Bc3 kh8, INSUFFICIENT_MATERIAL", "Ka1 Bc3 kh8 bf6, INSUFFICIENT_MATERIAL",
+        "Ka1 Ba5 kh8 bh4, INSUFFICIENT_MATERIAL",
         "Ka1 Nc3 Nf6 kh8, ONGOING", "Ka1 Bc3 kh8 bf5, ONGOING", "Ka1 Nc3 kh8 nf6, ONGOING",
-        "Ka1 Ph2 kh8, ONGOING", "Ka1 kh8 ra8, ONGOING", "Ka1 Qd1 kh8, ONGOING"
+        "Ka1 Ph2 kh8, ONGOING", "Ka1 kh8 ra8, ONGOING", "Ka1 Qd1 kh8, ONGOING", "Ka1 Bc3 Nc4 kh8, ONGOING"
     })
     void checksInsufficientMaterial(String position, GameOutcome expected) {
         Board board = GameOutcomeBoards.position(position);

@@ -94,8 +94,9 @@ original unchanged. The caller supplies valid coordinates and a piece.
 | --- | --- | --- | --- | --- | --- |
 | B24 | `promotePawn` | Game supplies a validated pawn move and piece choice, with an empty or enemy-occupied destination | Source clears; destination contains the chosen piece of the pawn's color; the other 62 references are unchanged | Yes | `GamePromotionTest.promotesOnAdvanceOrCapture` |
 
-## Internal en passant transfer
+## Internal en passant and draw-claim previews
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
 | B25 | `captureEnPassant`, `afterEnPassant` | Game supplies a validated en passant move for either color | Mover transfers to the empty destination and the pawn on the source rank and destination file is removed. Preview leaves the live board unchanged | Yes | `GameEnPassantTest.capturesAfterDoubleAdvance`, `GameEnPassantTest.rejectsExposingOwnKing` |
+| B26 | `copy` | A board is copied for an intended draw claim with a legal knight move | The preview can move a piece while retaining the board rules. The live board stays unchanged if a claim ends the game | No | `GameDrawTest.claimWithMovePreservesTheFinalBoard`, `SuperKnightTest.kingSafetyUsesModeInPreview` |

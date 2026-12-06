@@ -59,7 +59,7 @@ class GameOutcomeIntegrationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"QUEEN, true, WHITE_WINS", "BISHOP, false, ONGOING"})
+    @CsvSource({"QUEEN, true, WHITE_WINS", "BISHOP, false, INSUFFICIENT_MATERIAL"})
     void promotionChoiceDeterminesOutcome(PieceType choice, boolean checked, GameOutcome expected) {
         Game game = new Game();
         Board board = game.getBoard();
@@ -75,6 +75,7 @@ class GameOutcomeIntegrationTest {
         assertEquals(expected, game.getOutcome());
         assertEquals(expected, game.evaluateOutcome());
         assertEquals(choice == PieceType.BISHOP, game.isLegalMove(board, Color.BLACK, 0, 7, 0, 6));
+        assertFalse(game.tryMove(0, 7, 0, 6));
     }
 
     @Test

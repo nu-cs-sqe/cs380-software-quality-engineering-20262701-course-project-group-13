@@ -60,4 +60,5 @@ As a chess player, I want to see the result when the game ends so I know who won
 
 - If the player to move is in check and has no legal moves, the game displays checkmate and identifies the other player as the winner.
 - If the player to move is out of check and has no legal moves, the game displays a draw by stalemate.
+- The game also displays a draw for the material, repetition, move-count, and agreement cases in the [game rules](game-rules.md). Claiming with an intended move evaluates the proposed position without applying the move.
 - Once the game ends, neither player can make another move on that board.

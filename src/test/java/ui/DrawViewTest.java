@@ -6,6 +6,7 @@ import application.SetupView;
 import domain.Board;
 import domain.Color;
 import domain.Piece;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -18,9 +19,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DrawViewTest {
+    @Test
+    void requiresStartedGameBeforeOfferingOrClaiming() {
+        SetupController controller = new SetupController((board, color, messages) -> assertNotNull(board));
+        assertThrows(IllegalStateException.class, controller::offerDraw);
+        assertThrows(IllegalStateException.class, controller::claimDraw);
+    }
+
     @ParameterizedTest
     @CsvSource({"en, Draw by agreement., White to move", "es, Tablas por acuerdo., Juegan las blancas"})
     void acceptsOrDeclinesAnOfferAndResets(String language, String result, String white) throws Exception {
@@ -32,11 +41,14 @@ class DrawViewTest {
             assertEquals(white, f.turnText());
 
             f.agree = true;
+            f.button("square.6.4").doClick(0);
+            assertTrue(f.button("square.6.4").isSelected());
             f.button("offerDrawButton").doClick(0);
             assertEquals(result, f.turnText());
             assertFalse(f.button("claimDrawButton").isEnabled());
             assertFalse(f.button("offerDrawButton").isEnabled());
             assertFalse(f.button("square.6.4").isEnabled());
+            assertFalse(f.button("square.6.4").isSelected());
             f.controller.offerDraw();
             assertEquals(2, f.offers);
 
@@ -83,8 +95,11 @@ class DrawViewTest {
             f.cycle();
             f.cycle();
 
+            f.button("square.6.4").doClick(0);
+            assertTrue(f.button("square.6.4").isSelected());
             f.button("claimDrawButton").doClick(0);
             assertEquals(result, f.turnText());
+            assertFalse(f.button("square.6.4").isSelected());
         });
     }
 
