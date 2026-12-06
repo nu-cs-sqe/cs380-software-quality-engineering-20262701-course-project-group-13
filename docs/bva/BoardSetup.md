@@ -86,4 +86,4 @@ original unchanged. The caller supplies valid coordinates and a piece.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| B23 | `afterMove` | Starting board with a piece at the target | Preview source clears, mover replaces target, other 62 references match, and original position is unchanged | No | `BoardTest.previewsCaptureWithoutChangingOriginal` |
+| B23 | `afterMove` | Starting board with a piece at the target | Preview source clears, mover replaces target, other 62 references match, and original position is unchanged | Yes | `BoardTest.previewsCaptureWithoutChangingOriginal` |

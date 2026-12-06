@@ -66,6 +66,10 @@ public class SetupController {
     private void presentGame() {
         view.showGame(game.getBoard(), game.getActiveColor(), messages);
         view.showSelection(selectedRow, selectedCol);
+        if (game.isInCheck()) {
+            String colorKey = "color." + game.getActiveColor().name().toLowerCase(Locale.ROOT);
+            view.showCheck(messages.text("turn.check", messages.text(colorKey)));
+        }
     }
 
     private void requireStartedGame() {

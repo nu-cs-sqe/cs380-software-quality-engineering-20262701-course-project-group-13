@@ -84,9 +84,9 @@ or by another piece removing or blocking the threat.
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| G24 | `isInCheck`, `tryMove` | Starting position; White knight then checks Black from c7; Black queen captures it | False at startup, true on Black's checked turn, then false on White's turn after the defense | No | `KingSafetyTest.reportsCheckAndAllowsDefense` |
-| G25 | `tryMove` | Black in check and tries to move an unrelated knight | False; same board, all 64 references, and active color | No | `KingSafetyTest.rejectsMoveThatLeavesKingInCheck` |
-| G26 | `tryMove` | Black bishop on e7 shields Black's king from the White queen on e2; bishop attempts e7-f6 | False; king remains shielded, with every square and the turn unchanged | No | `KingSafetyTest.rejectsMoveThatExposesOwnKing` |
-| G27 | `canSelectPiece`, `tryMove` | Both kings on starting squares, then Black can capture an undefended knight on e7 | Only the active king is selectable; the safe king capture transfers the piece and passes the turn | No | `KingSafetyTest.selectsKingsAndAllowsSafeKingCapture` |
-| G28 | `tryMove` | Black king attempts e8-e7 to capture a knight defended by a second White knight | False; the source and captured-piece candidate remain in place, and the turn stays Black | No | `KingSafetyTest.rejectsKingCaptureOntoAttackedSquare` |
-| G29 | `tryMove` | Fixture places the opposing king at the destination of a knight move | False; kings, board, and active color remain unchanged | No | `KingSafetyTest.rejectsCapturingOpposingKing` |
+| G24 | `isInCheck`, `tryMove` | Starting position; White knight then checks Black from c7; Black queen captures it | False at startup, true on Black's checked turn, then false on White's turn after the defense | Yes | `KingSafetyTest.reportsCheckAndAllowsDefense` |
+| G25 | `tryMove` | Black in check and tries to move an unrelated knight | False; same board, all 64 references, and active color | Yes | `KingSafetyTest.rejectsMoveThatLeavesKingInCheck` |
+| G26 | `tryMove` | Black bishop on e7 shields Black's king from the White queen on e2; bishop attempts e7-f6 | False; king remains shielded, with every square and the turn unchanged | Yes | `KingSafetyTest.rejectsMoveThatExposesOwnKing` |
+| G27 | `canSelectPiece`, `tryMove` | Both kings on starting squares, then Black can capture an undefended knight on e7 | Only the active king is selectable; the safe king capture transfers the piece and passes the turn | Yes | `KingSafetyTest.selectsKingsAndAllowsSafeKingCapture` |
+| G28 | `tryMove` | Black king attempts e8-e7 to capture a knight defended by a second White knight | False; the source and captured-piece candidate remain in place, and the turn stays Black | Yes | `KingSafetyTest.rejectsKingCaptureOntoAttackedSquare` |
+| G29 | `tryMove` | Fixture places the opposing king at the destination of a knight move | False; kings, board, and active color remain unchanged | Yes | `KingSafetyTest.rejectsCapturingOpposingKing` |

@@ -17,6 +17,7 @@ class BoardTest {
     void previewsCaptureWithoutChangingOriginal() {
         Board board = new Board();
         board.setupStartingPosition();
+        board.movePiece(1, 3, 6, 3);
         Piece knight = board.getPieceAt(7, 1);
         Piece pawn = board.getPieceAt(6, 3);
 
