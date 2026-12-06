@@ -3,6 +3,7 @@ package domain;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +62,23 @@ class GameOutcomeEvaluatorTest {
             return false;
         }));
         assertEquals(expectedCalls, calls);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void reportsOngoingWithAnAvailableMove(boolean checked) {
+        BoardStub board = new BoardStub();
+        board.place(0, 2, new Piece(PieceType.KING, Color.WHITE));
+        board.place(2, 0, new Piece(PieceType.KING, Color.BLACK));
+        if (checked) {
+            board.place(1, 1, new Piece(PieceType.QUEEN, Color.BLACK));
+        }
+        assertEquals(checked, new AttackDetector().isInCheck(board, Color.WHITE));
+
+        GameOutcome result = evaluator.evaluate(board, Color.WHITE,
+                (fromRow, fromCol, toRow, toCol) -> fromRow == 0 && fromCol == 2 && toRow == 0 && toCol == 3);
+
+        assertEquals(GameOutcome.ONGOING, result);
     }
 
     private void appendDestinations(List<List<Integer>> calls, int fromRow, int fromCol) {

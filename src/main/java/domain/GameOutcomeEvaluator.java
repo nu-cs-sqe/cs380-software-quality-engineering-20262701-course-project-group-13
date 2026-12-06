@@ -9,6 +9,10 @@ final class GameOutcomeEvaluator {
         boolean isLegal(int fromRow, int fromCol, int toRow, int toCol);
     }
 
+    GameOutcome evaluate(Board board, Color activeColor, MoveProbe probe) {
+        return GameOutcome.ONGOING;
+    }
+
     boolean hasLegalMove(Board board, Color color, MoveProbe probe) {
         for (int fromRow = 0; fromRow < BOARD_SIZE; fromRow++) {
             for (int fromCol = 0; fromCol < BOARD_SIZE; fromCol++) {
