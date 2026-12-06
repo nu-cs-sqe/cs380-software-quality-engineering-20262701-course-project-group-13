@@ -93,6 +93,9 @@ public class BoardView extends JPanel {
         turnLabel.setForeground(ERROR);
     }
 
+    public void showOutcome(String message) {
+    }
+
     public void showInvalidMove(String message) {
         status.setText(message);
         status.setForeground(ERROR);

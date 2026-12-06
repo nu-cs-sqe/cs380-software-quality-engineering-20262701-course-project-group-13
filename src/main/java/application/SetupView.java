@@ -16,6 +16,10 @@ public interface SetupView {
         // Optional for views that do not display a turn indicator.
     }
 
+    default void showOutcome(String message) {
+        // Optional for views that do not display game results.
+    }
+
     default void showInvalidMove(String message) {
         // Optional for non-interactive views.
     }
