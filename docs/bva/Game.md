@@ -120,3 +120,37 @@ or invalid choice leaves the position and active player unchanged.
 | G37 | `requiresPromotion`, `tryMove` | Ordinary pawn advance or knight move, including a knight landing on the last rank | No promotion prompt; an extraneous choice is refused; the knight can reach the last rank unchanged | Yes | `GamePromotionTest.rejectsChoicesForOrdinaryMoves`, `GamePromotionTest.movesNonPawnOntoLastRankWithoutChoice` |
 | G38 | `requiresPromotion`, `tryMove` | Last-rank attempt off the board, onto an occupied forward square, by the inactive side, or exposing the mover's king | No promotion prompt or legal move; all pieces and the active side are preserved | Yes | `GamePromotionTest.rejectsIllegalPromotionMoves`, `GamePromotionTest.rejectsPromotionThatExposesOwnKing` |
 | G39 | `isInCheck` | White promotes to a rook on a clear line to the Black king | Black becomes active and is in check from the new rook | Yes | `GamePromotionTest.promotedPieceCanGiveCheck` |
+
+## Castling
+
+`tryMove` accepts castling as a king move of two squares along its starting
+row, so no new method and no new prompt or text is needed. A castle moves the
+king to column 6 or 2 and the rook to the square the king crossed, column 5 or
+3, then switches the active color once. The same king and rook objects are
+moved and the Board instance is retained. `CastlingRights` is updated after
+every completed move, including castles, and `startNewGame` resets it.
+`requiresPromotion` is false for a castle and a promotion choice is refused.
+Castling follows the rules in `CastlingRules.md`. A refused castle leaves every
+square, the rights, and the active color unchanged.
+
+Real sequences use only moves allowed by the rules. Prepared positions are
+built with the package-private `Board.movePiece` before the first `tryMove`,
+so no right is revoked by the preparation.
+
+| ID | Method | State/input | Expected result | Implemented? | Test |
+| --- | --- | --- | --- | --- | --- |
+| G40 | `tryMove` | White kingside castle after 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 | True; king on g1, rook on f1, e1 and h1 empty, same piece objects; Black active; other squares unchanged | No | `GameCastlingTest.whiteCastlesKingside` |
+| G41 | `tryMove` | White queenside castle after 1. d4 d5 2. Nc3 Nc6 3. Bf4 Bf5 4. Qd2 Qd7 | True; king on c1, rook on d1, e1 and a1 empty; Black active | No | `GameCastlingTest.whiteCastlesQueenside` |
+| G42 | `tryMove` | Black kingside castle after 1. e4 e5 2. Nf3 Nf6 3. Bc4 Bc5 4. O-O | True; king on g8, rook on f8, e8 and h8 empty; White active | No | `GameCastlingTest.blackCastlesKingside` |
+| G43 | `tryMove` | Black queenside castle after 1. a3 d6 2. h3 Nc6 3. a4 Be6 4. h4 Qd7 5. b3 | True; king on c8, rook on d8, e8 and a8 empty; White active | No | `GameCastlingTest.blackCastlesQueenside` |
+| G44 | `tryMove` | White then Black castle kingside in the same game | Both true; each color's rights are independent | No | `GameCastlingTest.bothSidesCanCastleInOneGame` |
+| G45 | `tryMove` | Prepared position: White king in check from a rook on the e-file, otherwise ready to castle kingside | False; all 64 references, rights, and active color unchanged | No | `GameCastlingTest.refusesCastlingOutOfCheck` |
+| G46 | `tryMove` | Prepared positions: rook attacks f1 for kingside, rook attacks d1 for queenside | False for each; state unchanged | No | `GameCastlingTest.refusesCastlingThroughAttackedSquare` |
+| G47 | `tryMove` | Prepared positions: rook attacks g1 for kingside, rook attacks c1 for queenside | False for each; state unchanged | No | `GameCastlingTest.refusesCastlingOntoAttackedSquare` |
+| G48 | `tryMove` | Prepared position: rook attacks b1, king and rook ready to castle queenside | True. The b-file square may be attacked | No | `GameCastlingTest.allowsCastlingWhenOnlyBFileIsAttacked` |
+| G49 | `tryMove` | King leaves e1 and returns, then castles kingside: 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Ke2 Ke7 5. Ke1 Ke8 6. O-O | Step 6 is False; state unchanged | No | `GameCastlingTest.refusesCastlingAfterKingMoved` |
+| G50 | `tryMove` | Kingside rook leaves h1 and returns: 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Rg1 Nf6 5. Rh1 d6 6. O-O | Step 6 is False; state unchanged | No | `GameCastlingTest.refusesCastlingAfterKingsideRookMoved` |
+| G51 | `tryMove` | Queenside rook leaves a1 and returns: 1. d4 d5 2. Nc3 Nc6 3. Bf4 Bf5 4. Qd2 Qd7 5. a3 a6 6. Ra2 a5 7. Ra1 h6 8. O-O-O | Step 8 is False; state unchanged | No | `GameCastlingTest.refusesCastlingAfterQueensideRookMoved` |
+| G52 | `requiresPromotion`, `tryMove` | A legal castle, then the same castle with a promotion choice | No promotion prompt; the call with a choice is False and the position unchanged | No | `GameCastlingTest.castlingNeverNeedsPromotion` |
+| G53 | `startNewGame`, `tryMove` | Castle, reset, then repeat the G40 sequence | The castle succeeds again; rights were restored | No | `GameCastlingTest.newGameRestoresCastlingRights` |
+| G54 | `tryMove`, `isInCheck` | Prepared position: castling puts the rook on f1 with an open f-file to the Black king on f8 | True; Black is active and in check from the castled rook | No | `GameCastlingTest.castledRookCanGiveCheck` |
