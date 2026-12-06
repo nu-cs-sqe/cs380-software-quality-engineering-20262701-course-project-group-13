@@ -11,10 +11,59 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GameOutcomeEvaluatorTest {
+    private static final int BOARD_SIZE = 8;
+
     private final GameOutcomeEvaluator evaluator = new GameOutcomeEvaluator();
+
+    @Test
+    void startingPositionHasLegalMoves() {
+        Game game = new Game();
+        Board board = game.getBoard();
+        Piece[][] before = new Piece[BOARD_SIZE][BOARD_SIZE];
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                before[row][col] = board.getPieceAt(row, col);
+            }
+        }
+
+        AttackDetector attackDetector = new AttackDetector();
+        assertFalse(attackDetector.isInCheck(board, Color.WHITE));
+        assertTrue(playSafeOpeningMove(attackDetector, 7, 1, 5, 2));
+        assertTrue(playSafeOpeningMove(attackDetector, 7, 6, 5, 5));
+
+        List<List<Integer>> acceptedMoves = new ArrayList<>();
+        GameOutcome result = evaluator.evaluate(board, game.getActiveColor(), (fromRow, fromCol, toRow, toCol) -> {
+            if (!playSafeOpeningMove(attackDetector, fromRow, fromCol, toRow, toCol)) {
+                return false;
+            }
+            acceptedMoves.add(List.of(fromRow, fromCol, toRow, toCol));
+            return true;
+        });
+
+        assertEquals(GameOutcome.ONGOING, result);
+        assertEquals(1, acceptedMoves.size());
+        assertEquals(Color.WHITE, game.getActiveColor());
+        assertSame(board, game.getBoard());
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                assertSame(before[row][col], board.getPieceAt(row, col), "Changed square (" + row + ", " + col + ")");
+            }
+        }
+    }
+
+    private boolean playSafeOpeningMove(AttackDetector attackDetector, int fromRow, int fromCol,
+                                        int toRow, int toCol) {
+        Game trial = new Game();
+        if (!trial.tryMove(fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+        assertFalse(attackDetector.isInCheck(trial.getBoard(), Color.WHITE));
+        return true;
+    }
 
     @Test
     void stopsAfterFirstLegalMove() {

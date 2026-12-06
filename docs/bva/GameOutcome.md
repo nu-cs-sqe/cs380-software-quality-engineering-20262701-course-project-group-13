@@ -77,7 +77,7 @@ them. `No` means pending implementation and verification.
 
 | ID | Position | Queried color | Partition or boundary | Expected result | Planned automated test | Implemented? |
 | --- | --- | --- | --- | --- | --- | --- |
-| GE01 | Standard starting board | White | No check, multiple legal moves | `ONGOING`, no check | `GameOutcomeEvaluatorTest.startingPositionHasLegalMoves` | No |
+| GE01 | Standard starting board | White | No check, multiple legal moves | `ONGOING`, no check | `GameOutcomeEvaluatorTest.startingPositionHasLegalMoves` | Yes |
 | GE02 | `ka6 qb7 Kc8` | White | In check, exactly one king escape | Only c8–d8 is legal. `ONGOING`, in check. | `GameOutcomeEvaluatorTest.findsOnlySafeKingMove` | No |
 | GE03 | `Kc6 Qb7 ka8` | Black | Corner checkmate by a sliding piece | No legal move. `WHITE_WINS`. | `GameOutcomeEvaluatorTest.detectsCheckmateForEitherColor` | No |
 | GE04 | `Ka1 qb2 kc3` | White | Corner checkmate by a defended queen | No legal move. `BLACK_WINS`. | `GameOutcomeEvaluatorTest.detectsCheckmateForEitherColor` | No |
@@ -154,9 +154,13 @@ order, and early exit. The evaluator's decision table is tested by
 `GameOutcomeEvaluatorTest.reportsOngoingWithAnAvailableMove` and
 `GameOutcomeEvaluatorTest.distinguishesTerminalOutcomesWhenNoMoveIsAvailable`.
 Those tests use the real attack detector with a controlled candidate probe.
-The probe supplies the availability decision, so GE01–GE23 still need the
-shared legality check before their full position expectations can be marked
-verified.
+GE01 uses the untouched standard board and runs each probe candidate through
+`Game.tryMove()` on a fresh real game. Two independently chosen knight
+moves witness availability, and the attack detector confirms White's
+king is safe before evaluation and after accepted trial moves. The
+evaluated game retains its board, all square references, and White to move.
+This positive availability check is specific to the opening fixture.
+GE02–GE23 still need the shared legality check for their full expectations.
 
 PR #24 has since merged on GitHub main at `b9f2324`. This feature branch
 still starts from `f6dde20`, and the merged safety check remains inline in
