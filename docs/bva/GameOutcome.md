@@ -121,9 +121,9 @@ For GE27, the chosen piece determines the check and availability result.
 
 | ID | Position and state | Queried color | Partition or boundary | Expected result | Planned automated test | Implemented? |
 | --- | --- | --- | --- | --- | --- | --- |
-| GE24 | `Kc4 Pe5 kc6 pd5 qb2 rb3`, Black just played d7–d5 | White | En passant is the only legal defense | e5×d6 en passant removes d5 and resolves check. Before play, `ONGOING` with check. Depends on en passant. | `GameOutcomeIntegrationTest.enPassantOnlyDefensePreventsMate` | No |
+| GE24 | `Kc4 Pe5 kc6 pd5 qb2 rb3`, Black just played d7–d5 | White | En passant is the only legal defense | e5×d6 en passant removes d5 and resolves check. Before play, `ONGOING` with check. Depends on en passant. | `GameOutcomeIntegrationTest.enPassantOnlyDefensePreventsMate` | Yes |
 | GE25 | `Ka1 Ph7 kc2 qb3` | White | Promotion on h8 is the only legal move destination | Promotion is available, so `ONGOING`. Depends on promotion. | `GameOutcomeIntegrationTest.promotionOnlyMovePreventsStalemate` | Yes |
-| GE26 | `Ke1 Rh1 ke8`, White kingside castling rights and clear transit | White, then Black after castling | Castling candidate through shared legality; complete two-piece result | e1–g1 is legal. After king g1 and rook f1 are committed, Black is `ONGOING` and out of check. Depends on castling. | `GameOutcomeIntegrationTest.evaluatesCompletedCastle` | No |
+| GE26 | `Ke1 Rh1 ke8`, White kingside castling rights and clear transit | White, then Black after castling | Castling candidate through shared legality; complete two-piece result | e1–g1 is legal. After king g1 and rook f1 are committed, Black is `ONGOING` and out of check. Depends on castling. | `GameOutcomeIntegrationTest.evaluatesCompletedCastle` | Yes |
 | GE27 | `Kg6 Pf7 kh8`, play f7–f8 and choose a queen or bishop | Black after promotion | Evaluate final position after promotion; choice changes outcome | Queen on f8 yields `WHITE_WINS`. Bishop on f8 leaves g8 available, so `ONGOING`. Depends on promotion. | `GameOutcomeIntegrationTest.promotionChoiceDeterminesOutcome` | Yes |
 
 ## Game lifecycle and scan mechanics
