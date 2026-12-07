@@ -117,3 +117,10 @@ rejected move. No new English or Spanish text is added.
 | --- | --- | --- | --- | --- | --- |
 | C30 | `claimDraw`, `handleSquareClick` | Claim an eligible current position or select a piece and declare a destination. Try a nonqualifying destination first | Successful claim shows the localized result and locks the board. Rejection keeps the selected piece and turn | Yes | `DrawViewTest.claimsOnCurrentPosition`, `DrawViewTest.claimsWithAnIntendedMove` |
 | C31 | `offerDraw`, `newGame` | Decline or accept a draw offer, try another offer after acceptance, then start a new game | Declining preserves play. Acceptance displays the localized result and disables the board. New Game restores the controls | Yes | `DrawViewTest.acceptsOrDeclinesAnOfferAndResets` |
+
+## Additional public entry points
+
+| ID | Method | State/input | Expected result | Implemented? | Automated test |
+| --- | --- | --- | --- | --- | --- |
+| C32 | `startGame(Locale, boolean)` | Start in English or Spanish with Super Knights enabled, then restart. Start through the default overload to return to standard rules. | Both players can make long jumps in variant mode, including after New Game. Standard mode rejects the long jump. | Yes | [SuperKnightViewTest.playsSuperKnightTurnsAndResets](../../src/test/java/ui/SuperKnightViewTest.java) |
+| C33 | `offerDraw()`, `claimDraw()` | Controller constructed with a recording view, before language selection or game start | Both calls throw `IllegalStateException` | Yes | [DrawViewTest.requiresStartedGameBeforeOfferingOrClaiming](../../src/test/java/ui/DrawViewTest.java) |

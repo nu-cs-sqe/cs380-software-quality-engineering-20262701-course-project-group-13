@@ -182,3 +182,9 @@ captured pawn before checking whether the mover's king is safe.
 in an active game and return true only when the draw takes effect. See
 [draw boundary cases DR01–DR08](DrawRules.md) for thresholds, position
 identity, material cases, invalid declarations, and restart.
+
+## Variant and stored outcomes
+
+[SK06](SuperKnights.md) covers `Game(boolean)` through controller startup and
+checks variant preservation on New Game. [GE39–GE41](GameOutcome.md#stored-outcome-query)
+map `getOutcome()` for initial, terminal, and restarted games.

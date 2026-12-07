@@ -101,7 +101,7 @@ minus source.
 | MV33 | `(3, 3) → (5, 4)` | White knight and white pawn | `false` | Yes | `rejectsFriendlyDestination` |
 | MV34 | `(3, 3) → (5, 4)` | White knight and black pawn | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV35 | `(0, 1) → (2, 2)` | Real starting board with a black knight at the source, black pawns at `(1, 1)` and `(1, 2)`, and an empty destination | `true`, all 64 squares retain their original piece references | Yes | `acceptsJumpWithoutChangingBoard` |
-| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164. Queen rejection is covered by MV219. King rejection is covered by MV261 | `false` for each type | Superseded | `rejectsUnsupportedPieceTypes` |
+| MV36 | `(3, 3) → (5, 4)` | Source is a white pawn. Rook support is covered by MV42–MV140. Bishop rejection on the same displacement is covered by MV164. Queen rejection is covered by MV219. King rejection is covered by MV261 | `false` for each type | Superseded | Historical case. Related active coverage: MV294–MV297, MV354–MV357, and MV261 |
 | MV37 | `(0, 1) → (1, 3)` | Real starting board with a black knight at the source and a black pawn at the destination | `false`, all 64 squares retain their original piece references | Yes | `rejectsFriendlyMoveWithoutChangingBoard` |
 | MV40 | `(3, 3) → (5, 4)` | Black knight and white pawn on an isolated Board stub | `true`, both pieces remain in place | Yes | `acceptsOpposingDestination` |
 | MV41 | `(3, 3) → (5, 4)` | Black knight and empty destination on an isolated Board stub | `true` | Yes | `acceptsBlackKnightOnEmptyDestination` |
@@ -283,8 +283,8 @@ MV01–MV41 and their tests stay unchanged. The knight cases above them keep run
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV141 | (3, 3) → (5, 4) | Pawn at the source | Revised MV36 for rook support and narrowed for bishop and queen support. MV164 covers bishop rejection on this displacement and MV219 covers queen rejection. King rejection on this displacement is covered by MV261 | `false` for each type | Superseded | `rejectsUnsupportedPieceTypes` |
-| MV142 | (3, 3) → (3, 6) | Pawn at the source, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement and MV203–MV208 cover queen straight and diagonal geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Superseded | `rejectsUnsupportedPiecesOnRookGeometry` |
+| MV141 | (3, 3) → (5, 4) | Pawn at the source | Revised MV36 for rook support and narrowed for bishop and queen support. MV164 covers bishop rejection on this displacement and MV219 covers queen rejection. King rejection on this displacement is covered by MV261 | `false` for each type | Superseded | Historical case. Related active coverage: MV294–MV297, MV354–MV357, and MV261 |
+| MV142 | (3, 3) → (3, 6) | Pawn at the source, clear path and empty destination | Unsupported pieces must not inherit rook geometry. MV161 covers bishop rejection on this displacement and MV203–MV208 cover queen straight and diagonal geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Superseded | Historical case. Related active coverage: MV290–MV293, MV358–MV361, and MV262 |
 | MV143 | (3, 3) → (5, 4) | White knight with all eight neighbouring squares occupied | Knight still jumps over occupied squares | `true` | Yes | `acceptsKnightSurroundedByPieces` |
 | MV144 | `(3, 3) → (3, 6)` and `(3, 3) → (6, 3)` | White knight, clear paths, destinations empty | Knight must not use rook geometry | `false` for both | Yes | `rejectsKnightStraightLineMoves` |
 
@@ -424,7 +424,7 @@ tests (MV33–MV34, MV40–MV41, MV120–MV135).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV194 | (3, 3) → (5, 5) | White PAWN at source, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry. Queen diagonal support is covered by MV199–MV202 and MV204. King rejection on this displacement is covered by MV259 | `false` for each type | Superseded | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV194 | (3, 3) → (5, 5) | White PAWN at source, clear diagonal and empty destination | Unsupported pieces cannot inherit bishop geometry. Queen diagonal support is covered by MV199–MV202 and MV204. King rejection on this displacement is covered by MV259 | `false` for each type | Superseded | Historical case. Related active coverage: MV354–MV361 and MV259 |
 
 ### Proposed TDD increments
 
@@ -576,8 +576,8 @@ MV173–MV189).
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV246 | (3, 3) → (3, 6) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen straight geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Superseded | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
-| MV247 | (3, 3) → (5, 5) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry. King rejection on this displacement is covered by MV259 | `false` for each type | Superseded | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV246 | (3, 3) → (3, 6) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen straight geometry. King rejection on this displacement is covered by MV262 | `false` for each type | Superseded | Historical case. Related active coverage: MV290–MV293, MV358–MV361, and MV262 |
+| MV247 | (3, 3) → (5, 5) | White pawn at source, clear path and empty destination | Unsupported pieces on clear queen diagonal geometry. King rejection on this displacement is covered by MV259 | `false` for each type | Superseded | Historical case. Related active coverage: MV354–MV361 and MV259 |
 
 ### Proposed queen TDD increments
 
@@ -700,9 +700,9 @@ increment.
 
 | ID | Source → destination | Board state | Partition or boundary | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- |
-| MV287 | (3, 3) → (4, 3) | White pawn at source, empty destination | Unsupported piece with adjacent straight king geometry | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
-| MV288 | (3, 3) → (4, 4) | White pawn at source, empty destination | Unsupported piece with adjacent diagonal king geometry | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPieceOnKingGeometry` |
-| MV289 | (3, 3) → (5, 4) | White pawn at source, empty destination | Unsupported piece with knight geometry | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
+| MV287 | (3, 3) → (4, 3) | White pawn at source, empty destination | Unsupported piece with adjacent straight king geometry | `false` | Superseded | Historical case. Related active coverage: MV248–MV255 and MV290–MV295 |
+| MV288 | (3, 3) → (4, 4) | White pawn at source, empty destination | Unsupported piece with adjacent diagonal king geometry | `false` | Superseded | Historical case. Related active coverage: MV248–MV255 and MV346–MV349 |
+| MV289 | (3, 3) → (5, 4) | White pawn at source, empty destination | Unsupported piece with knight geometry | `false` | Superseded | Historical case. Related active coverage: MV294–MV297, MV354–MV357, and MV261 |
 
 ### Proposed king TDD increments
 
@@ -944,9 +944,9 @@ MV124–MV135, MV181–MV187, and MV235–MV245 must keep passing unchanged, as 
 
 | ID | Color | Source → destination | Board state | Partition or boundary | Kind | Expected output | Implemented? | Planned automated test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MV415 | White | (3, 3) → (5, 4) | White king at the source | Revised MV36: PAWN is now supported, so the unsupported partition keeps only KING | Partition | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPieceTypes` |
-| MV416 | White | (3, 3) → (3, 6) | White king at the source, clear path and empty destination | Revised MV246: unsupported king on rook geometry | Partition | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPiecesOnRookGeometry` |
-| MV417 | White | (3, 3) → (5, 5) | White king at the source, clear path and empty destination | Revised MV247: unsupported king on bishop geometry | Partition | `false` | Superseded | `MovementValidatorTest.rejectsUnsupportedPiecesOnBishopGeometry` |
+| MV415 | White | (3, 3) → (5, 4) | White king at the source | Revised MV36: PAWN is now supported, so the unsupported partition keeps only KING | Partition | `false` | Superseded | Historical case. Related active coverage: MV261 |
+| MV416 | White | (3, 3) → (3, 6) | White king at the source, clear path and empty destination | Revised MV246: unsupported king on rook geometry | Partition | `false` | Superseded | Historical case. Related active coverage: MV262 |
+| MV417 | White | (3, 3) → (5, 5) | White king at the source, clear path and empty destination | Revised MV247: unsupported king on bishop geometry | Partition | `false` | Superseded | Historical case. Related active coverage: MV259 |
 
 ### Notes for king safety, promotion, and en passant
 

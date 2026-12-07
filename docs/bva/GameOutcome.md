@@ -141,6 +141,18 @@ Black able to defend by playing d8×c7.
 | GE37 | Play Fool's Mate, White's mate, or the stalemate sequence from the starting board in each language | Side to move after the last move | Win for either color or draw | Localized terminal result takes precedence over check and all square buttons are disabled | `SetupControllerOutcomeTest.presentsTerminalResultInsteadOfCheck`, `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
 | GE38 | Click New Game after a terminal result | White | Restart with English or Spanish still selected | New Game is enabled. Restart restores all square buttons, the board, and localized White turn feedback | `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
 
+## Stored outcome query
+
+| ID | Method | State/input | Expected result | Implemented? | Automated test |
+| --- | --- | --- | --- | --- | --- |
+| GE39 | `Game.getOutcome()` | Standard game just created, before any move | `ONGOING` | No | No direct assertion before the first move. GE33 verifies `ONGOING` during play. |
+| GE40 | `Game.getOutcome()` | Fool's Mate, White's mating sequence, or the documented stalemate sequence has just finished | `BLACK_WINS`, `WHITE_WINS`, or `STALEMATE`, respectively | Yes | [GameOutcomeIntegrationTest.evaluatesCompletedMoveSequences](../../src/test/java/domain/GameOutcomeIntegrationTest.java) |
+| GE41 | `Game.getOutcome()` | New Game just started after a win for either color or stalemate | `ONGOING` | Yes | [GameOutcomeIntegrationTest.terminalGameRejectsSelectionAndMovesUntilRestart](../../src/test/java/domain/GameOutcomeIntegrationTest.java) |
+
+GE32 also relies on [GameCastlingTest.newGameRestoresCastlingRights](../../src/test/java/domain/GameCastlingTest.java)
+and [GameEnPassantTest.resetClearsOpportunity](../../src/test/java/domain/GameEnPassantTest.java)
+for the special-move reset assertions.
+
 ## Component verification
 
 GE35 and GE36 use a recording probe to verify source filtering, destination
