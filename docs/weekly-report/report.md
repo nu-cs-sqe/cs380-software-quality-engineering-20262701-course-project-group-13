@@ -19,8 +19,8 @@ meeting activity should be recorded from meeting notes or the project board.
 
 | Task | Evidence or completion check |
 | --- | --- |
-| Demonstrate New Game and Play a Turn | Both have real view/controller/model tests. See the [integration plan](../plans/integration-testing.md). |
-| Demonstrate language choice and extensibility | English and Spanish are selectable. A test-only French bundle demonstrates resource-based extension. See the [i18n plan](../plans/i18n.md). |
+| Demonstrate New Game and Play a Turn | [BoardViewTest](../../src/test/java/ui/BoardViewTest.java) and [KnightTurnViewTest](../../src/test/java/ui/KnightTurnViewTest.java) exercise the real view, controller, and model. |
+| Demonstrate language choice and extensibility | English and Spanish are selectable. [MessagesTest](../../src/test/java/application/MessagesTest.java) verifies resource-based extension with a French test bundle. |
 | Document features and draw cases | See the [game rules](../requirements/game-rules.md), [BVA](../bva/README.md), and [draw BVA](../bva/DrawRules.md). |
 | Record the final build | The consolidated test run passed 997 tests with zero missed cyclomatic complexity. The [delivery CI runs](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-13/actions/workflows/main.yml?query=branch%3Afeature%2Ffinal-chess-delivery) publish the test, coverage, lint, and mutation reports for the reviewed commit. |
 | Smoke-test the desktop app | Tested setup, moves, a repetition claim, and restart in standard and Super Knights modes, in both English and Spanish. |

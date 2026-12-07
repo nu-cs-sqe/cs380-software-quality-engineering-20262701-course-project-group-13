@@ -28,8 +28,6 @@ moves, and draw controls.
 ## Project evidence
 
 - [Weekly planning and progress](docs/weekly-report/report.md)
-- [Integration test plan and evidence](docs/plans/integration-testing.md)
-- [Internationalization plan and evidence](docs/plans/i18n.md)
 - [Boundary value analysis](docs/bva/README.md)
 
 ## Testing
