@@ -53,7 +53,7 @@ public final class AttackDetector {
                 int forwardRow = attackingColor == Color.WHITE ? -1 : 1;
                 return rowDelta == forwardRow && colDistance == 1;
             case KNIGHT:
-                return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
+                return board.knightMovement().allowsJump(rowDistance, colDistance);
             case KING:
                 return Math.max(rowDistance, colDistance) == 1;
             default:

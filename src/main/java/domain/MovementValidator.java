@@ -21,7 +21,7 @@ public class MovementValidator {
         }
         int rowDistance = Math.abs(toRow - fromRow);
         int colDistance = Math.abs(toCol - fromCol);
-        if (!hasValidDisplacement(type, rowDistance, colDistance)) {
+        if (!hasValidDisplacement(board, type, rowDistance, colDistance)) {
             return false;
         }
 
@@ -63,10 +63,10 @@ public class MovementValidator {
         return color == Color.WHITE ? WHITE_PAWN_START_ROW : BLACK_PAWN_START_ROW;
     }
 
-    private boolean hasValidDisplacement(PieceType type, int rowDistance, int colDistance) {
+    private boolean hasValidDisplacement(Board board, PieceType type, int rowDistance, int colDistance) {
         switch (type) {
             case KNIGHT:
-                return isKnightDisplacement(rowDistance, colDistance);
+                return board.knightMovement().allowsJump(rowDistance, colDistance);
             case ROOK:
                 return isRookDisplacement(rowDistance, colDistance);
             case BISHOP:
@@ -80,10 +80,6 @@ public class MovementValidator {
 
     private boolean isKingDisplacement(int rowDistance, int colDistance) {
         return Math.max(rowDistance, colDistance) == 1;
-    }
-
-    private boolean isKnightDisplacement(int rowDistance, int colDistance) {
-        return (rowDistance == 2 && colDistance == 1) || (rowDistance == 1 && colDistance == 2);
     }
 
     private boolean isRookDisplacement(int rowDistance, int colDistance) {

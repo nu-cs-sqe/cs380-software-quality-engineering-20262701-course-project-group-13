@@ -12,6 +12,7 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -36,6 +37,7 @@ public class SetupWindow extends JFrame implements SetupView {
     private static final java.awt.Color INK = new java.awt.Color(30, 45, 41);
     private final transient SetupController controller;
     private final JComboBox<Locale> languages;
+    private final JCheckBox superKnights = new JCheckBox();
     private final JLabel eyebrow = new JLabel();
     private final JLabel title = new JLabel();
     private final JLabel description = new JLabel();
@@ -48,12 +50,14 @@ public class SetupWindow extends JFrame implements SetupView {
         languages = new JComboBox<>(Messages.supportedLocales().toArray(new Locale[0]));
         languages.setName("languageSelector");
         languages.setRenderer(new LanguageRenderer());
+        superKnights.setName("superKnightsCheckbox");
         start.setName("startButton");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
         setContentPane(createWelcome());
         languages.addActionListener(event -> updateWelcomeText());
-        start.addActionListener(event -> controller.startGame((Locale) languages.getSelectedItem()));
+        start.addActionListener(event -> controller.startGame((Locale) languages.getSelectedItem(),
+                superKnights.isSelected()));
         updateWelcomeText();
         pack();
         setLocationRelativeTo(null);
@@ -113,6 +117,14 @@ public class SetupWindow extends JFrame implements SetupView {
         return choice >= 0 && choice < choices.length ? choices[choice] : null;
     }
 
+    @Override
+    public boolean confirmDraw(Messages messages) {
+        String[] choices = {messages.text("draw.accept"), messages.text("action.cancel")};
+        return JOptionPane.showOptionDialog(this, messages.text("draw.agreementPrompt"),
+                messages.text("draw.offer"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, choices, choices[1]) == 0;
+    }
+
     private JPanel createWelcome() {
         JPanel content = new JPanel(new BorderLayout(GAP, GAP));
         content.setPreferredSize(new Dimension(WELCOME_WIDTH, WELCOME_HEIGHT));
@@ -135,8 +147,15 @@ public class SetupWindow extends JFrame implements SetupView {
         style(languageLabel, TEXT_SIZE, Font.BOLD);
         languageLabel.setLabelFor(languages);
         languages.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, TEXT_SIZE));
+        superKnights.setFont(languages.getFont());
+        superKnights.setForeground(INK);
+        superKnights.setOpaque(false);
+        JPanel options = new JPanel(new BorderLayout(GAP, GAP));
+        options.setOpaque(false);
+        options.add(languages, BorderLayout.NORTH);
+        options.add(superKnights, BorderLayout.SOUTH);
         controls.add(languageLabel, BorderLayout.NORTH);
-        controls.add(languages, BorderLayout.CENTER);
+        controls.add(options, BorderLayout.CENTER);
         controls.add(start, BorderLayout.SOUTH);
         content.add(controls, BorderLayout.SOUTH);
         return content;
@@ -149,6 +168,7 @@ public class SetupWindow extends JFrame implements SetupView {
         title.setText(messages.text("welcome.title"));
         description.setText(messages.text("welcome.description"));
         languageLabel.setText(messages.text("welcome.language"));
+        superKnights.setText(messages.text("welcome.superKnights"));
         start.setText(messages.text("action.start"));
         languages.getAccessibleContext().setAccessibleName(messages.text("welcome.language"));
     }
