@@ -15,6 +15,21 @@
 - Checkstyle 10.17.0
 - SpotBugs 4.8.6 (Gradle plugin 6.0.26)
 
+## Play
+
+```bash
+bash gradlew run
+```
+
+Choose English or Spanish, optionally enable Super Knights, and start a game.
+See the [game rules](docs/requirements/game-rules.md) for the variant, special
+moves, and draw controls.
+
+## Project evidence
+
+- [Weekly planning and progress](docs/weekly-report/report.md)
+- [Boundary value analysis](docs/bva/README.md)
+
 ## Testing
 
 ### Automated Tests
@@ -99,14 +114,13 @@ Recorded December 5, 2026:
 
 ### Code Coverage
 
-The course rubric permits coverage exemptions for View,
-Main, and Enum classes. No explicit coverage exclusions
-are currently configured.
+The coverage gate excludes the `BoardView`, `SetupWindow`, and `Main`
+classes and their nested classes. Domain and application code remains in scope.
 
 ### Mutation Testing
 
-No equivalent mutants identified at the initial baseline.
-PIT currently targets the domain package.
+PIT targets the domain and application packages. The initial baseline found
+no equivalent mutants.
 
 ### Checkstyle
 

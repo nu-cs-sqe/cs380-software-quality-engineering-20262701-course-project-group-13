@@ -175,3 +175,10 @@ captured pawn before checking whether the mover's king is safe.
 | G61 | `tryMove`, `isInCheck` | Removing both pawns would expose a rook attack, or the double-advance pawn itself checks the king | Reject the exposed king move; allow the capture that removes the check | Yes | `GameEnPassantTest.rejectsExposingOwnKing`, `GameEnPassantTest.removesPawnThatGivesCheck` |
 | G62 | `startNewGame`, `tryMove` | Reset with a capture available, then set up neighboring pawns without a previous double advance | No capture is available in the new game | Yes | `GameEnPassantTest.resetClearsOpportunity` |
 | G63 | `tryMove` | White castles immediately after Black’s double advance while Black has a pawn on c4 | Castling passes the turn and clears the opportunity. Black cannot play c4-d3 en passant | Yes | `GameEnPassantTest.castlingClearsOpportunity` |
+
+## Draws
+
+`claimDraw()`, `claimDraw` with a move, and `agreeDraw()` take effect only
+in an active game and return true only when the draw takes effect. See
+[draw boundary cases DR01–DR08](DrawRules.md) for thresholds, position
+identity, material cases, invalid declarations, and restart.

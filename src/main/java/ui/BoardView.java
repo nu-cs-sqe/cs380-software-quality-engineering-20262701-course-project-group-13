@@ -54,12 +54,20 @@ public class BoardView extends JPanel {
     private final transient BiConsumer<Integer, Integer> squareAction;
     private final JLabel status;
     private final JLabel turnLabel;
+    private final JButton claimDrawButton;
+    private final JButton offerDrawButton;
 
     public BoardView(Board board, Color activeColor, Messages messages, SetupController controller) {
         super(new BorderLayout(GAP, GAP));
         this.messages = messages;
         newGameAction = controller::newGame;
         squareAction = controller::handleSquareClick;
+        claimDrawButton = actionButton(messages.text("draw.claim"));
+        claimDrawButton.setName("claimDrawButton");
+        claimDrawButton.addActionListener(event -> controller.claimDraw());
+        offerDrawButton = actionButton(messages.text("draw.offer"));
+        offerDrawButton.setName("offerDrawButton");
+        offerDrawButton.addActionListener(event -> controller.offerDraw());
         setBackground(BACKGROUND);
         setBorder(BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING));
         String color = messages.text("color." + activeColor.name().toLowerCase(Locale.ROOT));
@@ -96,6 +104,8 @@ public class BoardView extends JPanel {
     public void showOutcome(String message) {
         turnLabel.setText(message);
         status.setText("");
+        claimDrawButton.setEnabled(false);
+        offerDrawButton.setEnabled(false);
         for (JButton[] rank : squares) {
             for (JButton square : rank) {
                 square.setEnabled(false);
@@ -117,8 +127,10 @@ public class BoardView extends JPanel {
         JButton newGame = actionButton(messages.text("action.newGame"));
         newGame.setName("newGameButton");
         newGame.addActionListener(event -> newGameAction.run());
-        JPanel actions = transparentPanel(new BorderLayout());
-        actions.add(newGame, BorderLayout.NORTH);
+        JPanel actions = transparentPanel(new GridLayout(1, 0, GAP, 0));
+        actions.add(claimDrawButton);
+        actions.add(offerDrawButton);
+        actions.add(newGame);
         header.add(actions, BorderLayout.EAST);
         return header;
     }
