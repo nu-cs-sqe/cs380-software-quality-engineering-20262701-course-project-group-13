@@ -29,6 +29,19 @@ class SetupControllerOutcomeTest {
     }
 
     @Test
+    void ignoresDrawClaimAfterCheckmate() {
+        RecordingView view = new RecordingView();
+        SetupController controller = new SetupController(view);
+        controller.startGame(Locale.ENGLISH);
+        playFoolsMate(controller);
+        assertEquals(List.of("board", "Black wins by checkmate."), view.feedback);
+
+        controller.claimDraw();
+
+        assertEquals(List.of("board", "Black wins by checkmate."), view.feedback);
+    }
+
+    @Test
     void simpleViewCanStillPlayThroughMate() {
         SetupController controller = new SetupController((board, color, messages) -> { });
         controller.startGame(Locale.ENGLISH);
@@ -54,6 +67,11 @@ class SetupControllerOutcomeTest {
 
         @Override
         public void showCheck(String message) {
+            feedback.add(message);
+        }
+
+        @Override
+        public void showInvalidMove(String message) {
             feedback.add(message);
         }
 

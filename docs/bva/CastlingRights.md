@@ -2,7 +2,7 @@
 
 `CastlingRights` records which of the four castling options are still
 available: each color can castle kingside and queenside. All four start
-available. `canCastleKingside(color)` and `canCastleQueenside(color)` report
+available. `hasKingsideRight(color)` and `hasQueensideRight(color)` report
 one option. `recordMove(fromRow, fromCol, toRow, toCol)` is called once for
 every completed move. `reset()` makes all four options available again.
 
@@ -20,7 +20,7 @@ Coordinates passed to `recordMove` are in bounds. A null color throws
 
 | ID | Method | State/input | Expected result | Implemented? | Test |
 | --- | --- | --- | --- | --- | --- |
-| CR01 | `canCastleKingside`, `canCastleQueenside` | Null color | NullPointerException | Yes | `CastlingRightsTest.rejectsNullColor` |
+| CR01 | `hasKingsideRight`, `hasQueensideRight` | Null color | NullPointerException | Yes | `CastlingRightsTest.rejectsNullColor` |
 | CR02 | Both queries | New object, both colors, both sides | All four true | Yes | `CastlingRightsTest.startsWithAllRights` |
 | CR03 | `recordMove` | Source (7, 4), White king start | White kingside and queenside false; Black unchanged | Yes | `CastlingRightsTest.kingMoveRevokesBothRights` |
 | CR04 | `recordMove` | Source (0, 4), Black king start | Black both false; White unchanged | Yes | `CastlingRightsTest.kingMoveRevokesBothRights` |

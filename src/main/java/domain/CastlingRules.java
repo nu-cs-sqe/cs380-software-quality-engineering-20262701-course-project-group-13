@@ -3,12 +3,12 @@ package domain;
 import java.util.Objects;
 
 final class CastlingRules {
-    private static final int WHITE_HOME_ROW = 7;
-    private static final int BLACK_HOME_ROW = 0;
-    private static final int KING_COLUMN = 4;
-    private static final int QUEENSIDE_ROOK_COLUMN = 0;
-    private static final int KINGSIDE_ROOK_COLUMN = 7;
-    private static final int KINGSIDE_LANDING_COLUMN = 6;
+    static final int WHITE_HOME_ROW = 7;
+    static final int BLACK_HOME_ROW = 0;
+    static final int KING_COLUMN = 4;
+    static final int QUEENSIDE_ROOK_COLUMN = 0;
+    static final int KINGSIDE_ROOK_COLUMN = 7;
+    static final int KINGSIDE_LANDING_COLUMN = 6;
     private static final int QUEENSIDE_LANDING_COLUMN = 2;
 
     private final AttackDetector attackDetector = new AttackDetector();
@@ -28,7 +28,7 @@ final class CastlingRules {
             return false;
         }
         boolean kingside = toCol == KINGSIDE_LANDING_COLUMN;
-        boolean hasRight = kingside ? rights.canCastleKingside(color) : rights.canCastleQueenside(color);
+        boolean hasRight = kingside ? rights.hasKingsideRight(color) : rights.hasQueensideRight(color);
         return hasRight && hasRook(board, color, kingside) && isPathEmpty(board, color, kingside)
             && isKingRouteSafe(board, color, toCol);
     }

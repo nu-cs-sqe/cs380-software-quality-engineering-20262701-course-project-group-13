@@ -29,6 +29,9 @@ row or column throws `IndexOutOfBoundsException`.
 
 ## `setupStartingPosition()`
 
+This operation is package-private and expects a fresh board. G64 checks
+that application callers cannot use it to alter an active game.
+
 | ID | State before call | Expected state after call | Implemented? |
 | --- | --- | --- | --- |
 | B15 | Fresh, empty `Board` | All 64 squares match the layout below | Yes |

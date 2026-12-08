@@ -34,28 +34,28 @@ class DrawViewTest {
     @CsvSource({"en, Draw by agreement., White to move", "es, Tablas por acuerdo., Juegan las blancas"})
     void acceptsOrDeclinesAnOfferAndResets(String language, String result, String white) throws Exception {
         SwingUtilities.invokeAndWait(() -> {
-            Fixture f = new Fixture(language);
-            Board starting = f.board;
-            f.button("offerDrawButton").doClick(0);
-            assertSame(starting, f.board);
-            assertEquals(white, f.turnText());
+            Fixture fixture = new Fixture(language);
+            Board starting = fixture.board;
+            fixture.button("offerDrawButton").doClick(0);
+            assertSame(starting, fixture.board);
+            assertEquals(white, fixture.turnText());
 
-            f.agree = true;
-            f.button("square.6.4").doClick(0);
-            assertTrue(f.button("square.6.4").isSelected());
-            f.button("offerDrawButton").doClick(0);
-            assertEquals(result, f.turnText());
-            assertFalse(f.button("claimDrawButton").isEnabled());
-            assertFalse(f.button("offerDrawButton").isEnabled());
-            assertFalse(f.button("square.6.4").isEnabled());
-            assertFalse(f.button("square.6.4").isSelected());
-            f.controller.offerDraw();
-            assertEquals(2, f.offers);
+            fixture.agree = true;
+            fixture.button("square.6.4").doClick(0);
+            assertTrue(fixture.button("square.6.4").isSelected());
+            fixture.button("offerDrawButton").doClick(0);
+            assertEquals(result, fixture.turnText());
+            assertFalse(fixture.button("claimDrawButton").isEnabled());
+            assertFalse(fixture.button("offerDrawButton").isEnabled());
+            assertFalse(fixture.button("square.6.4").isEnabled());
+            assertFalse(fixture.button("square.6.4").isSelected());
+            fixture.controller.offerDraw();
+            assertEquals(2, fixture.offers);
 
-            f.button("newGameButton").doClick(0);
-            assertEquals(white, f.turnText());
-            assertTrue(f.button("offerDrawButton").isEnabled());
-            assertTrue(f.button("square.6.4").isEnabled());
+            fixture.button("newGameButton").doClick(0);
+            assertEquals(white, fixture.turnText());
+            assertTrue(fixture.button("offerDrawButton").isEnabled());
+            assertTrue(fixture.button("square.6.4").isEnabled());
         });
     }
 
@@ -63,27 +63,27 @@ class DrawViewTest {
     @CsvSource({"en, Draw by repetition.", "es, Tablas por repetición."})
     void claimsWithAnIntendedMove(String language, String result) throws Exception {
         SwingUtilities.invokeAndWait(() -> {
-            Fixture f = new Fixture(language);
-            f.button("claimDrawButton").doClick(0);
-            assertEquals(f.messages.text("draw.selectPiece"), f.statusText());
+            Fixture fixture = new Fixture(language);
+            fixture.button("claimDrawButton").doClick(0);
+            assertEquals(fixture.messages.text("draw.selectPiece"), fixture.statusText());
 
-            f.cycle();
-            f.move(7, 6, 5, 5);
-            f.move(0, 6, 2, 5);
-            f.move(5, 5, 7, 6);
-            Piece knight = f.board.getPieceAt(2, 5);
-            f.button("square.2.5").doClick(0);
-            f.button("claimDrawButton").doClick(0);
-            assertEquals(f.messages.text("draw.selectMove"), f.statusText());
-            f.button("square.3.7").doClick(0);
-            assertEquals(f.messages.text("draw.claimUnavailable"), f.statusText());
-            assertSame(knight, f.board.getPieceAt(2, 5));
+            fixture.cycle();
+            fixture.move(7, 6, 5, 5);
+            fixture.move(0, 6, 2, 5);
+            fixture.move(5, 5, 7, 6);
+            Piece knight = fixture.board.getPieceAt(2, 5);
+            fixture.button("square.2.5").doClick(0);
+            fixture.button("claimDrawButton").doClick(0);
+            assertEquals(fixture.messages.text("draw.selectMove"), fixture.statusText());
+            fixture.button("square.3.7").doClick(0);
+            assertEquals(fixture.messages.text("draw.claimUnavailable"), fixture.statusText());
+            assertSame(knight, fixture.board.getPieceAt(2, 5));
 
-            f.button("claimDrawButton").doClick(0);
-            f.button("square.0.6").doClick(0);
-            assertEquals(result, f.turnText());
-            assertSame(knight, f.board.getPieceAt(2, 5));
-            assertFalse(f.button("square.0.6").isEnabled());
+            fixture.button("claimDrawButton").doClick(0);
+            fixture.button("square.0.6").doClick(0);
+            assertEquals(result, fixture.turnText());
+            assertSame(knight, fixture.board.getPieceAt(2, 5));
+            assertFalse(fixture.button("square.0.6").isEnabled());
         });
     }
 
@@ -91,15 +91,15 @@ class DrawViewTest {
     @CsvSource({"en, Draw by repetition.", "es, Tablas por repetición."})
     void claimsOnCurrentPosition(String language, String result) throws Exception {
         SwingUtilities.invokeAndWait(() -> {
-            Fixture f = new Fixture(language);
-            f.cycle();
-            f.cycle();
+            Fixture fixture = new Fixture(language);
+            fixture.cycle();
+            fixture.cycle();
 
-            f.button("square.6.4").doClick(0);
-            assertTrue(f.button("square.6.4").isSelected());
-            f.button("claimDrawButton").doClick(0);
-            assertEquals(result, f.turnText());
-            assertFalse(f.button("square.6.4").isSelected());
+            fixture.button("square.6.4").doClick(0);
+            assertTrue(fixture.button("square.6.4").isSelected());
+            fixture.button("claimDrawButton").doClick(0);
+            assertEquals(result, fixture.turnText());
+            assertFalse(fixture.button("square.6.4").isSelected());
         });
     }
 

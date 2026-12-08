@@ -52,9 +52,8 @@ partition from whether the king has an available destination.
 
 A recording legality probe isolates the scanner. For sparse position tests
 that exercise previews, a test fixture must preview the same squares that
-its lookup reads. Existing `BoardStub` overrides lookup but inherits the
-real Board backing array, so an inherited preview would copy the wrong
-fixture storage. Use real Board and Game instances and complete move
+its lookup reads. The lookup-only `BoardStub` rejects previews and execution because its
+lookup storage is independent of the inherited Board array. Use real Board and Game instances and complete move
 sequences to verify production preview and execution behavior. Do not add
 public Board setters for test setup. The plans below use `assertSame` for
 all 64 original piece references in preservation scenarios, and compare
@@ -140,6 +139,12 @@ Black able to defend by playing d8×c7.
 | --- | --- | --- | --- | --- | --- | --- |
 | GE37 | Play Fool's Mate, White's mate, or the stalemate sequence from the starting board in each language | Side to move after the last move | Win for either color or draw | Localized terminal result takes precedence over check and all square buttons are disabled | `SetupControllerOutcomeTest.presentsTerminalResultInsteadOfCheck`, `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
 | GE38 | Click New Game after a terminal result | White | Restart with English or Spanish still selected | New Game is enabled. Restart restores all square buttons, the board, and localized White turn feedback | `GameEndingViewTest.displaysResultAndRestartsInSelectedLanguage` | Yes |
+
+## Isolated terminal classification
+
+| ID | Method | State/input | Expected result | Implemented? | Automated test |
+| --- | --- | --- | --- | --- | --- |
+| GE42 | `evaluate` | Empty lookup stub, no movement candidates, controlled check result for the given side | Check yields a win for the other side; no check yields stalemate. Probe delegates check once for the original board and active color. | Yes | `GameOutcomeEvaluatorTest.classifiesTerminalOutcomeUsingControlledChecks` |
 
 ## Component verification
 

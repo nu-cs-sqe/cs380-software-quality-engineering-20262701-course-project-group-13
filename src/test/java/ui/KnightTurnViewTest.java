@@ -38,27 +38,27 @@ class KnightTurnViewTest {
                     : "Invalid move. Choose another square.";
             Piece knight = fixture.board.get().getPieceAt(7, 1);
 
-            square(fixture, 0, 1).doClick();
-            square(fixture, 1, 0).doClick();
+            square(fixture, 0, 1).doClick(0);
+            square(fixture, 1, 0).doClick(0);
             assertFalse(square(fixture, 0, 1).isSelected());
             assertFalse(square(fixture, 1, 0).isSelected());
 
-            square(fixture, 7, 1).doClick();
+            square(fixture, 7, 1).doClick(0);
             assertTrue(square(fixture, 7, 1).isSelected());
-            square(fixture, 7, 6).doClick();
+            square(fixture, 7, 6).doClick(0);
             assertFalse(square(fixture, 7, 1).isSelected());
             assertTrue(square(fixture, 7, 6).isSelected());
-            square(fixture, 7, 6).doClick();
+            square(fixture, 7, 6).doClick(0);
             assertFalse(square(fixture, 7, 6).isSelected());
 
-            square(fixture, 7, 1).doClick();
-            square(fixture, 5, 3).doClick();
+            square(fixture, 7, 1).doClick(0);
+            square(fixture, 5, 3).doClick(0);
             assertEquals(error, label(fixture, "statusLabel").getText());
             assertEquals(white, label(fixture, "turnLabel").getText());
             assertTrue(square(fixture, 7, 1).isSelected());
             BoardViewTest.writePreview(fixture.view.get(), language + "-selection");
 
-            square(fixture, 5, 2).doClick();
+            square(fixture, 5, 2).doClick(0);
             assertNull(square(fixture, 7, 1).getIcon());
             assertNotNull(square(fixture, 5, 2).getIcon());
             assertFalse(square(fixture, 5, 2).isSelected());
@@ -80,10 +80,10 @@ class KnightTurnViewTest {
             assertEquals(checked, label(fixture, "turnLabel").getText());
             BoardViewTest.writePreview(fixture.view.get(), language + "-capture");
             Board playedBoard = fixture.board.get();
-            square(fixture, 0, 1).doClick();
+            square(fixture, 0, 1).doClick(0);
             assertTrue(square(fixture, 0, 1).isSelected());
 
-            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick(0);
 
             assertNotSame(playedBoard, fixture.board.get());
             assertEquals(32, countIcons(fixture));
@@ -113,9 +113,9 @@ class KnightTurnViewTest {
                     : "Invalid move. Choose another square.";
             assertEquals(prompt, label(fixture, "statusLabel").getText());
 
-            square(fixture, 7, 0).doClick();
+            square(fixture, 7, 0).doClick(0);
             assertTrue(square(fixture, 7, 0).isSelected());
-            square(fixture, 5, 0).doClick();
+            square(fixture, 5, 0).doClick(0);
             assertTrue(square(fixture, 7, 0).isSelected());
             assertEquals(white, label(fixture, "turnLabel").getText());
             assertEquals(error, label(fixture, "statusLabel").getText());
@@ -139,9 +139,9 @@ class KnightTurnViewTest {
             clickMove(fixture, 3, 3, 1, 4);
             Piece bishop = fixture.board.get().getPieceAt(0, 5);
             assertNotNull(fixture.board.get().getPieceAt(1, 4));
-            square(fixture, 0, 5).doClick();
+            square(fixture, 0, 5).doClick(0);
             assertTrue(square(fixture, 0, 5).isSelected());
-            square(fixture, 1, 4).doClick();
+            square(fixture, 1, 4).doClick(0);
 
             assertSame(bishop, fixture.board.get().getPieceAt(1, 4));
             assertNull(square(fixture, 0, 5).getIcon());
@@ -164,9 +164,9 @@ class KnightTurnViewTest {
                     : "Invalid move. Choose another square.";
             Piece queen = fixture.board.get().getPieceAt(7, 3);
 
-            square(fixture, 7, 3).doClick();
+            square(fixture, 7, 3).doClick(0);
             assertTrue(square(fixture, 7, 3).isSelected());
-            square(fixture, 5, 3).doClick();
+            square(fixture, 5, 3).doClick(0);
             assertTrue(square(fixture, 7, 3).isSelected());
             assertSame(queen, fixture.board.get().getPieceAt(7, 3));
             assertNull(square(fixture, 5, 3).getIcon());
@@ -230,7 +230,7 @@ class KnightTurnViewTest {
             assertNull(square(fixture, 0, 3).getIcon());
             assertEquals(white, label(fixture, "turnLabel").getText());
 
-            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick(0);
             assertEquals(white, label(fixture, "turnLabel").getText());
         });
     }
@@ -249,16 +249,16 @@ class KnightTurnViewTest {
             Piece whitePawn = board.getPieceAt(6, 4);
             Piece blackPawn = board.getPieceAt(1, 3);
 
-            square(fixture, 6, 4).doClick();
+            square(fixture, 6, 4).doClick(0);
             assertTrue(square(fixture, 6, 4).isSelected());
-            square(fixture, 5, 5).doClick();
+            square(fixture, 5, 5).doClick(0);
             assertTrue(square(fixture, 6, 4).isSelected());
             assertSame(whitePawn, board.getPieceAt(6, 4));
             assertNull(square(fixture, 5, 5).getIcon());
             assertEquals(white, label(fixture, "turnLabel").getText());
             assertEquals(invalid, label(fixture, "statusLabel").getText());
 
-            square(fixture, 4, 4).doClick();
+            square(fixture, 4, 4).doClick(0);
             assertSame(whitePawn, board.getPieceAt(4, 4));
             assertNull(square(fixture, 6, 4).getIcon());
             assertEquals(black, label(fixture, "turnLabel").getText());
@@ -314,7 +314,7 @@ class KnightTurnViewTest {
                     label(fixture, "statusLabel").getText());
 
             fixture.promotionChoice = PieceType.KNIGHT;
-            square(fixture, 0, 0).doClick();
+            square(fixture, 0, 0).doClick(0);
 
             assertEquals(2, fixture.promotionRequests);
             assertNull(square(fixture, 1, 1).getIcon());
@@ -353,8 +353,8 @@ class KnightTurnViewTest {
     }
 
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
-        square(fixture, fromRow, fromCol).doClick();
-        square(fixture, toRow, toCol).doClick();
+        square(fixture, fromRow, fromCol).doClick(0);
+        square(fixture, toRow, toCol).doClick(0);
     }
 
     private static JButton square(Fixture fixture, int row, int col) {

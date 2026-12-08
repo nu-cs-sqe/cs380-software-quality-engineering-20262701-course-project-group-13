@@ -126,13 +126,6 @@ class MovementValidatorTest {
         assertFalse(validator.isValidMovement(boardWithWhiteKnight(3, 3), 3, 3, toRow, toCol));
     }
 
-    private BoardStub boardWithWhiteKnight(int row, int col) {
-        BoardStub board = new BoardStub();
-        board.place(row, col, new Piece(PieceType.KNIGHT, Color.WHITE));
-
-        return board;
-    }
-
     @ParameterizedTest
     @CsvSource({
         "1, 3, -1, 4",
@@ -149,5 +142,12 @@ class MovementValidatorTest {
     @Test
     void rejectsEmptySource() {
         assertFalse(validator.isValidMovement(new BoardStub(), 3, 3, 5, 4));
+    }
+
+    private BoardStub boardWithWhiteKnight(int row, int col) {
+        BoardStub board = new BoardStub();
+        board.place(row, col, new Piece(PieceType.KNIGHT, Color.WHITE));
+
+        return board;
     }
 }
