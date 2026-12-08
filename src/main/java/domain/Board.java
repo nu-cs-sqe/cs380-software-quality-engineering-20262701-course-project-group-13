@@ -1,13 +1,13 @@
 package domain;
 
 public class Board {
-    private static final int BOARD_SIZE = 8;
+    static final int SIZE = 8;
     private static final int BLACK_BACK_RANK_ROW = 0;
     private static final int BLACK_PAWN_ROW = 1;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK_ROW = 7;
 
-    private final Piece[][] squares = new Piece[BOARD_SIZE][BOARD_SIZE];
+    private final Piece[][] squares = new Piece[SIZE][SIZE];
     private final KnightMovement knightMovement;
 
     public Board() {
@@ -22,7 +22,10 @@ public class Board {
         return knightMovement;
     }
 
-    public void setupStartingPosition() {
+    /**
+     * Places the standard pieces on a fresh board. Existing middle ranks are left intact.
+     */
+    void setupStartingPosition() {
         PieceType[] backRank = {
             PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
             PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
@@ -36,8 +39,29 @@ public class Board {
         }
     }
 
+    /**
+     * Returns the piece at a zero-based board coordinate, or null for an empty square.
+     *
+     * @throws IndexOutOfBoundsException if either coordinate falls outside the board
+     */
     public Piece getPieceAt(int row, int col) {
         return squares[row][col];
+    }
+
+    // The caller establishes a nonzero straight or diagonal ray.
+    boolean isPathClear(int fromRow, int fromCol, int toRow, int toCol) {
+        int rowStep = Integer.signum(toRow - fromRow);
+        int colStep = Integer.signum(toCol - fromCol);
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+        while (row != toRow || col != toCol) {
+            if (getPieceAt(row, col) != null) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
+        }
+        return true;
     }
 
     Board afterMove(int fromRow, int fromCol, int toRow, int toCol) {
@@ -48,8 +72,8 @@ public class Board {
 
     Board copy() {
         Board preview = new Board(knightMovement);
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            System.arraycopy(squares[row], 0, preview.squares[row], 0, BOARD_SIZE);
+        for (int row = 0; row < SIZE; row++) {
+            System.arraycopy(squares[row], 0, preview.squares[row], 0, SIZE);
         }
         return preview;
     }

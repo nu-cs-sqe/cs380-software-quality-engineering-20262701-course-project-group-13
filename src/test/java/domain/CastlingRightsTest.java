@@ -18,27 +18,27 @@ class CastlingRightsTest {
 
         CastlingRights next = rights.afterMove(7, 4, 6, 4);
 
-        assertTrue(rights.canCastleKingside(Color.WHITE));
-        assertTrue(rights.canCastleQueenside(Color.WHITE));
-        assertFalse(next.canCastleKingside(Color.WHITE));
-        assertFalse(next.canCastleQueenside(Color.WHITE));
-        assertFalse(next.canCastleQueenside(Color.BLACK));
-        assertTrue(next.canCastleKingside(Color.BLACK));
+        assertTrue(rights.hasKingsideRight(Color.WHITE));
+        assertTrue(rights.hasQueensideRight(Color.WHITE));
+        assertFalse(next.hasKingsideRight(Color.WHITE));
+        assertFalse(next.hasQueensideRight(Color.WHITE));
+        assertFalse(next.hasQueensideRight(Color.BLACK));
+        assertTrue(next.hasKingsideRight(Color.BLACK));
     }
 
     private final CastlingRights rights = new CastlingRights();
 
     @Test
     void rejectsNullColor() {
-        assertThrows(NullPointerException.class, () -> rights.canCastleKingside(null));
-        assertThrows(NullPointerException.class, () -> rights.canCastleQueenside(null));
+        assertThrows(NullPointerException.class, () -> rights.hasKingsideRight(null));
+        assertThrows(NullPointerException.class, () -> rights.hasQueensideRight(null));
     }
 
     @ParameterizedTest
     @EnumSource(Color.class)
     void startsWithAllRights(Color color) {
-        assertTrue(rights.canCastleKingside(color));
-        assertTrue(rights.canCastleQueenside(color));
+        assertTrue(rights.hasKingsideRight(color));
+        assertTrue(rights.hasQueensideRight(color));
     }
 
     @ParameterizedTest
@@ -173,8 +173,8 @@ class CastlingRightsTest {
     }
 
     private void assertRights(Color color, boolean kingside, boolean queenside) {
-        assertEquals(kingside, rights.canCastleKingside(color));
-        assertEquals(queenside, rights.canCastleQueenside(color));
+        assertEquals(kingside, rights.hasKingsideRight(color));
+        assertEquals(queenside, rights.hasQueensideRight(color));
     }
 
     private Color opponentOf(Color color) {

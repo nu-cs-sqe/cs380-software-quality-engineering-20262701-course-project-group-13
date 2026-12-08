@@ -65,6 +65,25 @@ class GameOutcomeEvaluatorTest {
         return true;
     }
 
+    @ParameterizedTest
+    @CsvSource({"WHITE, true, BLACK_WINS", "BLACK, true, WHITE_WINS", "WHITE, false, STALEMATE"})
+    void classifiesTerminalOutcomeUsingControlledChecks(Color active, boolean checked, GameOutcome expected) {
+        BoardStub empty = new BoardStub();
+        List<Color> queried = new ArrayList<>();
+        GameOutcomeEvaluator isolated = new GameOutcomeEvaluator((position, color) -> {
+            assertSame(empty, position);
+            queried.add(color);
+            return checked;
+        });
+
+        GameOutcome actual = isolated.evaluate(empty, active, (fromRow, fromCol, toRow, toCol) -> {
+            throw new AssertionError("An empty board has no move candidates");
+        });
+
+        assertEquals(expected, actual);
+        assertEquals(List.of(active), queried);
+    }
+
     @Test
     void stopsAfterFirstLegalMove() {
         BoardStub board = new BoardStub();

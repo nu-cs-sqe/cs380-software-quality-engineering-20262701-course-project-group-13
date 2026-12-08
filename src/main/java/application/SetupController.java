@@ -58,6 +58,9 @@ public class SetupController {
 
     public void claimDraw() {
         requireStartedGame();
+        if (game.getOutcome() != GameOutcome.ONGOING) {
+            return;
+        }
         if (game.claimDraw()) {
             clearSelection();
             presentGame();

@@ -6,7 +6,7 @@
   `startNewGame()`, so `getBoard()` and `getActiveColor()` never return `null`.
 - `startNewGame()` replaces the board with a new `Board`, calls
   `setupStartingPosition()` on it, and sets the active color to `WHITE`.
-- `getBoard()` returns the current board.
+- `getBoard()` returns the current board for public inspection. Board setup and execution are domain-only.
 - `getActiveColor()` returns the color whose turn it is.
 
 `Color` is a finite enum domain, so numeric boundaries do not apply.
@@ -182,3 +182,9 @@ captured pawn before checking whether the mover's king is safe.
 in an active game and return true only when the draw takes effect. See
 [draw boundary cases DR01–DR08](DrawRules.md) for thresholds, position
 identity, material cases, invalid declarations, and restart.
+
+## Public board inspection
+
+| ID | Method | State/input | Expected result | Implemented? | Automated test |
+| --- | --- | --- | --- | --- | --- |
+| G64 | `getBoard()` | Application client obtains the board, plays e2–e4 and attempts to invoke a public starting-position mutator if available | No public setup mutator can restore the pawn on e2. The pawn remains on e4, Black stays active and the game remains ongoing. | Yes | `GameBoardAccessTest.publicBoardAccessCannotRestoreStartingPiecesDuringPlay` |

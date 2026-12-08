@@ -208,19 +208,6 @@ class CastlingRulesTest {
         assertAttackPreventsCastling(color, rookCol, kingToCol, attacker, attackerRow, attackerCol);
     }
 
-    private void assertAttackPreventsCastling(Color color, int rookCol, int kingToCol, PieceType attacker,
-                                              int attackerRow, int attackerCol) {
-        BoardStub board = boardWithKingAndRook(color, rookCol);
-        board.place(attackerRow, attackerCol, new Piece(attacker, opponentOf(color)));
-        int row = homeRow(color);
-
-        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
-    }
-
-    private Color opponentOf(Color color) {
-        return color == Color.WHITE ? Color.BLACK : Color.WHITE;
-    }
-
     @ParameterizedTest
     @CsvSource({
         "WHITE, 0, 2, 3, 1",
@@ -259,21 +246,10 @@ class CastlingRulesTest {
                 assertSame(before[row][col], board.getPieceAt(row, col));
             }
         }
-        assertTrue(rights.canCastleKingside(Color.WHITE));
-        assertTrue(rights.canCastleQueenside(Color.WHITE));
-        assertTrue(rights.canCastleKingside(Color.BLACK));
-        assertTrue(rights.canCastleQueenside(Color.BLACK));
-    }
-
-    private Piece[][] snapshot(Board board) {
-        Piece[][] copy = new Piece[8][8];
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                copy[row][col] = board.getPieceAt(row, col);
-            }
-        }
-
-        return copy;
+        assertTrue(rights.hasKingsideRight(Color.WHITE));
+        assertTrue(rights.hasQueensideRight(Color.WHITE));
+        assertTrue(rights.hasKingsideRight(Color.BLACK));
+        assertTrue(rights.hasQueensideRight(Color.BLACK));
     }
 
     @ParameterizedTest
@@ -288,6 +264,30 @@ class CastlingRulesTest {
         board.place(row, 4, king);
 
         assertFalse(rules.isLegalCastling(board, rights, row, 4, row, 6));
+    }
+
+    private void assertAttackPreventsCastling(Color color, int rookCol, int kingToCol, PieceType attacker,
+                                              int attackerRow, int attackerCol) {
+        BoardStub board = boardWithKingAndRook(color, rookCol);
+        board.place(attackerRow, attackerCol, new Piece(attacker, opponentOf(color)));
+        int row = homeRow(color);
+
+        assertFalse(rules.isLegalCastling(board, rights, row, 4, row, kingToCol));
+    }
+
+    private Color opponentOf(Color color) {
+        return color == Color.WHITE ? Color.BLACK : Color.WHITE;
+    }
+
+    private Piece[][] snapshot(Board board) {
+        Piece[][] copy = new Piece[8][8];
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                copy[row][col] = board.getPieceAt(row, col);
+            }
+        }
+
+        return copy;
     }
 
     private BoardStub whiteKingWithBothRooks() {

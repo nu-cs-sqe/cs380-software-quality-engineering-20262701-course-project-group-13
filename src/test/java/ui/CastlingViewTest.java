@@ -51,7 +51,7 @@ class CastlingViewTest {
             assertEquals(32, countIcons(fixture));
 
             Board playedBoard = fixture.board.get();
-            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick();
+            BoardViewTest.find(fixture.view.get(), "newGameButton", JButton.class).doClick(0);
 
             assertNotSame(playedBoard, fixture.board.get());
             assertEquals(PieceType.KNIGHT, fixture.board.get().getPieceAt(7, 6).getType());
@@ -70,8 +70,8 @@ class CastlingViewTest {
     }
 
     private static void clickMove(Fixture fixture, int fromRow, int fromCol, int toRow, int toCol) {
-        square(fixture, fromRow, fromCol).doClick();
-        square(fixture, toRow, toCol).doClick();
+        square(fixture, fromRow, fromCol).doClick(0);
+        square(fixture, toRow, toCol).doClick(0);
     }
 
     private static JButton square(Fixture fixture, int row, int col) {

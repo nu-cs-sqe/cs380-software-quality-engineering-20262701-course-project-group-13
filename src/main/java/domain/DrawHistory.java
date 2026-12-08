@@ -4,12 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 final class DrawHistory {
-    private static final int BOARD_SIZE = 8;
     private static final int CLAIM_OCCURRENCES = 3;
     private static final int AUTOMATIC_OCCURRENCES = 5;
     private static final int CLAIM_HALF_MOVES = 100;
     private static final int AUTOMATIC_HALF_MOVES = 150;
-    private static final int NO_BISHOP_COLOR = -1;
+    private static final int NO_BISHOP_SQUARE_COLOR = -1;
     private final Map<String, Integer> occurrences = new HashMap<>();
     private int currentOccurrences;
     private int quietHalfMoves;
@@ -26,11 +25,11 @@ final class DrawHistory {
         currentOccurrences = occurrences.merge(position, 1, Integer::sum);
     }
 
-    GameOutcome claim() {
+    GameOutcome currentClaimOutcome() {
         return drawAt(currentOccurrences, quietHalfMoves, CLAIM_OCCURRENCES, CLAIM_HALF_MOVES);
     }
 
-    GameOutcome claimWithMove(String position, boolean resetsClock) {
+    GameOutcome intendedClaimOutcome(String position, boolean resetsClock) {
         int nextOccurrences = occurrences.getOrDefault(position, 0) + 1;
         return drawAt(nextOccurrences, nextClock(resetsClock), CLAIM_OCCURRENCES, CLAIM_HALF_MOVES);
     }
@@ -60,8 +59,8 @@ final class DrawHistory {
 
     static String positionKey(Board board, Color active, CastlingRights rights, int enPassantFile) {
         StringBuilder key = new StringBuilder();
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
+        for (int row = 0; row < Board.SIZE; row++) {
+            for (int col = 0; col < Board.SIZE; col++) {
                 Piece piece = board.getPieceAt(row, col);
                 if (piece != null) {
                     key.append(piece.getColor().name()).append(piece.getType().name());
@@ -69,16 +68,16 @@ final class DrawHistory {
                 key.append(',');
             }
         }
-        key.append(active).append(rights.canCastleKingside(Color.WHITE)).append(rights.canCastleQueenside(Color.WHITE))
-                .append(rights.canCastleKingside(Color.BLACK)).append(rights.canCastleQueenside(Color.BLACK));
+        key.append(active).append(rights.hasKingsideRight(Color.WHITE)).append(rights.hasQueensideRight(Color.WHITE))
+                .append(rights.hasKingsideRight(Color.BLACK)).append(rights.hasQueensideRight(Color.BLACK));
         return key.append(enPassantFile).toString();
     }
 
     private static boolean hasInsufficientMaterial(Board board) {
         int knights = 0;
-        int bishopColor = NO_BISHOP_COLOR;
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
+        int bishopSquareColor = NO_BISHOP_SQUARE_COLOR;
+        for (int row = 0; row < Board.SIZE; row++) {
+            for (int col = 0; col < Board.SIZE; col++) {
                 Piece piece = board.getPieceAt(row, col);
                 if (piece == null || piece.getType() == PieceType.KING) {
                     continue;
@@ -87,15 +86,15 @@ final class DrawHistory {
                     knights++;
                 } else if (piece.getType() == PieceType.BISHOP) {
                     int squareColor = (row + col) % 2;
-                    if (bishopColor != NO_BISHOP_COLOR && bishopColor != squareColor) {
+                    if (bishopSquareColor != NO_BISHOP_SQUARE_COLOR && bishopSquareColor != squareColor) {
                         return false;
                     }
-                    bishopColor = squareColor;
+                    bishopSquareColor = squareColor;
                 } else {
                     return false;
                 }
             }
         }
-        return knights == 0 || (knights == 1 && bishopColor == NO_BISHOP_COLOR);
+        return knights == 0 || (knights == 1 && bishopSquareColor == NO_BISHOP_SQUARE_COLOR);
     }
 }

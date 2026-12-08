@@ -48,7 +48,7 @@ class BoardViewTest {
             assertBoard(currentView.get(), turn, button, rook);
             Board previous = currentBoard.get();
 
-            find(currentView.get(), "newGameButton", JButton.class).doClick();
+            find(currentView.get(), "newGameButton", JButton.class).doClick(0);
 
             assertEquals(2, presentations.get());
             assertNotSame(previous, currentBoard.get());

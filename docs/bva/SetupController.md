@@ -117,3 +117,4 @@ rejected move. No new English or Spanish text is added.
 | --- | --- | --- | --- | --- | --- |
 | C30 | `claimDraw`, `handleSquareClick` | Claim an eligible current position or select a piece and declare a destination. Try a nonqualifying destination first | Successful claim shows the localized result and locks the board. Rejection keeps the selected piece and turn | Yes | `DrawViewTest.claimsOnCurrentPosition`, `DrawViewTest.claimsWithAnIntendedMove` |
 | C31 | `offerDraw`, `newGame` | Decline or accept a draw offer, try another offer after acceptance, then start a new game | Declining preserves play. Acceptance displays the localized result and disables the board. New Game restores the controls | Yes | `DrawViewTest.acceptsOrDeclinesAnOfferAndResets` |
+| C34 | `claimDraw()` | Direct controller call after Fool’s Mate | Existing result feedback is preserved and no draw-selection prompt is shown | Yes | `SetupControllerOutcomeTest.ignoresDrawClaimAfterCheckmate` |

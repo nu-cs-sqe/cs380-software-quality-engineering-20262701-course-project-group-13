@@ -52,7 +52,7 @@ class GameOutcomeIntegrationTest {
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
                 !(fromRow == 1 && fromCol == 7 && toRow == 0 && toCol == 7)
-                        && game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
+                        && game.isLegalOrdinaryMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
         assertEquals(Color.WHITE, game.getActiveColor());
         assertSame(board, game.getBoard());
         assertUnchanged(board, before);
@@ -74,7 +74,7 @@ class GameOutcomeIntegrationTest {
         assertEquals(checked, game.isInCheck());
         assertEquals(expected, game.getOutcome());
         assertEquals(expected, game.evaluateOutcome());
-        assertEquals(choice == PieceType.BISHOP, game.isLegalMove(board, Color.BLACK, 0, 7, 0, 6));
+        assertEquals(choice == PieceType.BISHOP, game.isLegalOrdinaryMove(board, Color.BLACK, 0, 7, 0, 6));
         assertFalse(game.tryMove(0, 7, 0, 6));
     }
 
@@ -105,8 +105,8 @@ class GameOutcomeIntegrationTest {
         Game game = new Game();
         Board position = GameOutcomeBoards.position("Ke1 ke8 na8");
 
-        assertTrue(game.isLegalMove(position, Color.BLACK, 0, 0, 2, 1));
-        assertFalse(game.isLegalMove(position, Color.WHITE, 0, 0, 2, 1));
+        assertTrue(game.isLegalOrdinaryMove(position, Color.BLACK, 0, 0, 2, 1));
+        assertFalse(game.isLegalOrdinaryMove(position, Color.WHITE, 0, 0, 2, 1));
     }
 
     @Test
@@ -120,7 +120,7 @@ class GameOutcomeIntegrationTest {
 
         assertTrue(game.isInCheck());
         assertFalse(new GameOutcomeEvaluator().hasLegalMove(board, Color.WHITE, (fromRow, fromCol, toRow, toCol) ->
-                game.isLegalMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
+                game.isLegalOrdinaryMove(board, Color.WHITE, fromRow, fromCol, toRow, toCol)));
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertEquals(GameOutcome.ONGOING, game.evaluateOutcome());
         assertTrue(game.isLegalMove(3, 4, 2, 3));
@@ -144,7 +144,7 @@ class GameOutcomeIntegrationTest {
         GameOutcomeBoards.arrange(board, "Ke1 Rh1 ke8");
         Piece[][] before = snapshot(board);
 
-        assertFalse(game.isLegalMove(board, Color.WHITE, 7, 4, 7, 6));
+        assertFalse(game.isLegalOrdinaryMove(board, Color.WHITE, 7, 4, 7, 6));
         assertTrue(game.isLegalMove(7, 4, 7, 6));
         assertTrue(game.isLegalMove(7, 4, 7, 6));
         assertEquals(Color.WHITE, game.getActiveColor());

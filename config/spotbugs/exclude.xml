@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 
 <FindBugsFilter>
-    <!-- Rendering reads the live Board. BVA cases G03 and G04 verify its identity across calls and resets. -->
+    <!-- Rendering reads the live Board. Mutators are domain-only. BVA G03, G04 and G64 cover the public contract. -->
     <Match>
         <Class name="domain.Game"/>
         <Method name="getBoard" params="" returns="domain.Board"/>
