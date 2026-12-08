@@ -6,6 +6,12 @@
 - Evan Liang
 - Rohan Sekhar
 
+## Team collaboration
+
+We worked together in person during the project. In those sessions, we reviewed
+some changes together and shared feedback verbally. Some review discussions
+therefore happened outside GitHub.
+
 ## Dependencies
 - JDK 11
 - JUnit 5.10.0
