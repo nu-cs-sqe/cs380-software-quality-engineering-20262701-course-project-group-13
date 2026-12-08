@@ -33,15 +33,13 @@ handle confirmed behavioral bugs in a separate test-first change. Bring API or
 ownership changes to the team. If a finding reflects intentional behavior,
 record the rationale and scope any suppression to the specific finding.
 
-The `EI_EXPOSE_REP` finding on `Game.getBoard()` identifies a real ownership
-concern. Callers can invoke `Board.setupStartingPosition()` on the live board.
-The rendering design uses that board, and BVA cases G03 and G04 assert that
-its identity persists until a new game starts. A defensive copy per call
-would break G03 and could leave a renderer holding a stale position. A
-read-only live view could let rendering observe updates while keeping gameplay
-mutations within the domain. An immutable snapshot would require explicit
-refreshes. Either option would require a separate API decision. The current
-finding is excluded only for this getter and field.
+SpotBugs still reports `EI_EXPOSE_REP` on `Game.getBoard()` because the
+returned board is live. Board setup and execution methods are package-private,
+so outside the domain public clients can inspect pieces without changing the
+position. G03 and G04 specify identity across calls and resets. G64 verifies
+that application callers cannot reset the starting pieces during play. The
+suppression remains scoped to this getter and field. Code in the domain
+package must still use Game for live state transitions.
 
 The two `RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT` findings are false positives
 in the out-of-bounds assertion lambdas in `BoardTest`. Each call deliberately

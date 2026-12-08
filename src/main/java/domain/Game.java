@@ -4,10 +4,6 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class Game {
-    private static final int BOARD_SIZE = 8;
-    private static final int KINGSIDE_LANDING_COLUMN = 6;
-    private static final int KINGSIDE_ROOK_COLUMN = 7;
-    private static final int QUEENSIDE_ROOK_COLUMN = 0;
     private static final int NO_EN_PASSANT_FILE = -1;
     private static final int WHITE_EN_PASSANT_RANK = 3;
     private static final int BLACK_EN_PASSANT_RANK = 4;
@@ -37,19 +33,17 @@ public class Game {
 
     public Game(boolean superKnights) {
         knightMovement = superKnights ? KnightMovement.SUPER : KnightMovement.STANDARD;
-        startNewGame();
+        resetPosition();
     }
 
     public void startNewGame() {
-        board = new Board(knightMovement);
-        board.setupStartingPosition();
-        activeColor = Color.WHITE;
-        outcome = GameOutcome.ONGOING;
-        castlingRights.reset();
-        enPassantFile = NO_EN_PASSANT_FILE;
-        drawHistory.reset(repetitionKey(board, activeColor, castlingRights, enPassantFile));
+        resetPosition();
     }
 
+    /**
+     * Returns the current board for inspection. Play and restart through Game to keep
+     * the pieces, turn, rights, and history in sync.
+     */
     public Board getBoard() {
         return board;
     }
@@ -63,7 +57,7 @@ public class Game {
     }
 
     public boolean claimDraw() {
-        return finishDraw(drawHistory.claim());
+        return finishDraw(drawHistory.currentClaimOutcome());
     }
 
     public boolean claimDraw(int fromRow, int fromCol, int toRow, int toCol, PieceType promotion) {
@@ -80,19 +74,11 @@ public class Game {
         CastlingRights rights = castlingRights.afterMove(fromRow, fromCol, toRow, toCol);
         int file = nextEnPassantFile(mover, fromRow, toRow, toCol);
         String key = repetitionKey(next, opponent(), rights, file);
-        return finishDraw(drawHistory.claimWithMove(key, resetsClock(mover, toRow, toCol)));
+        return finishDraw(drawHistory.intendedClaimOutcome(key, resetsClock(mover, toRow, toCol)));
     }
 
     public boolean agreeDraw() {
         return finishDraw(GameOutcome.AGREED_DRAW);
-    }
-
-    private boolean finishDraw(GameOutcome result) {
-        if (outcome != GameOutcome.ONGOING || result == GameOutcome.ONGOING) {
-            return false;
-        }
-        outcome = result;
-        return true;
     }
 
     public boolean isInCheck() {
@@ -113,7 +99,7 @@ public class Game {
     }
 
     private boolean canSelectPiece(Board position, Color mover, int row, int col) {
-        if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+        if (row < 0 || row >= Board.SIZE || col < 0 || col >= Board.SIZE) {
             return false;
         }
         Piece piece = position.getPieceAt(row, col);
@@ -144,6 +130,24 @@ public class Game {
         activeColor = opponent();
         drawHistory.record(repetitionKey(board, activeColor, castlingRights, enPassantFile), resetsClock);
         outcome = evaluateOutcome();
+        return true;
+    }
+
+    private void resetPosition() {
+        board = new Board(knightMovement);
+        board.setupStartingPosition();
+        activeColor = Color.WHITE;
+        outcome = GameOutcome.ONGOING;
+        castlingRights.reset();
+        enPassantFile = NO_EN_PASSANT_FILE;
+        drawHistory.reset(repetitionKey(board, activeColor, castlingRights, enPassantFile));
+    }
+
+    private boolean finishDraw(GameOutcome result) {
+        if (outcome != GameOutcome.ONGOING || result == GameOutcome.ONGOING) {
+            return false;
+        }
+        outcome = result;
         return true;
     }
 
@@ -183,8 +187,8 @@ public class Game {
     }
 
     private static void castle(Board position, int row, int kingFromCol, int kingToCol) {
-        boolean kingside = kingToCol == KINGSIDE_LANDING_COLUMN;
-        int rookFromCol = kingside ? KINGSIDE_ROOK_COLUMN : QUEENSIDE_ROOK_COLUMN;
+        boolean kingside = kingToCol == CastlingRules.KINGSIDE_LANDING_COLUMN;
+        int rookFromCol = kingside ? CastlingRules.KINGSIDE_ROOK_COLUMN : CastlingRules.QUEENSIDE_ROOK_COLUMN;
         int rookToCol = (kingFromCol + kingToCol) / 2;
         position.castle(row, kingFromCol, kingToCol, rookFromCol, rookToCol);
     }
@@ -204,7 +208,7 @@ public class Game {
         return enPassant ? MoveKind.EN_PASSANT : MoveKind.ORDINARY;
     }
 
-    boolean isLegalMove(Board position, Color mover, int fromRow, int fromCol, int toRow, int toCol) {
+    boolean isLegalOrdinaryMove(Board position, Color mover, int fromRow, int fromCol, int toRow, int toCol) {
         return canSelectPiece(position, mover, fromRow, fromCol)
                 && isLegalMove(position, mover, fromRow, fromCol, toRow, toCol, false);
     }
@@ -255,7 +259,7 @@ public class Game {
     }
 
     private boolean reachesPromotionRank(int fromRow, int fromCol, int toRow) {
-        int lastRank = activeColor == Color.WHITE ? 0 : BOARD_SIZE - 1;
+        int lastRank = activeColor == Color.WHITE ? 0 : Board.SIZE - 1;
         return toRow == lastRank && board.getPieceAt(fromRow, fromCol).getType() == PieceType.PAWN;
     }
 }

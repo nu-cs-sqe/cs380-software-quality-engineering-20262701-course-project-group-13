@@ -152,7 +152,7 @@ class GameOutcomePositionTest {
 
     private GameOutcomeEvaluator.MoveProbe probe(Board board, Color color) {
         return (fromRow, fromCol, toRow, toCol) ->
-                game.isLegalMove(board, color, fromRow, fromCol, toRow, toCol);
+                game.isLegalOrdinaryMove(board, color, fromRow, fromCol, toRow, toCol);
     }
 
     @Test

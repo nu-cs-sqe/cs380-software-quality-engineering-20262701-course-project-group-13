@@ -969,3 +969,12 @@ that is not on the destination square and depends on move history, so it needs i
    them honestly as added coverage.
 6. Real-board integration (MV402–MV414) and the unsupported-piece tests (MV415–MV417), which were first narrowed to KING and then retired once king support merged.
 7. Full `clean build pitest` run. Inspect surviving mutants for direction, starting row, and occupancy.
+
+### Shared sliding traversal
+
+Movement and attack checks use the same Board ray traversal after geometry is
+established. Movement still checks legal destination occupancy and attack
+detection retains its own occupancy and pin semantics. The existing sliding
+blocker cases and [attack cases](AttackDetector.md) exercise both callers.
+`BoardStub` supports this traversal through its overridden lookup and rejects
+copy, preview, and execution operations that would use inherited storage.

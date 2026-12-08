@@ -3,17 +3,16 @@ package domain;
 import java.util.Objects;
 
 public final class AttackDetector {
-    private static final int BOARD_SIZE = 8;
 
     public boolean isSquareAttacked(Board board, int row, int col, Color attackingColor) {
         Objects.requireNonNull(board, "board");
         Objects.requireNonNull(attackingColor, "attackingColor");
-        if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+        if (row < 0 || row >= Board.SIZE || col < 0 || col >= Board.SIZE) {
             return false;
         }
 
-        for (int fromRow = 0; fromRow < BOARD_SIZE; fromRow++) {
-            for (int fromCol = 0; fromCol < BOARD_SIZE; fromCol++) {
+        for (int fromRow = 0; fromRow < Board.SIZE; fromRow++) {
+            for (int fromCol = 0; fromCol < Board.SIZE; fromCol++) {
                 if (attacksFrom(board, attackingColor, fromRow, fromCol, row, col)) {
                     return true;
                 }
@@ -27,8 +26,8 @@ public final class AttackDetector {
         Objects.requireNonNull(kingColor, "kingColor");
         Color opposingColor = kingColor == Color.WHITE ? Color.BLACK : Color.WHITE;
 
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
+        for (int row = 0; row < Board.SIZE; row++) {
+            for (int col = 0; col < Board.SIZE; col++) {
                 Piece piece = board.getPieceAt(row, col);
                 if (piece != null && piece.getType() == PieceType.KING && piece.getColor() == kingColor) {
                     return isSquareAttacked(board, row, col, opposingColor);
@@ -58,7 +57,7 @@ public final class AttackDetector {
                 return Math.max(rowDistance, colDistance) == 1;
             default:
                 return matchesSlidingAttack(piece.getType(), rowDistance, colDistance)
-                        && isPathClear(board, fromRow, fromCol, row, col);
+                        && board.isPathClear(fromRow, fromCol, row, col);
         }
     }
 
@@ -67,20 +66,5 @@ public final class AttackDetector {
         boolean diagonal = rowDistance == colDistance && rowDistance != 0;
         return ((type == PieceType.ROOK || type == PieceType.QUEEN) && straight)
                 || ((type == PieceType.BISHOP || type == PieceType.QUEEN) && diagonal);
-    }
-
-    private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        int rowStep = Integer.signum(toRow - fromRow);
-        int colStep = Integer.signum(toCol - fromCol);
-        int row = fromRow + rowStep;
-        int col = fromCol + colStep;
-        while (row != toRow || col != toCol) {
-            if (board.getPieceAt(row, col) != null) {
-                return false;
-            }
-            row += rowStep;
-            col += colStep;
-        }
-        return true;
     }
 }

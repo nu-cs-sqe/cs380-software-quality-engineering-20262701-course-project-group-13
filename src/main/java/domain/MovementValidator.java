@@ -1,10 +1,13 @@
 package domain;
 
 public class MovementValidator {
-    private static final int BOARD_SIZE = 8;
     private static final int WHITE_PAWN_START_ROW = 6;
     private static final int BLACK_PAWN_START_ROW = 1;
 
+    /**
+     * Checks basic movement and occupancy without changing the position.
+     * The caller supplies a non-null board and handles king safety and special moves separately.
+     */
     public boolean isValidMovement(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         if (!isInBounds(fromRow, fromCol) || !isInBounds(toRow, toCol)) {
             return false;
@@ -26,7 +29,7 @@ public class MovementValidator {
         }
 
         if ((type == PieceType.ROOK || type == PieceType.BISHOP || type == PieceType.QUEEN)
-                && !isPathClear(board, fromRow, fromCol, toRow, toCol)) {
+                && !board.isPathClear(fromRow, fromCol, toRow, toCol)) {
             return false;
         }
 
@@ -90,22 +93,7 @@ public class MovementValidator {
         return rowDistance == colDistance && rowDistance != 0;
     }
 
-    private boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        int rowStep = Integer.signum(toRow - fromRow);
-        int colStep = Integer.signum(toCol - fromCol);
-        int row = fromRow + rowStep;
-        int col = fromCol + colStep;
-        while (row != toRow || col != toCol) {
-            if (board.getPieceAt(row, col) != null) {
-                return false;
-            }
-            row += rowStep;
-            col += colStep;
-        }
-        return true;
-    }
-
     private boolean isInBounds(int row, int col) {
-        return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
+        return row >= 0 && row < Board.SIZE && col >= 0 && col < Board.SIZE;
     }
 }

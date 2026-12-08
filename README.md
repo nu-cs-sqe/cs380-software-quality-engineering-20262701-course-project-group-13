@@ -130,6 +130,7 @@ production constants.
 
 ### SpotBugs
 
-The filter covers the live-board getter used by the rendering design and two
-bounds-exception assertions that intentionally ignore return values.
+The filter covers the live board getter used for public inspection and two
+bounds-exception assertions that intentionally ignore return values. Board
+mutation is restricted to the domain package.
 [Finding rationale and scope](docs/coding-standards.md#spotbugs)

@@ -14,19 +14,19 @@ class DrawHistoryTest {
         Board board = new Game().getBoard();
         history.reset("start");
         history.record("start", false);
-        assertEquals(GameOutcome.ONGOING, history.claim());
-        assertEquals(GameOutcome.REPETITION_DRAW, history.claimWithMove("start", false));
-        assertEquals(GameOutcome.ONGOING, history.claimWithMove("different", false));
+        assertEquals(GameOutcome.ONGOING, history.currentClaimOutcome());
+        assertEquals(GameOutcome.REPETITION_DRAW, history.intendedClaimOutcome("start", false));
+        assertEquals(GameOutcome.ONGOING, history.intendedClaimOutcome("different", false));
 
         history.record("start", false);
-        assertEquals(GameOutcome.REPETITION_DRAW, history.claim());
+        assertEquals(GameOutcome.REPETITION_DRAW, history.currentClaimOutcome());
         assertEquals(GameOutcome.ONGOING, history.automaticDraw(board));
         history.record("start", false);
         assertEquals(GameOutcome.ONGOING, history.automaticDraw(board));
         history.record("start", false);
         assertEquals(GameOutcome.REPETITION_DRAW, history.automaticDraw(board));
         history.reset("new start");
-        assertEquals(GameOutcome.ONGOING, history.claimWithMove("start", false));
+        assertEquals(GameOutcome.ONGOING, history.intendedClaimOutcome("start", false));
     }
 
     @Test
@@ -37,12 +37,12 @@ class DrawHistoryTest {
         for (int ply = 1; ply <= 99; ply++) {
             history.record("move-" + ply, false);
         }
-        assertEquals(GameOutcome.ONGOING, history.claim());
-        assertEquals(GameOutcome.MOVE_COUNT_DRAW, history.claimWithMove("move-100", false));
-        assertEquals(GameOutcome.ONGOING, history.claimWithMove("pawn-move", true));
+        assertEquals(GameOutcome.ONGOING, history.currentClaimOutcome());
+        assertEquals(GameOutcome.MOVE_COUNT_DRAW, history.intendedClaimOutcome("move-100", false));
+        assertEquals(GameOutcome.ONGOING, history.intendedClaimOutcome("pawn-move", true));
 
         history.record("move-100", false);
-        assertEquals(GameOutcome.MOVE_COUNT_DRAW, history.claim());
+        assertEquals(GameOutcome.MOVE_COUNT_DRAW, history.currentClaimOutcome());
         assertEquals(GameOutcome.ONGOING, history.automaticDraw(board));
         for (int ply = 101; ply <= 149; ply++) {
             history.record("move-" + ply, false);
@@ -51,7 +51,7 @@ class DrawHistoryTest {
         history.record("move-150", false);
         assertEquals(GameOutcome.MOVE_COUNT_DRAW, history.automaticDraw(board));
         history.record("capture", true);
-        assertEquals(GameOutcome.ONGOING, history.claim());
+        assertEquals(GameOutcome.ONGOING, history.currentClaimOutcome());
         assertEquals(GameOutcome.ONGOING, history.automaticDraw(board));
     }
 
